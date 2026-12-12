@@ -1,0 +1,48 @@
+{
+  "name": "presscheck",
+  "version": "0.1.0",
+  "description": "Press Check: measure the built UI against the Figma design on the Jira work item.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify": "npm run build:ui && npm test && npm run no-fakes",
+    "build:ui": "node scripts/build-ui.mjs",
+    "build:samples": "node scripts/build-samples.mjs",
+    "preview": "node scripts/preview.mjs",
+    "no-fakes": "node scripts/no-fakes.mjs",
+    "crosscheck": "node tools/crosscheck/gen.mjs .crosscheck.json && python tools/crosscheck/check.py .crosscheck.json",
+    "bench": "node bench/run-benchmark.mjs",
+    "bench:designs": "node bench/build-designs.mjs",
+    "bench:clean": "node bench/check-clean.mjs",
+    "presscheck": "node cli/presscheck.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@forge/bridge": "^7.5.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "jpeg-js": "^0.4.4",
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.63.0",
+    "pngjs": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/realtime": "^1.0.3",
+    "@forge/resolver": "^2.0.2"
+  },
+  "type": "module",
+  "private": true,
+  "bin": {
+    "presscheck": "cli/presscheck.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
