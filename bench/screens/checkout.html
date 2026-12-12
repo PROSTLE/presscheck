@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout · Atlas Store</title>
+<link rel="stylesheet" href="../fonts/inter.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root { --ds-background-success: #dcfff1; --ds-text-success: #216e4e; --ds-radius-button: 6px; }
+  .layout { display: grid; grid-template-columns: 520px 280px; column-gap: 32px; align-items: start; padding: 48px 64px; min-height: 704px; }
+  .form { display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: 28px; line-height: 36px; font-weight: 700; }
+  h2 { font-size: 16px; line-height: 24px; font-weight: 600; }
+  label { display: block; font-size: 13px; line-height: 20px; font-weight: 500; }
+  input {
+    display: block; width: 100%; height: 40px; margin-top: 6px; box-sizing: border-box; padding: 0 11px;
+    border: 1px solid var(--ds-border); border-radius: var(--ds-radius-small); background: var(--ds-surface);
+    font: 400 14px/20px Inter, sans-serif; color: var(--ds-text);
+  }
+  input::placeholder { color: var(--ds-text-subtlest); }
+  .pair { display: flex; gap: var(--ds-space-200); }
+  .pair > div { flex: 1; }
+  .pay { height: 44px; border: 0; border-radius: var(--ds-radius-button); background: var(--ds-background-brand-bold); color: var(--ds-text-inverse); font-size: 15px; line-height: 20px; font-weight: 600; }
+  .summary {
+    margin-top: 56px; display: flex; flex-direction: column; gap: var(--ds-space-150);
+    background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-medium); padding: 19px;
+  }
+  .summary h2 { font-size: 16px; line-height: 24px; }
+  .line { display: flex; justify-content: space-between; align-items: center; font-size: 14px; line-height: 20px; }
+  .line span:first-child { color: var(--ds-text-subtle); }
+  .line span:last-child { font-weight: 500; }
+  .line.total { font-size: 16px; line-height: 24px; }
+  .line.total span:first-child { color: var(--ds-text); font-weight: 600; }
+  .line.total span:last-child { font-weight: 700; }
+  .sep { height: 1px; background: var(--ds-border); }
+  .badge { align-self: flex-start; padding: 2px 6px; border-radius: 4px; background: var(--ds-background-success); color: var(--ds-text-success); font-size: 12px; line-height: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <form class="form" onsubmit="return false">
+    <h1>Checkout</h1>
+    <h2>Contact</h2>
+    <div class="f-name"><label for="name">Full name</label><input id="name" value="Priya Raman"></div>
+    <div class="f-email"><label for="email">Email</label><input id="email" type="email" value="priya@example.com"></div>
+    <h2>Delivery</h2>
+    <div class="f-street"><label for="street">Street address</label><input id="street" placeholder="House number and street"></div>
+    <div class="pair">
+      <div class="f-city"><label for="city">City</label><input id="city" value="Bengaluru"></div>
+      <div class="f-post"><label for="post">Postcode</label><input id="post" value="560001"></div>
+    </div>
+    <button class="pay" type="submit">Pay $48.00</button>
+  </form>
+  <aside class="summary">
+    <h2>Order summary</h2>
+    <div class="line l-notebook"><span>Notebook × 2</span><span>$24.00</span></div>
+    <div class="line l-pens"><span>Pen set</span><span>$16.00</span></div>
+    <div class="line l-ship"><span>Shipping</span><span>$8.00</span></div>
+    <div class="sep"></div>
+    <div class="line total"><span>Total</span><span>$48.00</span></div>
+    <span class="badge">Free returns</span>
+  </aside>
+</div>
+</body>
+</html>

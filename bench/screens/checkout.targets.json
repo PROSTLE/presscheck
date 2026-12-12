@@ -1,0 +1,168 @@
+{
+ "screen": "checkout",
+ "heldOut": true,
+ "targets": [
+  {
+   "id": "checkout/spacing/.form/row-gap",
+   "family": "spacing",
+   "selector": ".form",
+   "prop": "row-gap"
+  },
+  {
+   "id": "checkout/spacing/.summary/margin-top",
+   "family": "spacing",
+   "selector": ".summary",
+   "prop": "margin-top"
+  },
+  {
+   "id": "checkout/spacing/.summary/padding-top",
+   "family": "spacing",
+   "selector": ".summary",
+   "prop": "padding-top"
+  },
+  {
+   "id": "checkout/spacing/.pair/column-gap",
+   "family": "spacing",
+   "selector": ".pair",
+   "prop": "column-gap"
+  },
+  {
+   "id": "checkout/spacing/.summary/row-gap",
+   "family": "spacing",
+   "selector": ".summary",
+   "prop": "row-gap"
+  },
+  {
+   "id": "checkout/spacing/#name/margin-top",
+   "family": "spacing",
+   "selector": "#name",
+   "prop": "margin-top"
+  },
+  {
+   "id": "checkout/font-size/h1",
+   "family": "font-size",
+   "selector": "h1",
+   "prop": "font-size"
+  },
+  {
+   "id": "checkout/font-size/.summary h2",
+   "family": "font-size",
+   "selector": ".summary h2",
+   "prop": "font-size"
+  },
+  {
+   "id": "checkout/font-size/.line.total span:last-child",
+   "family": "font-size",
+   "selector": ".line.total span:last-child",
+   "prop": "font-size"
+  },
+  {
+   "id": "checkout/font-weight/.pay",
+   "family": "font-weight",
+   "selector": ".pay",
+   "prop": "font-weight"
+  },
+  {
+   "id": "checkout/font-weight/.line.total span:first-child",
+   "family": "font-weight",
+   "selector": ".line.total span:first-child",
+   "prop": "font-weight"
+  },
+  {
+   "id": "checkout/font-weight/label[for=city]",
+   "family": "font-weight",
+   "selector": "label[for=city]",
+   "prop": "font-weight"
+  },
+  {
+   "id": "checkout/color/.l-pens span:first-child",
+   "family": "color",
+   "selector": ".l-pens span:first-child",
+   "prop": "color"
+  },
+  {
+   "id": "checkout/color/.badge",
+   "family": "color",
+   "selector": ".badge",
+   "prop": "color"
+  },
+  {
+   "id": "checkout/color/h1",
+   "family": "color",
+   "selector": "h1",
+   "prop": "color"
+  },
+  {
+   "id": "checkout/background/.pay",
+   "family": "background",
+   "selector": ".pay",
+   "prop": "background-color"
+  },
+  {
+   "id": "checkout/background/.badge",
+   "family": "background",
+   "selector": ".badge",
+   "prop": "background-color"
+  },
+  {
+   "id": "checkout/background/.sep",
+   "family": "background",
+   "selector": ".sep",
+   "prop": "background-color"
+  },
+  {
+   "id": "checkout/radius/.pay",
+   "family": "radius",
+   "selector": ".pay",
+   "prop": "border-radius"
+  },
+  {
+   "id": "checkout/radius/.summary",
+   "family": "radius",
+   "selector": ".summary",
+   "prop": "border-radius"
+  },
+  {
+   "id": "checkout/height/.pay",
+   "family": "height",
+   "selector": ".pay",
+   "prop": "height"
+  },
+  {
+   "id": "checkout/height/#street",
+   "family": "height",
+   "selector": "#street",
+   "prop": "height"
+  },
+  {
+   "id": "checkout/remove/.badge",
+   "family": "remove",
+   "selector": ".badge",
+   "prop": null
+  },
+  {
+   "id": "checkout/remove/.l-ship",
+   "family": "remove",
+   "selector": ".l-ship",
+   "prop": null
+  },
+  {
+   "id": "checkout/remove/.sep",
+   "family": "remove",
+   "selector": ".sep",
+   "prop": null
+  },
+  {
+   "id": "checkout/text/.pay",
+   "family": "text",
+   "selector": ".pay",
+   "prop": null
+  },
+  {
+   "id": "checkout/text/.summary h2",
+   "family": "text",
+   "selector": ".summary h2",
+   "prop": null
+  }
+ ]
+}
