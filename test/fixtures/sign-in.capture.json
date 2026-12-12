@@ -1,0 +1,612 @@
+{
+ "schema": "presscheck.capture/1",
+ "url": "http://127.0.0.1:44813/screens/sign-in.html",
+ "title": "Sign in · Atlas",
+ "viewport": {
+  "w": 960,
+  "h": 720
+ },
+ "page": {
+  "w": 960,
+  "h": 720
+ },
+ "pageBackground": {
+  "r": 247,
+  "g": 248,
+  "b": 250,
+  "a": 1
+ },
+ "tokens": {
+  "--ds-surface-sunken": "#f7f8fa",
+  "--ds-surface": "#ffffff",
+  "--ds-text": "#172b4d",
+  "--ds-text-subtle": "#44546f",
+  "--ds-text-subtlest": "#626f86",
+  "--ds-border": "#dcdfe4",
+  "--ds-background-brand-bold": "#0c66e4",
+  "--ds-text-inverse": "#ffffff",
+  "--ds-background-neutral": "#f1f2f4",
+  "--ds-background-selected": "#e9f2ff",
+  "--ds-icon-success": "#22a06b",
+  "--ds-space-025": "2px",
+  "--ds-space-050": "4px",
+  "--ds-space-100": "8px",
+  "--ds-space-150": "12px",
+  "--ds-space-200": "16px",
+  "--ds-space-300": "24px",
+  "--ds-space-400": "32px",
+  "--ds-radius-small": "4px",
+  "--ds-radius-medium": "8px",
+  "--ds-radius-large": "12px"
+ },
+ "elements": [
+  {
+   "id": "b:0",
+   "tag": "body",
+   "selector": "body",
+   "kind": "box",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 720
+   },
+   "fill": {
+    "r": 247,
+    "g": 248,
+    "b": 250,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:2",
+   "tag": "form",
+   "selector": "body > main.page > form.card",
+   "kind": "box",
+   "box": {
+    "x": 280,
+    "y": 96,
+    "w": 400,
+    "h": 485
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "padding": {
+    "t": 31,
+    "r": 31,
+    "b": 31,
+    "l": 31
+   },
+   "gap": null
+  },
+  {
+   "id": "b:4",
+   "tag": "h1",
+   "selector": "body > main.page > form.card > h1.title",
+   "kind": "text",
+   "text": "Sign in to Atlas",
+   "box": {
+    "x": 312,
+    "y": 128,
+    "w": 172.1875,
+    "h": 32
+   },
+   "glyph": {
+    "x": 312,
+    "w": 172.1875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 24,
+    "weight": 600,
+    "lineHeight": 32,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:6",
+   "tag": "p",
+   "selector": "body > main.page > form.card > p.subtitle:nth-of-type(1)",
+   "kind": "text",
+   "text": "Use your work email to continue.",
+   "box": {
+    "x": 312,
+    "y": 168,
+    "w": 217.265625,
+    "h": 20
+   },
+   "glyph": {
+    "x": 312,
+    "w": 217.265625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:9",
+   "tag": "label",
+   "selector": "body > main.page > form.card > div.field:nth-of-type(1) > label",
+   "kind": "text",
+   "text": "Email",
+   "box": {
+    "x": 312,
+    "y": 212,
+    "w": 35.890625,
+    "h": 20
+   },
+   "glyph": {
+    "x": 312,
+    "w": 35.890625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:10",
+   "tag": "input",
+   "selector": "#email",
+   "kind": "box",
+   "box": {
+    "x": 312,
+    "y": 240,
+    "w": 336,
+    "h": 40
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 0,
+    "r": 11,
+    "b": 0,
+    "l": 11
+   },
+   "gap": null
+  },
+  {
+   "id": "b:11",
+   "tag": "input",
+   "selector": "#email",
+   "kind": "text",
+   "text": "name@company.com",
+   "box": {
+    "x": 324,
+    "y": 250,
+    "w": 143.3154296875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 324,
+    "w": 143.3154296875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 98,
+    "g": 111,
+    "b": 134,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none",
+   "placeholder": true
+  },
+  {
+   "id": "b:14",
+   "tag": "label",
+   "selector": "body > main.page > form.card > div.field:nth-of-type(2) > label",
+   "kind": "text",
+   "text": "Password",
+   "box": {
+    "x": 312,
+    "y": 304,
+    "w": 65.59375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 312,
+    "w": 65.59375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:15",
+   "tag": "input",
+   "selector": "#password",
+   "kind": "box",
+   "box": {
+    "x": 312,
+    "y": 332,
+    "w": 336,
+    "h": 40
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 0,
+    "r": 11,
+    "b": 0,
+    "l": 11
+   },
+   "gap": null
+  },
+  {
+   "id": "b:16",
+   "tag": "input",
+   "selector": "#password",
+   "kind": "text",
+   "text": "Enter your password",
+   "box": {
+    "x": 324,
+    "y": 342,
+    "w": 136.5341796875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 324,
+    "w": 136.5341796875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 98,
+    "g": 111,
+    "b": 134,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none",
+   "placeholder": true
+  },
+  {
+   "id": "b:19",
+   "tag": "span",
+   "selector": "body > main.page > form.card > div.options:nth-of-type(3) > span",
+   "kind": "text",
+   "text": "Keep me signed in",
+   "box": {
+    "x": 312,
+    "y": 396,
+    "w": 122.03125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 312,
+    "w": 122.03125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:21",
+   "tag": "a",
+   "selector": "body > main.page > form.card > div.options:nth-of-type(3) > a",
+   "kind": "text",
+   "text": "Forgot password?",
+   "box": {
+    "x": 528.171875,
+    "y": 396,
+    "w": 119.828125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 528.171875,
+    "w": 119.828125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:22",
+   "tag": "button",
+   "selector": "body > main.page > form.card > button.primary",
+   "kind": "box",
+   "box": {
+    "x": 312,
+    "y": 440,
+    "w": 336,
+    "h": 40
+   },
+   "fill": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 1,
+    "r": 6,
+    "b": 1,
+    "l": 6
+   },
+   "gap": null
+  },
+  {
+   "id": "b:23",
+   "tag": "button",
+   "selector": "body > main.page > form.card > button.primary",
+   "kind": "text",
+   "text": "Continue",
+   "box": {
+    "x": 449.28125,
+    "y": 450,
+    "w": 61.4375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 449.28125,
+    "w": 61.4375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 600,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  },
+  {
+   "id": "b:24",
+   "tag": "hr",
+   "selector": "body > main.page > form.card > hr",
+   "kind": "box",
+   "box": {
+    "x": 312,
+    "y": 504,
+    "w": 336,
+    "h": 1
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:26",
+   "tag": "p",
+   "selector": "body > main.page > form.card > p.footer:nth-of-type(2)",
+   "kind": "text",
+   "text": "New to Atlas? Create an account",
+   "box": {
+    "x": 372.125,
+    "y": 529,
+    "w": 215.75,
+    "h": 20
+   },
+   "glyph": {
+    "x": 372.125,
+    "w": 215.75
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  }
+ ],
+ "capturedAt": "2026-12-11T20:13:39.909Z",
+ "screenshot": {
+  "width": 960,
+  "height": 720,
+  "scale": 1,
+  "type": "image/jpeg"
+ }
+}
