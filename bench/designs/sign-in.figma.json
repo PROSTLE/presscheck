@@ -1,0 +1,882 @@
+{
+ "name": "Press Check samples / sign-in",
+ "lastModified": "2026-12-12T00:00:00Z",
+ "version": "1",
+ "nodes": {
+  "1:1": {
+   "document": {
+    "id": "1:1",
+    "name": "Sign in",
+    "type": "FRAME",
+    "visible": true,
+    "absoluteBoundingBox": {
+     "x": 0,
+     "y": 0,
+     "width": 960,
+     "height": 720
+    },
+    "absoluteRenderBounds": {
+     "x": 0,
+     "y": 0,
+     "width": 960,
+     "height": 720
+    },
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 0.9686274509803922,
+       "g": 0.9725490196078431,
+       "b": 0.9803921568627451,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "cornerRadius": 0,
+    "clipsContent": false,
+    "layoutMode": "NONE",
+    "children": [
+     {
+      "id": "1:2",
+      "name": "Card",
+      "type": "FRAME",
+      "visible": true,
+      "absoluteBoundingBox": {
+       "x": 280,
+       "y": 96,
+       "width": 400,
+       "height": 485
+      },
+      "absoluteRenderBounds": {
+       "x": 280,
+       "y": 96,
+       "width": 400,
+       "height": 485
+      },
+      "fills": [
+       {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+         "r": 1,
+         "g": 1,
+         "b": 1,
+         "a": 1
+        }
+       }
+      ],
+      "strokes": [
+       {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+         "r": 0.8627450980392157,
+         "g": 0.8745098039215686,
+         "b": 0.8941176470588236,
+         "a": 1
+        }
+       }
+      ],
+      "strokeWeight": 1,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 12,
+      "clipsContent": false,
+      "layoutMode": "VERTICAL",
+      "paddingTop": 32,
+      "paddingRight": 32,
+      "paddingBottom": 32,
+      "paddingLeft": 32,
+      "itemSpacing": 24,
+      "primaryAxisAlignItems": "MIN",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisAlignItems": "MIN",
+      "children": [
+       {
+        "id": "1:3",
+        "name": "Header",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 128,
+         "width": 336,
+         "height": 60
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 128,
+         "width": 336,
+         "height": 60
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 8,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:4",
+          "name": "Title",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 128,
+           "width": 336,
+           "height": 32
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 128,
+           "width": 336,
+           "height": 32
+          },
+          "characters": "Sign in to Atlas",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-SemiBold",
+           "fontWeight": 600,
+           "fontSize": 24,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 32,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.09019607843137255,
+             "g": 0.16862745098039217,
+             "b": 0.30196078431372547,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         },
+         {
+          "id": "1:5",
+          "name": "Subtitle",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 168,
+           "width": 336,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 168,
+           "width": 336,
+           "height": 20
+          },
+          "characters": "Use your work email to continue.",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Regular",
+           "fontWeight": 400,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.26666666666666666,
+             "g": 0.32941176470588235,
+             "b": 0.43529411764705883,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         }
+        ]
+       },
+       {
+        "id": "1:6",
+        "name": "Email field",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 212,
+         "width": 336,
+         "height": 68
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 212,
+         "width": 336,
+         "height": 68
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 8,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:7",
+          "name": "Email label",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 212,
+           "width": 35.8818359375,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 212,
+           "width": 35.8818359375,
+           "height": 20
+          },
+          "characters": "Email",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Medium",
+           "fontWeight": 500,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.09019607843137255,
+             "g": 0.16862745098039217,
+             "b": 0.30196078431372547,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         },
+         {
+          "id": "1:8",
+          "name": "Email input",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 240,
+           "width": 336,
+           "height": 40
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 240,
+           "width": 336,
+           "height": 40
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 1,
+             "g": 1,
+             "b": 1,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.8627450980392157,
+             "g": 0.8745098039215686,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 4,
+          "clipsContent": false,
+          "layoutMode": "HORIZONTAL",
+          "paddingTop": 0,
+          "paddingRight": 12,
+          "paddingBottom": 0,
+          "paddingLeft": 12,
+          "itemSpacing": 0,
+          "primaryAxisAlignItems": "MIN",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisAlignItems": "CENTER",
+          "children": [
+           {
+            "id": "1:9",
+            "name": "Email input text",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 324,
+             "y": 250,
+             "width": 143.3154296875,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 324,
+             "y": 250,
+             "width": 143.3154296875,
+             "height": 20
+            },
+            "characters": "name@company.com",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.3843137254901961,
+               "g": 0.43529411764705883,
+               "b": 0.5254901960784314,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "1:10",
+        "name": "Password field",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 304,
+         "width": 336,
+         "height": 68
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 304,
+         "width": 336,
+         "height": 68
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 8,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:11",
+          "name": "Password label",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 304,
+           "width": 65.583984375,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 304,
+           "width": 65.583984375,
+           "height": 20
+          },
+          "characters": "Password",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Medium",
+           "fontWeight": 500,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.09019607843137255,
+             "g": 0.16862745098039217,
+             "b": 0.30196078431372547,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         },
+         {
+          "id": "1:12",
+          "name": "Password input",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 332,
+           "width": 336,
+           "height": 40
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 332,
+           "width": 336,
+           "height": 40
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 1,
+             "g": 1,
+             "b": 1,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.8627450980392157,
+             "g": 0.8745098039215686,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 4,
+          "clipsContent": false,
+          "layoutMode": "HORIZONTAL",
+          "paddingTop": 0,
+          "paddingRight": 12,
+          "paddingBottom": 0,
+          "paddingLeft": 12,
+          "itemSpacing": 0,
+          "primaryAxisAlignItems": "MIN",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisAlignItems": "CENTER",
+          "children": [
+           {
+            "id": "1:13",
+            "name": "Password input text",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 324,
+             "y": 342,
+             "width": 136.5341796875,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 324,
+             "y": 342,
+             "width": 136.5341796875,
+             "height": 20
+            },
+            "characters": "Enter your password",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.3843137254901961,
+               "g": 0.43529411764705883,
+               "b": 0.5254901960784314,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "1:14",
+        "name": "Options",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 396,
+         "width": 336,
+         "height": 20
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 396,
+         "width": 336,
+         "height": 20
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "HORIZONTAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 0,
+        "primaryAxisAlignItems": "SPACE_BETWEEN",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisAlignItems": "CENTER",
+        "children": [
+         {
+          "id": "1:15",
+          "name": "Remember",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 312,
+           "y": 396,
+           "width": 122.021484375,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 312,
+           "y": 396,
+           "width": 122.021484375,
+           "height": 20
+          },
+          "characters": "Keep me signed in",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Regular",
+           "fontWeight": 400,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.26666666666666666,
+             "g": 0.32941176470588235,
+             "b": 0.43529411764705883,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         },
+         {
+          "id": "1:16",
+          "name": "Forgot link",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 528.1865234375,
+           "y": 396,
+           "width": 119.8134765625,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 528.1865234375,
+           "y": 396,
+           "width": 119.8134765625,
+           "height": 20
+          },
+          "characters": "Forgot password?",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Medium",
+           "fontWeight": 500,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.047058823529411764,
+             "g": 0.4,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         }
+        ]
+       },
+       {
+        "id": "1:17",
+        "name": "Continue button",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 440,
+         "width": 336,
+         "height": 40
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 440,
+         "width": 336,
+         "height": 40
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.047058823529411764,
+           "g": 0.4,
+           "b": 0.8941176470588236,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 4,
+        "clipsContent": false,
+        "layoutMode": "HORIZONTAL",
+        "paddingTop": 0,
+        "paddingRight": 16,
+        "paddingBottom": 0,
+        "paddingLeft": 16,
+        "itemSpacing": 0,
+        "primaryAxisAlignItems": "CENTER",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisAlignItems": "CENTER",
+        "children": [
+         {
+          "id": "1:18",
+          "name": "Continue button label",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 449.2861328125,
+           "y": 450,
+           "width": 61.427734375,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 449.2861328125,
+           "y": 450,
+           "width": 61.427734375,
+           "height": 20
+          },
+          "characters": "Continue",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-SemiBold",
+           "fontWeight": 600,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 1,
+             "g": 1,
+             "b": 1,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         }
+        ]
+       },
+       {
+        "id": "1:19",
+        "name": "Divider",
+        "type": "RECTANGLE",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 504,
+         "width": 336,
+         "height": 1
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 504,
+         "width": 336,
+         "height": 1
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.8627450980392157,
+           "g": 0.8745098039215686,
+           "b": 0.8941176470588236,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false
+       },
+       {
+        "id": "1:20",
+        "name": "Footer",
+        "type": "TEXT",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 312,
+         "y": 529,
+         "width": 336,
+         "height": 20
+        },
+        "absoluteRenderBounds": {
+         "x": 312,
+         "y": 529,
+         "width": 336,
+         "height": 20
+        },
+        "characters": "New to Atlas? Create an account",
+        "style": {
+         "fontFamily": "Inter",
+         "fontPostScriptName": "Inter-Regular",
+         "fontWeight": 400,
+         "fontSize": 14,
+         "textAlignHorizontal": "CENTER",
+         "textAlignVertical": "TOP",
+         "letterSpacing": 0,
+         "lineHeightPx": 20,
+         "lineHeightUnit": "PIXELS",
+         "textAutoResize": "HEIGHT"
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.26666666666666666,
+           "g": 0.32941176470588235,
+           "b": 0.43529411764705883,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": []
+       }
+      ]
+     }
+    ]
+   },
+   "components": {},
+   "styles": {},
+   "schemaVersion": 0
+  }
+ }
+}
