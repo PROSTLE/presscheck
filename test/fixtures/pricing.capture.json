@@ -1,0 +1,1645 @@
+{
+ "schema": "presscheck.capture/1",
+ "url": "http://127.0.0.1:44813/screens/pricing.html",
+ "title": "Pricing · Atlas",
+ "viewport": {
+  "w": 960,
+  "h": 760
+ },
+ "page": {
+  "w": 960,
+  "h": 760
+ },
+ "pageBackground": {
+  "r": 247,
+  "g": 248,
+  "b": 250,
+  "a": 1
+ },
+ "tokens": {
+  "--ds-surface-sunken": "#f7f8fa",
+  "--ds-surface": "#ffffff",
+  "--ds-text": "#172b4d",
+  "--ds-text-subtle": "#44546f",
+  "--ds-text-subtlest": "#626f86",
+  "--ds-border": "#dcdfe4",
+  "--ds-background-brand-bold": "#0c66e4",
+  "--ds-text-inverse": "#ffffff",
+  "--ds-background-neutral": "#f1f2f4",
+  "--ds-background-selected": "#e9f2ff",
+  "--ds-icon-success": "#22a06b",
+  "--ds-space-025": "2px",
+  "--ds-space-050": "4px",
+  "--ds-space-100": "8px",
+  "--ds-space-150": "12px",
+  "--ds-space-200": "16px",
+  "--ds-space-300": "24px",
+  "--ds-space-400": "32px",
+  "--ds-radius-small": "4px",
+  "--ds-radius-medium": "8px",
+  "--ds-radius-large": "12px"
+ },
+ "elements": [
+  {
+   "id": "b:0",
+   "tag": "body",
+   "selector": "body",
+   "kind": "box",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 760
+   },
+   "fill": {
+    "r": 247,
+    "g": 248,
+    "b": 250,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:4",
+   "tag": "h1",
+   "selector": "body > main.page > header.heading > h1",
+   "kind": "text",
+   "text": "Choose your plan",
+   "box": {
+    "x": 343.203125,
+    "y": 64,
+    "w": 273.59375,
+    "h": 40
+   },
+   "glyph": {
+    "x": 343.203125,
+    "w": 273.59375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 32,
+    "weight": 700,
+    "lineHeight": 40,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  },
+  {
+   "id": "b:6",
+   "tag": "p",
+   "selector": "body > main.page > header.heading > p",
+   "kind": "text",
+   "text": "Simple pricing for growing teams.",
+   "box": {
+    "x": 352.953125,
+    "y": 112,
+    "w": 254.09375,
+    "h": 24
+   },
+   "glyph": {
+    "x": 352.953125,
+    "w": 254.09375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 16,
+    "weight": 400,
+    "lineHeight": 24,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  },
+  {
+   "id": "b:8",
+   "tag": "article",
+   "selector": "[data-testid=\"plan-starter\"]",
+   "kind": "box",
+   "box": {
+    "x": 36,
+    "y": 192,
+    "w": 280,
+    "h": 349
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "padding": {
+    "t": 23,
+    "r": 23,
+    "b": 23,
+    "l": 23
+   },
+   "gap": {
+    "row": 16,
+    "column": 16
+   }
+  },
+  {
+   "id": "b:10",
+   "tag": "h2",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > h2",
+   "kind": "text",
+   "text": "Starter",
+   "box": {
+    "x": 60,
+    "y": 216,
+    "w": 53.265625,
+    "h": 24
+   },
+   "glyph": {
+    "x": 60,
+    "w": 53.265625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 16,
+    "weight": 600,
+    "lineHeight": 24,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:13",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > div.price-row:nth-of-type(1) > span.price:nth-of-type(1)",
+   "kind": "text",
+   "text": "$12",
+   "box": {
+    "x": 60,
+    "y": 256,
+    "w": 54.90625,
+    "h": 40
+   },
+   "glyph": {
+    "x": 60,
+    "w": 54.90625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 32,
+    "weight": 700,
+    "lineHeight": 40,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:15",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > div.price-row:nth-of-type(1) > span.period:nth-of-type(2)",
+   "kind": "text",
+   "text": "/ month",
+   "box": {
+    "x": 118.90625,
+    "y": 276,
+    "w": 50.78125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 118.90625,
+    "w": 50.78125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:17",
+   "tag": "p",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > p.desc",
+   "kind": "text",
+   "text": "For small teams getting started with planning.",
+   "box": {
+    "x": 60,
+    "y": 312,
+    "w": 204.40625,
+    "h": 40
+   },
+   "glyph": {
+    "x": 60,
+    "w": 204.40625
+   },
+   "lines": 2,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:18",
+   "tag": "div",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > div.rule:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 60,
+    "y": 368,
+    "w": 232,
+    "h": 1
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:21",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(1)",
+   "kind": "text",
+   "text": "Up to 10 users",
+   "box": {
+    "x": 76,
+    "y": 385,
+    "w": 94.671875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 76,
+    "w": 94.671875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:22",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(1) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 60,
+    "y": 391,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:24",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(2)",
+   "kind": "text",
+   "text": "2 GB storage",
+   "box": {
+    "x": 76,
+    "y": 413,
+    "w": 86.140625,
+    "h": 20
+   },
+   "glyph": {
+    "x": 76,
+    "w": 86.140625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:25",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(2) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 60,
+    "y": 419,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:27",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(3)",
+   "kind": "text",
+   "text": "Email support",
+   "box": {
+    "x": 76,
+    "y": 441,
+    "w": 90.546875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 76,
+    "w": 90.546875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:28",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(1) > ul > li:nth-of-type(3) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 60,
+    "y": 447,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:29",
+   "tag": "button",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > button.btn",
+   "kind": "box",
+   "box": {
+    "x": 60,
+    "y": 477,
+    "w": 232,
+    "h": 40
+   },
+   "fill": {
+    "r": 241,
+    "g": 242,
+    "b": 244,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 1,
+    "r": 6,
+    "b": 1,
+    "l": 6
+   },
+   "gap": null
+  },
+  {
+   "id": "b:30",
+   "tag": "button",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(1) > button.btn",
+   "kind": "text",
+   "text": "Choose plan",
+   "box": {
+    "x": 133.78125,
+    "y": 487,
+    "w": 84.4375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 133.78125,
+    "w": 84.4375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 600,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  },
+  {
+   "id": "b:31",
+   "tag": "article",
+   "selector": "[data-testid=\"plan-growth\"]",
+   "kind": "box",
+   "box": {
+    "x": 340,
+    "y": 192,
+    "w": 280,
+    "h": 389
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 12,
+     "g": 102,
+     "b": 228,
+     "a": 1
+    },
+    "width": 2,
+    "uniform": true
+   },
+   "radius": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "padding": {
+    "t": 22,
+    "r": 22,
+    "b": 22,
+    "l": 22
+   },
+   "gap": {
+    "row": 16,
+    "column": 16
+   }
+  },
+  {
+   "id": "b:32",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > span.badge",
+   "kind": "box",
+   "box": {
+    "x": 364,
+    "y": 216,
+    "w": 92.65625,
+    "h": 24
+   },
+   "fill": {
+    "r": 233,
+    "g": 242,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "padding": {
+    "t": 4,
+    "r": 8,
+    "b": 4,
+    "l": 8
+   },
+   "gap": null
+  },
+  {
+   "id": "b:33",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > span.badge",
+   "kind": "text",
+   "text": "Most popular",
+   "box": {
+    "x": 372,
+    "y": 220,
+    "w": 76.65625,
+    "h": 16
+   },
+   "glyph": {
+    "x": 372,
+    "w": 76.65625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 12,
+    "weight": 600,
+    "lineHeight": 16,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:35",
+   "tag": "h2",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > h2",
+   "kind": "text",
+   "text": "Growth",
+   "box": {
+    "x": 364,
+    "y": 256,
+    "w": 56.390625,
+    "h": 24
+   },
+   "glyph": {
+    "x": 364,
+    "w": 56.390625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 16,
+    "weight": 600,
+    "lineHeight": 24,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:38",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > div.price-row:nth-of-type(1) > span.price:nth-of-type(1)",
+   "kind": "text",
+   "text": "$29",
+   "box": {
+    "x": 364,
+    "y": 296,
+    "w": 61.890625,
+    "h": 40
+   },
+   "glyph": {
+    "x": 364,
+    "w": 61.890625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 32,
+    "weight": 700,
+    "lineHeight": 40,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:40",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > div.price-row:nth-of-type(1) > span.period:nth-of-type(2)",
+   "kind": "text",
+   "text": "/ month",
+   "box": {
+    "x": 429.890625,
+    "y": 316,
+    "w": 50.78125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 429.890625,
+    "w": 50.78125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:42",
+   "tag": "p",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > p.desc",
+   "kind": "text",
+   "text": "For teams that ship every week and need more control.",
+   "box": {
+    "x": 364,
+    "y": 352,
+    "w": 206.46875,
+    "h": 40
+   },
+   "glyph": {
+    "x": 364,
+    "w": 206.46875
+   },
+   "lines": 2,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:43",
+   "tag": "div",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > div.rule:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 364,
+    "y": 408,
+    "w": 232,
+    "h": 1
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:46",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(1)",
+   "kind": "text",
+   "text": "Up to 100 users",
+   "box": {
+    "x": 380,
+    "y": 425,
+    "w": 103.5,
+    "h": 20
+   },
+   "glyph": {
+    "x": 380,
+    "w": 103.5
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:47",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(1) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 364,
+    "y": 431,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:49",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(2)",
+   "kind": "text",
+   "text": "250 GB storage",
+   "box": {
+    "x": 380,
+    "y": 453,
+    "w": 103.265625,
+    "h": 20
+   },
+   "glyph": {
+    "x": 380,
+    "w": 103.265625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:50",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(2) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 364,
+    "y": 459,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:52",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(3)",
+   "kind": "text",
+   "text": "Priority support",
+   "box": {
+    "x": 380,
+    "y": 481,
+    "w": 102.875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 380,
+    "w": 102.875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:53",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(3) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 364,
+    "y": 487,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:54",
+   "tag": "button",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > button.btn",
+   "kind": "box",
+   "box": {
+    "x": 364,
+    "y": 517,
+    "w": 232,
+    "h": 40
+   },
+   "fill": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 1,
+    "r": 6,
+    "b": 1,
+    "l": 6
+   },
+   "gap": null
+  },
+  {
+   "id": "b:55",
+   "tag": "button",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(2) > button.btn",
+   "kind": "text",
+   "text": "Start free trial",
+   "box": {
+    "x": 433.40625,
+    "y": 527,
+    "w": 93.171875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 433.40625,
+    "w": 93.171875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 600,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  },
+  {
+   "id": "b:56",
+   "tag": "article",
+   "selector": "[data-testid=\"plan-scale\"]",
+   "kind": "box",
+   "box": {
+    "x": 644,
+    "y": 192,
+    "w": 280,
+    "h": 349
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "padding": {
+    "t": 23,
+    "r": 23,
+    "b": 23,
+    "l": 23
+   },
+   "gap": {
+    "row": 16,
+    "column": 16
+   }
+  },
+  {
+   "id": "b:58",
+   "tag": "h2",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > h2",
+   "kind": "text",
+   "text": "Scale",
+   "box": {
+    "x": 668,
+    "y": 216,
+    "w": 42.71875,
+    "h": 24
+   },
+   "glyph": {
+    "x": 668,
+    "w": 42.71875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 16,
+    "weight": 600,
+    "lineHeight": 24,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:61",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > div.price-row:nth-of-type(1) > span.price:nth-of-type(1)",
+   "kind": "text",
+   "text": "$59",
+   "box": {
+    "x": 668,
+    "y": 256,
+    "w": 61.640625,
+    "h": 40
+   },
+   "glyph": {
+    "x": 668,
+    "w": 61.640625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 32,
+    "weight": 700,
+    "lineHeight": 40,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:63",
+   "tag": "span",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > div.price-row:nth-of-type(1) > span.period:nth-of-type(2)",
+   "kind": "text",
+   "text": "/ month",
+   "box": {
+    "x": 733.640625,
+    "y": 276,
+    "w": 50.78125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 733.640625,
+    "w": 50.78125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:65",
+   "tag": "p",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > p.desc",
+   "kind": "text",
+   "text": "For organisations with many teams and strict needs.",
+   "box": {
+    "x": 668,
+    "y": 312,
+    "w": 229.96875,
+    "h": 40
+   },
+   "glyph": {
+    "x": 668,
+    "w": 229.96875
+   },
+   "lines": 2,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:66",
+   "tag": "div",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > div.rule:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 668,
+    "y": 368,
+    "w": 232,
+    "h": 1
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:69",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > ul > li:nth-of-type(1)",
+   "kind": "text",
+   "text": "Unlimited users",
+   "box": {
+    "x": 684,
+    "y": 385,
+    "w": 102.734375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 684,
+    "w": 102.734375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:70",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(3) > ul > li:nth-of-type(1) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 668,
+    "y": 391,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:72",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > ul > li:nth-of-type(2)",
+   "kind": "text",
+   "text": "Unlimited storage",
+   "box": {
+    "x": 684,
+    "y": 413,
+    "w": 116.359375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 684,
+    "w": 116.359375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:73",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(3) > ul > li:nth-of-type(2) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 668,
+    "y": 419,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:75",
+   "tag": "li",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > ul > li:nth-of-type(3)",
+   "kind": "text",
+   "text": "Dedicated manager",
+   "box": {
+    "x": 684,
+    "y": 441,
+    "w": 129.625,
+    "h": 20
+   },
+   "glyph": {
+    "x": 684,
+    "w": 129.625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:76",
+   "tag": "span",
+   "selector": "main.page > section.plans > article.plan:nth-of-type(3) > ul > li:nth-of-type(3) > span.bullet",
+   "kind": "box",
+   "box": {
+    "x": 668,
+    "y": 447,
+    "w": 8,
+    "h": 8
+   },
+   "fill": {
+    "r": 34,
+    "g": 160,
+    "b": 107,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:77",
+   "tag": "button",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > button.btn",
+   "kind": "box",
+   "box": {
+    "x": 668,
+    "y": 477,
+    "w": 232,
+    "h": 40
+   },
+   "fill": {
+    "r": 241,
+    "g": 242,
+    "b": 244,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 1,
+    "r": 6,
+    "b": 1,
+    "l": 6
+   },
+   "gap": null
+  },
+  {
+   "id": "b:78",
+   "tag": "button",
+   "selector": "body > main.page > section.plans > article.plan:nth-of-type(3) > button.btn",
+   "kind": "text",
+   "text": "Choose plan",
+   "box": {
+    "x": 741.78125,
+    "y": 487,
+    "w": 84.4375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 741.78125,
+    "w": 84.4375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 600,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  }
+ ],
+ "capturedAt": "2026-12-11T20:13:40.690Z",
+ "screenshot": {
+  "width": 960,
+  "height": 760,
+  "scale": 1,
+  "type": "image/jpeg"
+ }
+}
