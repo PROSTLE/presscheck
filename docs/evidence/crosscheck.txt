@@ -1,0 +1,9 @@
+Cross-check of Press Check's colour maths and assignment solver against independent libraries.
+Command: npm run crosscheck   (2026-12-12T07:08Z; colour-science 0.4.7, scipy 1.18.1)
+
+colour pairs: 2000, max |Lab - colour-science| = 2.17e-02
+colour pairs: 2000, max |dE2000 - colour-science| = 5.95e-14
+colour pairs: 2000, max |dE2000 from sRGB - colour-science end to end| = 1.62e-02
+  (Lab differs slightly because Press Check uses the CIE D65 white Xn=0.95047, Zn=1.08883; colour-science derives it from xy chromaticity)
+matrices: 300 (1x1 to 25x25), max |total cost - scipy| = 3.55e-15
+PASS
