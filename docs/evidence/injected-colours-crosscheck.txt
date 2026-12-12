@@ -1,0 +1,80 @@
+Injected colours in the v1 benchmark: 78. ΔE2000 by Press Check vs colour-science 0.4.7: max abs difference 0.0010.
+Target levels were 3, 6, 12. id | original | injected | ΔE (Press Check) | ΔE (colour-science)
+sign-in/color/.title#3 | #172b4d | #223458 | 2.97 | 2.97
+sign-in/color/.title#6 | #172b4d | #2c3e61 | 6.1 | 6.1
+sign-in/color/.title#12 | #172b4d | #404f75 | 11.97 | 11.97
+sign-in/color/.subtitle#3 | #44546f | #4d5c78 | 2.95 | 2.95
+sign-in/color/.subtitle#6 | #44546f | #556580 | 6.1 | 6.1
+sign-in/color/.subtitle#12 | #44546f | #657491 | 11.96 | 11.96
+sign-in/color/.options a#3 | #0c66e4 | #266ded | 2.9 | 2.9
+sign-in/color/.options a#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+sign-in/color/.options a#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+sign-in/background/.primary#3 | #0c66e4 | #266ded | 2.9 | 2.9
+sign-in/background/.primary#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+sign-in/background/.primary#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+sign-in/background/.card#3 | #ffffff | #f0f1f0 | 3.01 | 3.01
+sign-in/background/.card#6 | #ffffff | #e2e3e2 | 5.96 | 5.96
+sign-in/background/.card#12 | #ffffff | #c8c9c8 | 11.97 | 11.97
+pricing/color/.heading p#3 | #44546f | #4d5c78 | 2.95 | 2.95
+pricing/color/.heading p#6 | #44546f | #556580 | 6.1 | 6.1
+pricing/color/.heading p#12 | #44546f | #657491 | 11.96 | 11.96
+pricing/color/[data-testid=plan-scale] .price#3 | #172b4d | #223458 | 2.97 | 2.97
+pricing/color/[data-testid=plan-scale] .price#6 | #172b4d | #2c3e61 | 6.1 | 6.1
+pricing/color/[data-testid=plan-scale] .price#12 | #172b4d | #404f75 | 11.97 | 11.97
+pricing/color/.badge#3 | #0c66e4 | #266ded | 2.9 | 2.9
+pricing/color/.badge#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+pricing/color/.badge#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+pricing/background/.btn.primary#3 | #0c66e4 | #266ded | 2.9 | 2.9
+pricing/background/.btn.primary#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+pricing/background/.btn.primary#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+pricing/background/.badge#3 | #e9f2ff | #dbe4f1 | 3.0 | 3.0
+pricing/background/.badge#6 | #e9f2ff | #ced7e3 | 5.97 | 5.97
+pricing/background/.badge#12 | #e9f2ff | #b6becb | 12.03 | 12.03
+settings/color/.lede#3 | #44546f | #4d5c78 | 2.95 | 2.95
+settings/color/.lede#6 | #44546f | #556580 | 6.1 | 6.1
+settings/color/.lede#12 | #44546f | #657491 | 11.96 | 11.96
+settings/color/.help#3 | #44546f | #4d5c78 | 2.95 | 2.95
+settings/color/.help#6 | #44546f | #556580 | 6.1 | 6.1
+settings/color/.help#12 | #44546f | #657491 | 11.96 | 11.96
+settings/color/h1#3 | #172b4d | #223458 | 2.97 | 2.97
+settings/color/h1#6 | #172b4d | #2c3e61 | 6.1 | 6.1
+settings/color/h1#12 | #172b4d | #404f75 | 11.97 | 11.97
+settings/background/.btn.primary#3 | #0c66e4 | #266ded | 2.9 | 2.9
+settings/background/.btn.primary#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+settings/background/.btn.primary#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+settings/background/.toggle[aria-checked=false]#3 | #dcdfe4 | #cfd2d7 | 3.0 | 3.0
+settings/background/.toggle[aria-checked=false]#6 | #dcdfe4 | #c3c6ca | 5.96 | 5.96
+settings/background/.toggle[aria-checked=false]#12 | #dcdfe4 | #acafb4 | 12.01 | 12.01
+checkout/color/.l-pens span:first-child#3 | #44546f | #4d5c78 | 2.95 | 2.95
+checkout/color/.l-pens span:first-child#6 | #44546f | #556580 | 6.1 | 6.1
+checkout/color/.l-pens span:first-child#12 | #44546f | #657491 | 11.96 | 11.96
+checkout/color/.badge#3 | #216e4e | #2b7656 | 2.92 | 2.92
+checkout/color/.badge#6 | #216e4e | #347e5d | 5.91 | 5.91
+checkout/color/.badge#12 | #216e4e | #438e6b | 12.11 | 12.12
+checkout/color/h1#3 | #172b4d | #223458 | 2.97 | 2.97
+checkout/color/h1#6 | #172b4d | #2c3e61 | 6.1 | 6.1
+checkout/color/h1#12 | #172b4d | #404f75 | 11.97 | 11.97
+checkout/background/.pay#3 | #0c66e4 | #266ded | 2.9 | 2.9
+checkout/background/.pay#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+checkout/background/.pay#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+checkout/background/.badge#3 | #dcfff1 | #cef1e3 | 2.92 | 2.92
+checkout/background/.badge#6 | #dcfff1 | #c0e3d5 | 6.01 | 6.01
+checkout/background/.badge#12 | #dcfff1 | #a8cabc | 11.94 | 11.94
+checkout/background/.sep#3 | #dcdfe4 | #cfd2d7 | 3.0 | 3.0
+checkout/background/.sep#6 | #dcdfe4 | #c3c6ca | 5.96 | 5.96
+checkout/background/.sep#12 | #dcdfe4 | #acafb4 | 12.01 | 12.01
+inbox/color/.n3 .what#3 | #44546f | #4d5c78 | 2.95 | 2.95
+inbox/color/.n3 .what#6 | #44546f | #556580 | 6.1 | 6.1
+inbox/color/.n3 .what#12 | #44546f | #657491 | 11.96 | 11.96
+inbox/color/.top a#3 | #0c66e4 | #266ded | 2.9 | 2.9
+inbox/color/.top a#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+inbox/color/.top a#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+inbox/color/.n1 .snippet#3 | #172b4d | #223458 | 2.97 | 2.97
+inbox/color/.n1 .snippet#6 | #172b4d | #2c3e61 | 6.1 | 6.1
+inbox/color/.n1 .snippet#12 | #172b4d | #404f75 | 11.97 | 11.97
+inbox/background/.n1 .dot#3 | #0c66e4 | #266ded | 2.9 | 2.9
+inbox/background/.n1 .dot#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+inbox/background/.n1 .dot#12 | #0c66e4 | #5286ff | 12.12 | 12.12
+inbox/background/.tab .bar#3 | #0c66e4 | #266ded | 2.9 | 2.9
+inbox/background/.tab .bar#6 | #0c66e4 | #3675f5 | 6.04 | 6.04
+inbox/background/.tab .bar#12 | #0c66e4 | #5286ff | 12.12 | 12.12
