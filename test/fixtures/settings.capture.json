@@ -1,0 +1,937 @@
+{
+ "schema": "presscheck.capture/1",
+ "url": "http://127.0.0.1:44813/screens/settings.html",
+ "title": "Notification settings · Atlas",
+ "viewport": {
+  "w": 960,
+  "h": 720
+ },
+ "page": {
+  "w": 960,
+  "h": 720
+ },
+ "pageBackground": {
+  "r": 247,
+  "g": 248,
+  "b": 250,
+  "a": 1
+ },
+ "tokens": {
+  "--ds-surface-sunken": "#f7f8fa",
+  "--ds-surface": "#ffffff",
+  "--ds-text": "#172b4d",
+  "--ds-text-subtle": "#44546f",
+  "--ds-text-subtlest": "#626f86",
+  "--ds-border": "#dcdfe4",
+  "--ds-background-brand-bold": "#0c66e4",
+  "--ds-text-inverse": "#ffffff",
+  "--ds-background-neutral": "#f1f2f4",
+  "--ds-background-selected": "#e9f2ff",
+  "--ds-icon-success": "#22a06b",
+  "--ds-space-025": "2px",
+  "--ds-space-050": "4px",
+  "--ds-space-100": "8px",
+  "--ds-space-150": "12px",
+  "--ds-space-200": "16px",
+  "--ds-space-300": "24px",
+  "--ds-space-400": "32px",
+  "--ds-radius-small": "4px",
+  "--ds-radius-medium": "8px",
+  "--ds-radius-large": "12px"
+ },
+ "elements": [
+  {
+   "id": "b:0",
+   "tag": "body",
+   "selector": "body",
+   "kind": "box",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 720
+   },
+   "fill": {
+    "r": 247,
+    "g": 248,
+    "b": 250,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:3",
+   "tag": "h1",
+   "selector": "body > div.wrap > h1",
+   "kind": "text",
+   "text": "Notification settings",
+   "box": {
+    "x": 64,
+    "y": 48,
+    "w": 234.75,
+    "h": 32
+   },
+   "glyph": {
+    "x": 64,
+    "w": 234.75
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 24,
+    "weight": 600,
+    "lineHeight": 32,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:5",
+   "tag": "p",
+   "selector": "body > div.wrap > p.lede",
+   "kind": "text",
+   "text": "Choose what Atlas tells you about, and where.",
+   "box": {
+    "x": 64,
+    "y": 84,
+    "w": 305.796875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 64,
+    "w": 305.796875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:6",
+   "tag": "section",
+   "selector": "body > div.wrap > section.panel",
+   "kind": "box",
+   "box": {
+    "x": 64,
+    "y": 140,
+    "w": 832,
+    "h": 228
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "padding": {
+    "t": 7,
+    "r": 23,
+    "b": 7,
+    "l": 23
+   },
+   "gap": null
+  },
+  {
+   "id": "b:10",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(1) > div:nth-of-type(1) > div.row-title:nth-of-type(1)",
+   "kind": "text",
+   "text": "Email notifications",
+   "box": {
+    "x": 88,
+    "y": 164,
+    "w": 122.546875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 88,
+    "w": 122.546875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:12",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(1) > div:nth-of-type(1) > div.row-desc:nth-of-type(2)",
+   "kind": "text",
+   "text": "Get a summary of activity every day.",
+   "box": {
+    "x": 88,
+    "y": 186,
+    "w": 207.421875,
+    "h": 16
+   },
+   "glyph": {
+    "x": 88,
+    "w": 207.421875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 12,
+    "weight": 400,
+    "lineHeight": 16,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:13",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(1) > div.toggle:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 836,
+    "y": 173,
+    "w": 36,
+    "h": 20
+   },
+   "fill": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "padding": {
+    "t": 2,
+    "r": 2,
+    "b": 2,
+    "l": 2
+   },
+   "gap": {
+    "row": 0,
+    "column": 0
+   }
+  },
+  {
+   "id": "b:14",
+   "tag": "span",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(1) > div.toggle:nth-of-type(2) > span.knob",
+   "kind": "box",
+   "box": {
+    "x": 854,
+    "y": 175,
+    "w": 16,
+    "h": 16
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:15",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.divider:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 88,
+    "y": 218,
+    "w": 784,
+    "h": 1
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:19",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(3) > div:nth-of-type(1) > div.row-title:nth-of-type(1)",
+   "kind": "text",
+   "text": "Mentions",
+   "box": {
+    "x": 88,
+    "y": 235,
+    "w": 62.140625,
+    "h": 20
+   },
+   "glyph": {
+    "x": 88,
+    "w": 62.140625
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:21",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(3) > div:nth-of-type(1) > div.row-desc:nth-of-type(2)",
+   "kind": "text",
+   "text": "Notify me when someone mentions me.",
+   "box": {
+    "x": 88,
+    "y": 257,
+    "w": 224.984375,
+    "h": 16
+   },
+   "glyph": {
+    "x": 88,
+    "w": 224.984375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 12,
+    "weight": 400,
+    "lineHeight": 16,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:22",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(3) > div.toggle:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 836,
+    "y": 244,
+    "w": 36,
+    "h": 20
+   },
+   "fill": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "padding": {
+    "t": 2,
+    "r": 2,
+    "b": 2,
+    "l": 2
+   },
+   "gap": {
+    "row": 0,
+    "column": 0
+   }
+  },
+  {
+   "id": "b:23",
+   "tag": "span",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(3) > div.toggle:nth-of-type(2) > span.knob",
+   "kind": "box",
+   "box": {
+    "x": 854,
+    "y": 246,
+    "w": 16,
+    "h": 16
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:24",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.divider:nth-of-type(4)",
+   "kind": "box",
+   "box": {
+    "x": 88,
+    "y": 289,
+    "w": 784,
+    "h": 1
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:28",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(5) > div:nth-of-type(1) > div.row-title:nth-of-type(1)",
+   "kind": "text",
+   "text": "Weekly report",
+   "box": {
+    "x": 88,
+    "y": 306,
+    "w": 93.921875,
+    "h": 20
+   },
+   "glyph": {
+    "x": 88,
+    "w": 93.921875
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:30",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(5) > div:nth-of-type(1) > div.row-desc:nth-of-type(2)",
+   "kind": "text",
+   "text": "A digest of your team's progress.",
+   "box": {
+    "x": 88,
+    "y": 328,
+    "w": 188.75,
+    "h": 16
+   },
+   "glyph": {
+    "x": 88,
+    "w": 188.75
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 12,
+    "weight": 400,
+    "lineHeight": 16,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:31",
+   "tag": "div",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(5) > div.toggle:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 836,
+    "y": 315,
+    "w": 36,
+    "h": 20
+   },
+   "fill": {
+    "r": 220,
+    "g": 223,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "padding": {
+    "t": 2,
+    "r": 2,
+    "b": 2,
+    "l": 2
+   },
+   "gap": {
+    "row": 0,
+    "column": 0
+   }
+  },
+  {
+   "id": "b:32",
+   "tag": "span",
+   "selector": "body > div.wrap > section.panel > div.row:nth-of-type(5) > div.toggle:nth-of-type(2) > span.knob",
+   "kind": "box",
+   "box": {
+    "x": 838,
+    "y": 317,
+    "w": 16,
+    "h": 16
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "padding": {
+    "t": 0,
+    "r": 0,
+    "b": 0,
+    "l": 0
+   },
+   "gap": null
+  },
+  {
+   "id": "b:35",
+   "tag": "label",
+   "selector": "body > div.wrap > div.digest:nth-of-type(1) > label",
+   "kind": "text",
+   "text": "Send digests to",
+   "box": {
+    "x": 64,
+    "y": 412,
+    "w": 103.703125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 64,
+    "w": 103.703125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 500,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:36",
+   "tag": "input",
+   "selector": "#digest",
+   "kind": "box",
+   "box": {
+    "x": 64,
+    "y": 440,
+    "w": 400,
+    "h": 40
+   },
+   "fill": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "stroke": {
+    "color": {
+     "r": 220,
+     "g": 223,
+     "b": 228,
+     "a": 1
+    },
+    "width": 1,
+    "uniform": true
+   },
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 0,
+    "r": 11,
+    "b": 0,
+    "l": 11
+   },
+   "gap": null
+  },
+  {
+   "id": "b:37",
+   "tag": "input",
+   "selector": "#digest",
+   "kind": "text",
+   "text": "team@atlas.dev",
+   "box": {
+    "x": 76,
+    "y": 450,
+    "w": 105.833984375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 76,
+    "w": 105.833984375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, sans-serif",
+    "size": 14,
+    "weight": 400,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none",
+   "placeholder": false
+  },
+  {
+   "id": "b:39",
+   "tag": "p",
+   "selector": "body > div.wrap > div.digest:nth-of-type(1) > p.help",
+   "kind": "text",
+   "text": "We send one email a day at most.",
+   "box": {
+    "x": 64,
+    "y": 488,
+    "w": 190.4375,
+    "h": 16
+   },
+   "glyph": {
+    "x": 64,
+    "w": 190.4375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 12,
+    "weight": 400,
+    "lineHeight": 16,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 68,
+    "g": 84,
+    "b": 111,
+    "a": 1
+   },
+   "align": "left",
+   "transform": "none"
+  },
+  {
+   "id": "b:41",
+   "tag": "button",
+   "selector": "body > div.wrap > div.actions:nth-of-type(2) > button.btn:nth-of-type(1)",
+   "kind": "box",
+   "box": {
+    "x": 682.234375,
+    "y": 560,
+    "w": 79.03125,
+    "h": 40
+   },
+   "fill": {
+    "r": 241,
+    "g": 242,
+    "b": 244,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 0,
+    "r": 16,
+    "b": 0,
+    "l": 16
+   },
+   "gap": null
+  },
+  {
+   "id": "b:42",
+   "tag": "button",
+   "selector": "body > div.wrap > div.actions:nth-of-type(2) > button.btn:nth-of-type(1)",
+   "kind": "text",
+   "text": "Cancel",
+   "box": {
+    "x": 698.234375,
+    "y": 570,
+    "w": 47.03125,
+    "h": 20
+   },
+   "glyph": {
+    "x": 698.234375,
+    "w": 47.03125
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 600,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 23,
+    "g": 43,
+    "b": 77,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  },
+  {
+   "id": "b:43",
+   "tag": "button",
+   "selector": "body > div.wrap > div.actions:nth-of-type(2) > button.btn:nth-of-type(2)",
+   "kind": "box",
+   "box": {
+    "x": 769.265625,
+    "y": 560,
+    "w": 126.734375,
+    "h": 40
+   },
+   "fill": {
+    "r": 12,
+    "g": 102,
+    "b": 228,
+    "a": 1
+   },
+   "stroke": null,
+   "radius": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "padding": {
+    "t": 0,
+    "r": 16,
+    "b": 0,
+    "l": 16
+   },
+   "gap": null
+  },
+  {
+   "id": "b:44",
+   "tag": "button",
+   "selector": "body > div.wrap > div.actions:nth-of-type(2) > button.btn:nth-of-type(2)",
+   "kind": "text",
+   "text": "Save changes",
+   "box": {
+    "x": 785.265625,
+    "y": 570,
+    "w": 94.734375,
+    "h": 20
+   },
+   "glyph": {
+    "x": 785.265625,
+    "w": 94.734375
+   },
+   "lines": 1,
+   "font": {
+    "family": "Inter, system-ui, sans-serif",
+    "size": 14,
+    "weight": 600,
+    "lineHeight": 20,
+    "letterSpacing": 0,
+    "italic": false
+   },
+   "color": {
+    "r": 255,
+    "g": 255,
+    "b": 255,
+    "a": 1
+   },
+   "align": "center",
+   "transform": "none"
+  }
+ ],
+ "capturedAt": "2026-12-11T20:13:41.460Z",
+ "screenshot": {
+  "width": 960,
+  "height": 720,
+  "scale": 1,
+  "type": "image/jpeg"
+ }
+}
