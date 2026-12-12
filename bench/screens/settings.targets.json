@@ -1,0 +1,156 @@
+{
+ "screen": "settings",
+ "heldOut": false,
+ "targets": [
+  {
+   "id": "settings/spacing/.panel/margin-top",
+   "family": "spacing",
+   "selector": ".panel",
+   "prop": "margin-top"
+  },
+  {
+   "id": "settings/spacing/.panel/padding-left",
+   "family": "spacing",
+   "selector": ".panel",
+   "prop": "padding-left"
+  },
+  {
+   "id": "settings/spacing/.row-desc/margin-top",
+   "family": "spacing",
+   "selector": ".row-desc",
+   "prop": "margin-top"
+  },
+  {
+   "id": "settings/spacing/.actions/column-gap",
+   "family": "spacing",
+   "selector": ".actions",
+   "prop": "column-gap"
+  },
+  {
+   "id": "settings/spacing/.digest/margin-top",
+   "family": "spacing",
+   "selector": ".digest",
+   "prop": "margin-top"
+  },
+  {
+   "id": "settings/spacing/.help/margin-top",
+   "family": "spacing",
+   "selector": ".help",
+   "prop": "margin-top"
+  },
+  {
+   "id": "settings/font-size/h1",
+   "family": "font-size",
+   "selector": "h1",
+   "prop": "font-size"
+  },
+  {
+   "id": "settings/font-size/.lede",
+   "family": "font-size",
+   "selector": ".lede",
+   "prop": "font-size"
+  },
+  {
+   "id": "settings/font-size/.help",
+   "family": "font-size",
+   "selector": ".help",
+   "prop": "font-size"
+  },
+  {
+   "id": "settings/font-weight/.row-title",
+   "family": "font-weight",
+   "selector": ".row-title",
+   "prop": "font-weight"
+  },
+  {
+   "id": "settings/font-weight/h1",
+   "family": "font-weight",
+   "selector": "h1",
+   "prop": "font-weight"
+  },
+  {
+   "id": "settings/font-weight/.btn.primary",
+   "family": "font-weight",
+   "selector": ".btn.primary",
+   "prop": "font-weight"
+  },
+  {
+   "id": "settings/color/.lede",
+   "family": "color",
+   "selector": ".lede",
+   "prop": "color"
+  },
+  {
+   "id": "settings/color/.help",
+   "family": "color",
+   "selector": ".help",
+   "prop": "color"
+  },
+  {
+   "id": "settings/color/h1",
+   "family": "color",
+   "selector": "h1",
+   "prop": "color"
+  },
+  {
+   "id": "settings/background/.btn.primary",
+   "family": "background",
+   "selector": ".btn.primary",
+   "prop": "background-color"
+  },
+  {
+   "id": "settings/background/.toggle[aria-checked=false]",
+   "family": "background",
+   "selector": ".toggle[aria-checked=false]",
+   "prop": "background-color"
+  },
+  {
+   "id": "settings/radius/.panel",
+   "family": "radius",
+   "selector": ".panel",
+   "prop": "border-radius"
+  },
+  {
+   "id": "settings/radius/.btn.primary",
+   "family": "radius",
+   "selector": ".btn.primary",
+   "prop": "border-radius"
+  },
+  {
+   "id": "settings/height/.btn.primary",
+   "family": "height",
+   "selector": ".btn.primary",
+   "prop": "height"
+  },
+  {
+   "id": "settings/remove/.divider",
+   "family": "remove",
+   "selector": ".divider",
+   "prop": null
+  },
+  {
+   "id": "settings/remove/#digest",
+   "family": "remove",
+   "selector": "#digest",
+   "prop": null
+  },
+  {
+   "id": "settings/remove/.help",
+   "family": "remove",
+   "selector": ".help",
+   "prop": null
+  },
+  {
+   "id": "settings/text/.lede",
+   "family": "text",
+   "selector": ".lede",
+   "prop": null
+  },
+  {
+   "id": "settings/text/.btn.primary",
+   "family": "text",
+   "selector": ".btn.primary",
+   "prop": null
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification settings · Atlas</title>
+<link rel="stylesheet" href="../fonts/inter.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .wrap { width: 832px; margin-left: 64px; padding-top: 48px; min-height: 672px; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .lede { margin-top: var(--ds-space-050); font-size: 14px; line-height: 20px; color: var(--ds-text-subtle); }
+  .panel { margin-top: 36px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-medium); padding: 7px 23px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: var(--ds-space-200) 0; }
+  .row-title { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .row-desc { margin-top: var(--ds-space-025); font-size: 12px; line-height: 16px; color: var(--ds-text-subtle); }
+  .divider { height: 1px; background: var(--ds-border); }
+  .toggle { width: 36px; height: 20px; box-sizing: border-box; padding: 2px; border-radius: 10px; display: flex; justify-content: flex-start; background: var(--ds-border); }
+  .toggle[aria-checked="true"] { justify-content: flex-end; background: var(--ds-background-brand-bold); }
+  .knob { width: 16px; height: 16px; border-radius: 8px; background: var(--ds-surface); }
+  .digest { margin-top: 44px; width: 400px; }
+  .digest label { display: block; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .digest input {
+    display: block; width: 100%; height: 40px; margin-top: var(--ds-space-100); box-sizing: border-box; padding: 0 11px;
+    border: 1px solid var(--ds-border); border-radius: var(--ds-radius-small); font: 400 14px/20px Inter, sans-serif; color: var(--ds-text); background: var(--ds-surface);
+  }
+  .help { margin-top: var(--ds-space-100); font-size: 12px; line-height: 16px; color: var(--ds-text-subtle); }
+  .actions { margin-top: 56px; display: flex; justify-content: flex-end; gap: var(--ds-space-100); }
+  .btn { height: 40px; padding: 0 16px; border: 0; border-radius: var(--ds-radius-small); font-size: 14px; line-height: 20px; font-weight: 600; background: var(--ds-background-neutral); color: var(--ds-text); }
+  .btn.primary { background: var(--ds-background-brand-bold); color: var(--ds-text-inverse); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Notification settings</h1>
+  <p class="lede">Choose what Atlas tells you about, and where.</p>
+  <section class="panel">
+    <div class="row"><div><div class="row-title">Email notifications</div><div class="row-desc">Get a summary of activity every day.</div></div><div class="toggle" role="switch" aria-checked="true"><span class="knob"></span></div></div>
+    <div class="divider"></div>
+    <div class="row"><div><div class="row-title">Mentions</div><div class="row-desc">Notify me when someone mentions me.</div></div><div class="toggle" role="switch" aria-checked="true"><span class="knob"></span></div></div>
+    <div class="divider"></div>
+    <div class="row"><div><div class="row-title">Weekly report</div><div class="row-desc">A digest of your team's progress.</div></div><div class="toggle" role="switch" aria-checked="false"><span class="knob"></span></div></div>
+  </section>
+  <div class="digest">
+    <label for="digest">Send digests to</label>
+    <input id="digest" type="email" value="team@atlas.dev">
+    <p class="help">We send one email a day at most.</p>
+  </div>
+  <div class="actions"><button class="btn">Cancel</button><button class="btn primary">Save changes</button></div>
+</div>
+</body>
+</html>
