@@ -1,0 +1,183 @@
+modules:
+  jira:issuePanel:
+    - key: presscheck-panel
+      resource: panel
+      resolver:
+        function: resolver
+      title: Press Check
+      icon: resource:panel;icon.svg
+  jira:adminPage:
+    - key: presscheck-admin
+      resource: admin
+      resolver:
+        function: resolver
+      title: Press Check
+  jira:workflowValidator:
+    - key: presscheck-validator
+      name: Press Check design gate
+      description: Blocks the transition while the work item has open blocking design differences in Press Check.
+      function: validate
+      projectTypes:
+        - company-managed
+        - team-managed
+  webtrigger:
+    - key: presscheck-ingest
+      function: ingest
+      urlFormat: v2
+      response:
+        type: static
+        outputs:
+          - key: accepted
+            statusCode: 202
+            contentType: application/json
+            body: '{"status":"accepted","message":"Press Check measured the build. Open the work item to see the result."}'
+          - key: unauthorized
+            statusCode: 401
+            contentType: application/json
+            body: '{"status":"unauthorized","message":"Signature, timestamp or nonce rejected. Check PRESSCHECK_SECRET and the clock."}'
+          - key: bad-request
+            statusCode: 400
+            contentType: application/json
+            body: '{"status":"bad-request","message":"Payload is not a valid presscheck.push/1 document."}'
+          - key: not-found
+            statusCode: 404
+            contentType: application/json
+            body: '{"status":"not-found","message":"Work item not found, or the app cannot see it."}'
+          - key: too-large
+            statusCode: 413
+            contentType: application/json
+            body: '{"status":"too-large","message":"Payload over 5 MB. Lower --quality or crop with --height."}'
+          - key: error
+            statusCode: 500
+            contentType: application/json
+            body: '{"status":"error","message":"Press Check failed to process the push. See the app logs."}'
+  rovo:agent:
+    - key: presscheck-agent
+      name: Press Check
+      description: Checks built screens against their Figma designs and tells you exactly what to fix.
+      prompt: resource:agent-prompt;prompt.md
+      conversationStarters:
+        - What is off on this work item's UI?
+        - Give me the fix list for the blocking differences
+        - Explain the first deviation
+      actions:
+        - list-deviations
+        - get-design-spec
+        - get-recheck-command
+        - accept-deviation
+  rovo:mcp:
+    - key: presscheck-mcp
+      name: Press Check
+      tools:
+        - list-deviations
+        - get-design-spec
+        - get-recheck-command
+  action:
+    - key: list-deviations
+      name: List design deviations
+      function: listDeviations
+      actionVerb: GET
+      description: >-
+        Lists the open differences between the built screen and its Figma design for a Jira work item, with
+        severity, expected and actual values, the CSS selector and a suggested fix. Use it before changing UI code.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The Jira work item key, for example PC-12.
+    - key: get-design-spec
+      name: Get design spec
+      function: getDesignSpec
+      actionVerb: GET
+      description: >-
+        Returns the design values (font, colour, size, padding, radius) for one deviation, or for the whole
+        design frame when no deviation id is given.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The Jira work item key.
+        deviationId:
+          title: Deviation id
+          type: string
+          required: false
+          description: The deviation id from list-deviations, for example dev-3.
+    - key: get-recheck-command
+      name: Get re-check command
+      function: getRecheckCommand
+      actionVerb: GET
+      description: Returns the commands that re-capture the built page and send it to Press Check after a fix.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The Jira work item key.
+    - key: accept-deviation
+      name: Accept a deviation
+      function: acceptDeviation
+      actionVerb: UPDATE
+      description: >-
+        Records that a difference is intended, with the person's reason, so it stops blocking the work item.
+        Only use it when a person explicitly asks to accept a specific deviation and gives a reason.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The Jira work item key.
+        deviationId:
+          title: Deviation id
+          type: string
+          required: true
+          description: The deviation id from list-deviations.
+        reason:
+          title: Reason
+          type: string
+          required: true
+          description: Why the difference is acceptable, in the person's words.
+        scope:
+          title: Scope
+          type: string
+          required: false
+          description: issue (this work item only, the default) or always (every work item with this design element).
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: ingest
+      handler: index.ingest
+    - key: validate
+      handler: index.validate
+    - key: listDeviations
+      handler: index.listDeviations
+    - key: getDesignSpec
+      handler: index.getDesignSpec
+    - key: getRecheckCommand
+      handler: index.getRecheckCommand
+    - key: acceptDeviation
+      handler: index.acceptDeviation
+resources:
+  - key: panel
+    path: static/panel
+  - key: admin
+    path: static/admin
+  - key: sheet
+    path: static/sheet
+  - key: agent-prompt
+    path: src/rovo
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+  content:
+    # The tamper lab renders the sample page (with its <style> blocks) in a same-origin srcdoc frame.
+    styles:
+      - unsafe-inline
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
