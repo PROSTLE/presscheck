@@ -1,0 +1,195 @@
+<p align="center">
+  <img src="ui/shared/brand/app-icon.png" width="88" alt="Press Check logo: a square ruler with a check mark">
+</p>
+
+<h1 align="center">Press Check</h1>
+
+<p align="center"><b>Design review for agent-built UI, right inside Jira.</b><br>
+It measures the screen your team (or your coding agent) built against the Figma frame,<br>
+and keeps the work item out of <i>Done</i> until it actually matches.</p>
+
+<p align="center">
+  Atlassian Codegeist 2026 · Forge · Jira · Rovo · MCP
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/01-issue-panel.png" width="860" alt="The Press Check panel on a Jira work item: 77% match, Done locked, four findings shown as Figma value to build value">
+</p>
+
+---
+
+## Why we built this
+
+Coding agents are now good at turning a Figma frame into a working screen. They are fast, confident, and almost right. The heading is a weight too bold. A gap is 16px where the designer drew 24. The grey is a shade off. A divider is missing.
+
+None of this breaks a test, so it ships. Someone notices a week later, and a designer files a vague "spacing feels off" ticket that nobody can act on.
+
+People used to catch this by squinting at two windows side by side. That doesn't scale when an agent can open twenty pull requests before lunch. So we built the reviewer into the place where the work is tracked.
+
+> A *press check* is the moment a designer stands next to the printing press and compares the first sheets against the approved proof, before the whole run is printed. That is the job this app does for UI.
+
+## What it does, in one picture
+
+```mermaid
+flowchart LR
+    A["🎨 Figma frame<br/>linked on the work item"] --> E
+    B["🤖 Agent or developer<br/>builds the screen"] --> C["📸 presscheck capture<br/>real Chromium render"]
+    C -->|signed push| E["📏 Press Check engine<br/>measures every element"]
+    E --> P["Jira issue panel<br/>score + findings"]
+    E --> G{"Anything blocking?"}
+    G -->|yes| L["🔒 Done is locked"]
+    G -->|no| D["✅ Ready for Done"]
+    L --> R["Agent reads the fix list<br/>via Rovo / MCP"]
+    R --> B
+    L --> H["…or a person accepts it<br/>with a written reason"]
+    H --> D
+```
+
+Every build that gets pushed is measured the same way. The result shows up live in Jira, and the loop keeps going until the screen matches the design or a human signs off on the difference.
+
+## A quick tour
+
+### 1. The panel on every work item
+A score, a clear lock, and the top findings written the way a designer reads them: **what · where · Figma → build**. Colour findings show the two colours instead of hex codes.
+
+### 2. Review: see exactly what's off
+<img src="docs/screenshots/02-review-redlines.png" width="860" alt="Review screen: list of findings on the left, Figma design and build side by side with redlines in the middle, Figma 24px versus build 16px and the CSS fix on the right">
+
+Side by side, overlay swipe, or a boxes view of everything that was measured. Redlines are drawn on both the Figma design and the build. The inspector shows the two values and a CSS fix you can paste straight in. A redline is only drawn when its length matches the measured value, so the picture can never disagree with the number.
+
+Keyboard: `J` / `K` move, `A` accept, `C` copy the fix, `1`–`3` switch views, `F` zoom.
+
+### 3. Live: watch the agent fix it
+<img src="docs/screenshots/05-live-workspace.png" width="860" alt="Live view: a stream of builds from 77% to 100%, a before and after swipe, what was fixed, measured style changes, and an activity log">
+
+Each push slides in as it happens (Forge Realtime), so you can watch a build go from 77% to 100%. Next to it you get a before/after swipe between any two builds, which findings were fixed, the style changes **measured** between the two captures, and a log of every push, agent tool call, acceptance and gate change.
+
+### 4. The gate
+<img src="docs/screenshots/04-workflow-gate.png" width="620" alt="Workflow gate dialog: Done is locked, with two options: let your agent fix it, or accept with a reason">
+
+A Jira workflow validator stops the move to Done while blocking differences are open. That leaves two honest ways forward: let the agent fix it, or have a person accept the difference with a reason. The reason is kept with who wrote it and when.
+
+### 5. Try to break it
+<img src="docs/screenshots/08-tamper-lab.png" width="860" alt="Lab: the sample pricing page rendered live, with three planted mistakes revealed and all three caught">
+
+The Lab renders a sample page live in your own browser. Click anything and change it, or press **Plant 3 mistakes** to have it hide three random ones. Then look at what Press Check found and hit **Reveal**. It's the same capture script and the same engine the server uses. Nothing is simulated.
+
+### 6. Layers and Proof
+<p>
+  <img src="docs/screenshots/06-design-tree.png" width="425" alt="Layers view: the Figma layer tree with status dots and auto layout padding and gaps drawn on the frame">
+  <img src="docs/screenshots/07-proof.png" width="425" alt="Proof view: 96.8% caught on unseen screens, 57.1% for pixel diff, 179 of 180 caught three at a time, and an identical result when re-run in the browser">
+</p>
+
+**Layers** shows the Figma tree the way Press Check read it, with auto layout drawn on the frame. **Proof** shows the headline numbers, and **Run it here** re-runs the check in your browser on the exact same inputs. You get an identical result, down to the fingerprint.
+
+## How the measuring works
+
+This isn't a pixel diff, and it isn't an AI looking at screenshots. It is geometry:
+
+```mermaid
+flowchart TB
+    subgraph Design
+      F["Figma REST JSON"] --> N1["Normalise layers<br/>text · boxes · icons · dividers"]
+      N1 --> T["Auto layout tree<br/>gaps · padding · alignment"]
+    end
+    subgraph Build
+      W["Built page in Chromium"] --> N2["Capture every visible element<br/>computed styles, real line boxes"]
+    end
+    T --> M["Match elements<br/>Hungarian assignment"]
+    N2 --> M
+    M --> C["Compare<br/>spacing as relations, CIEDE2000 colour,<br/>type, size, radius, presence"]
+    C --> RC["Find root causes<br/>knock-on effects point to their cause"]
+    RC --> O["Findings + CSS fixes<br/>using your own design tokens"]
+```
+
+Some of the choices that make it trustworthy:
+
+- **Spacing is measured as relationships from the Figma auto layout tree**, not as absolute positions. One wrong margin is one finding, not twenty things that "moved".
+- **Root causes come first.** If the card's padding is wrong, the things it pushed around show up as side effects of that one finding.
+- **Colour uses CIEDE2000**, the standard for how different two colours look to people. Below ΔE 2, most people can't tell.
+- **Fixes speak your codebase's language.** If the build has a design token for the right value, the fix uses `var(--your-token)`.
+- **Pushes are signed** (HMAC-SHA256 with a timestamp and a single-use nonce), so nobody can fake a passing build.
+
+## Does it actually work? The numbers
+
+We tried to make this hard to fool ourselves about. The engine was **frozen and hashed before the main test**, and the test screens were written afterwards and never seen during development. Then we planted mistakes into real Chromium renders and counted.
+
+| Test | Planted mistakes | Press Check caught | Pixel diff caught |
+|---|---|---|---|
+| **Pre-registered, unseen screens** | 126 | **96.8%** (95% CI 92–99%) | 57.1% |
+| Fresh screen, written after the next freeze | 71 | **100%** (95–100%) | 23.9% |
+| Three mistakes at once, live in the browser | 180 | **179** (99.4%) | n/a |
+
+Every miss is listed with its cause in [`docs/evidence/`](docs/evidence). The maths is cross-checked against independent libraries: CIEDE2000 against colour-science, and the element matching against SciPy.
+
+What we haven't proven yet, said plainly:
+- The sample designs are Figma-format files made by our own generator, not exports from a designer's real file.
+- Everything was measured in Chromium.
+- Text with mixed inline styles in one block is compared as one text.
+
+Full tables for every run are in [`docs/RESULTS.md`](docs/RESULTS.md), and [`docs/VERIFIED.md`](docs/VERIFIED.md) keeps the list of what is and isn't verified.
+
+## How it fits together
+
+```mermaid
+sequenceDiagram
+    participant Dev as Agent / CI
+    participant CLI as presscheck CLI
+    participant WT as Forge web trigger
+    participant Svc as Press Check service
+    participant UI as Jira (panel · live · review)
+    Dev->>CLI: capture the preview URL
+    CLI->>WT: signed push (design + capture + screenshot)
+    WT->>Svc: verify signature, then measure
+    Svc-->>UI: realtime nudge, no data in the event
+    UI->>Svc: re-read through permission-checked resolvers
+    Dev->>Svc: list-deviations / get-design-spec (Rovo or MCP)
+    Dev->>CLI: fix the CSS, push again
+```
+
+Everything runs on Atlassian. It's a Forge app with no outside servers, so it signs people in with their Jira account and stores data in Forge storage. There's no second login.
+
+| Piece | Where |
+|---|---|
+| Measuring engine (no dependencies) | [`src/core/`](src/core) |
+| Forge app: service, storage, resolvers | [`src/forge/`](src/forge), [`src/index.js`](src/index.js), [`manifest.yml`](manifest.yml) |
+| Jira UI (panel, review, live, layers, proof, lab, admin) | [`ui/`](ui) → built to `static/` |
+| CLI: capture, figma, check, push | [`cli/`](cli) |
+| Benchmark, sample screens, evidence | [`bench/`](bench), [`docs/evidence/`](docs/evidence) |
+| Tests (unit, property, service, browser) | [`test/`](test) |
+
+## Try it
+
+**Without an Atlassian site**, everything runs locally with real data:
+
+```bash
+npm ci
+npx playwright install chromium
+npm run preview                    # open http://127.0.0.1:4320/jira/?issue=PC-1
+node scripts/demo-agent.mjs PC-1   # second terminal: watch builds stream into Live
+```
+
+`demo-agent.mjs` is a scripted stand-in for a coding agent. It fixes the sample one rule at a time and pushes a signed build after each fix.
+
+**On Jira Cloud:**
+
+```bash
+npm i -g @forge/cli && forge login
+forge register && forge deploy && forge install
+```
+
+Then go to **Apps → Press Check → Load sample project**, open one of the new work items, and the whole flow works with no Figma file or CLI. Judges: see [`docs/JUDGE_SETUP.md`](docs/JUDGE_SETUP.md).
+
+**Check everything yourself:**
+
+```bash
+npm run verify       # builds the UI, runs all 60 tests, scans for faked results
+npm run bench        # the full benchmark, about 8 minutes
+npm run crosscheck   # the maths against Python libraries
+```
+
+## Licence
+
+MIT. The bundled Inter font is under the SIL Open Font Licence. Press Check is an independent project and isn't affiliated with Figma.
+
+<sub>Built for Codegeist 2026 by Harshit Aryan (<a href="https://github.com/PROSTLE">@PROSTLE</a>).</sub>
