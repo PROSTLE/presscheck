@@ -1,0 +1,175 @@
+{
+ "screen": "profile",
+ "heldOut": true,
+ "freshV2": true,
+ "targets": [
+  {
+   "id": "profile/spacing/.profile/padding-top",
+   "family": "spacing",
+   "selector": ".profile",
+   "prop": "padding-top"
+  },
+  {
+   "id": "profile/spacing/.profile/row-gap",
+   "family": "spacing",
+   "selector": ".profile",
+   "prop": "row-gap"
+  },
+  {
+   "id": "profile/spacing/.who/row-gap",
+   "family": "spacing",
+   "selector": ".who",
+   "prop": "row-gap"
+  },
+  {
+   "id": "profile/spacing/.chips/column-gap",
+   "family": "spacing",
+   "selector": ".chips",
+   "prop": "column-gap"
+  },
+  {
+   "id": "profile/spacing/dl/row-gap",
+   "family": "spacing",
+   "selector": "dl",
+   "prop": "row-gap"
+  },
+  {
+   "id": "profile/spacing/.stats/padding-left",
+   "family": "spacing",
+   "selector": ".stats",
+   "prop": "padding-left"
+  },
+  {
+   "id": "profile/font-size/.who h2",
+   "family": "font-size",
+   "selector": ".who h2",
+   "prop": "font-size"
+  },
+  {
+   "id": "profile/font-size/.s-shipped b",
+   "family": "font-size",
+   "selector": ".s-shipped b",
+   "prop": "font-size"
+  },
+  {
+   "id": "profile/font-size/.chip.c-figma",
+   "family": "font-size",
+   "selector": ".chip.c-figma",
+   "prop": "font-size"
+  },
+  {
+   "id": "profile/font-weight/.who p",
+   "family": "font-weight",
+   "selector": ".who p",
+   "prop": "font-weight"
+  },
+  {
+   "id": "profile/font-weight/.k-team dd",
+   "family": "font-weight",
+   "selector": ".k-team dd",
+   "prop": "font-weight"
+  },
+  {
+   "id": "profile/font-weight/.follow",
+   "family": "font-weight",
+   "selector": ".follow",
+   "prop": "font-weight"
+  },
+  {
+   "id": "profile/color/.who p",
+   "family": "color",
+   "selector": ".who p",
+   "prop": "color"
+  },
+  {
+   "id": "profile/color/.k-loc dt",
+   "family": "color",
+   "selector": ".k-loc dt",
+   "prop": "color"
+  },
+  {
+   "id": "profile/color/.s-accepted span",
+   "family": "color",
+   "selector": ".s-accepted span",
+   "prop": "color"
+  },
+  {
+   "id": "profile/background/.follow",
+   "family": "background",
+   "selector": ".follow",
+   "prop": "background-color"
+  },
+  {
+   "id": "profile/background/.photo",
+   "family": "background",
+   "selector": ".photo",
+   "prop": "background-color"
+  },
+  {
+   "id": "profile/background/.chip.c-tokens",
+   "family": "background",
+   "selector": ".chip.c-tokens",
+   "prop": "background-color"
+  },
+  {
+   "id": "profile/radius/.profile",
+   "family": "radius",
+   "selector": ".profile",
+   "prop": "border-radius"
+  },
+  {
+   "id": "profile/radius/.msg",
+   "family": "radius",
+   "selector": ".msg",
+   "prop": "border-radius"
+  },
+  {
+   "id": "profile/radius/.chip.c-a11y",
+   "family": "radius",
+   "selector": ".chip.c-a11y",
+   "prop": "border-radius"
+  },
+  {
+   "id": "profile/height/.follow",
+   "family": "height",
+   "selector": ".follow",
+   "prop": "height"
+  },
+  {
+   "id": "profile/height/.photo",
+   "family": "height",
+   "selector": ".photo",
+   "prop": "height"
+  },
+  {
+   "id": "profile/remove/.rule",
+   "family": "remove",
+   "selector": ".rule",
+   "prop": null
+  },
+  {
+   "id": "profile/remove/.c-tokens",
+   "family": "remove",
+   "selector": ".c-tokens",
+   "prop": null
+  },
+  {
+   "id": "profile/remove/.k-joined",
+   "family": "remove",
+   "selector": ".k-joined",
+   "prop": null
+  },
+  {
+   "id": "profile/text/.who p",
+   "family": "text",
+   "selector": ".who p",
+   "prop": null
+  },
+  {
+   "id": "profile/text/.follow",
+   "family": "text",
+   "selector": ".follow",
+   "prop": null
+  }
+ ]
+}
