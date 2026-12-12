@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing · Atlas</title>
+<link rel="stylesheet" href="../fonts/inter.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .page { min-height: 760px; padding-top: 64px; box-sizing: border-box; }
+  .heading h1 { text-align: center; font-size: 32px; line-height: 40px; font-weight: 700; }
+  .heading p { margin-top: var(--ds-space-100); text-align: center; font-size: 16px; line-height: 24px; color: var(--ds-text-subtle); }
+  .plans { margin-top: 56px; display: flex; justify-content: center; align-items: flex-start; gap: var(--ds-space-300); }
+  .plan {
+    width: 280px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--ds-space-200);
+    background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-large); padding: 23px;
+  }
+  .plan.popular { border: 2px solid var(--ds-background-brand-bold); padding: 22px; }
+  .badge { align-self: flex-start; padding: 4px 8px; border-radius: 12px; background: var(--ds-background-selected); color: var(--ds-background-brand-bold); font-size: 12px; line-height: 16px; font-weight: 600; }
+  .plan h2 { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .price-row { display: flex; align-items: flex-end; gap: var(--ds-space-050); }
+  .price { font-size: 32px; line-height: 40px; font-weight: 700; }
+  .period { font-size: 14px; line-height: 20px; color: var(--ds-text-subtle); }
+  .desc { font-size: 14px; line-height: 20px; color: var(--ds-text-subtle); }
+  .rule { height: 1px; background: var(--ds-border); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-100); }
+  li { display: flex; align-items: center; gap: var(--ds-space-100); font-size: 14px; line-height: 20px; }
+  .bullet { width: 8px; height: 8px; border-radius: 2px; background: var(--ds-icon-success); }
+  .btn { height: 40px; border: 0; border-radius: var(--ds-radius-small); font-size: 14px; line-height: 20px; font-weight: 600; background: var(--ds-background-neutral); color: var(--ds-text); }
+  .btn.primary { background: var(--ds-background-brand-bold); color: var(--ds-text-inverse); }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="heading">
+    <h1>Choose your plan</h1>
+    <p>Simple pricing for growing teams.</p>
+  </header>
+  <section class="plans">
+    <article class="plan" data-testid="plan-starter">
+      <h2>Starter</h2>
+      <div class="price-row"><span class="price">$12</span><span class="period">/ month</span></div>
+      <p class="desc">For small teams getting started with planning.</p>
+      <div class="rule"></div>
+      <ul><li><span class="bullet"></span>Up to 10 users</li><li><span class="bullet"></span>2 GB storage</li><li><span class="bullet"></span>Email support</li></ul>
+      <button class="btn">Choose plan</button>
+    </article>
+    <article class="plan popular" data-testid="plan-growth">
+      <span class="badge">Most popular</span>
+      <h2>Growth</h2>
+      <div class="price-row"><span class="price">$29</span><span class="period">/ month</span></div>
+      <p class="desc">For teams that ship every week and need more control.</p>
+      <div class="rule"></div>
+      <ul><li><span class="bullet"></span>Up to 100 users</li><li><span class="bullet"></span>250 GB storage</li><li><span class="bullet"></span>Priority support</li></ul>
+      <button class="btn primary">Start free trial</button>
+    </article>
+    <article class="plan" data-testid="plan-scale">
+      <h2>Scale</h2>
+      <div class="price-row"><span class="price">$59</span><span class="period">/ month</span></div>
+      <p class="desc">For organisations with many teams and strict needs.</p>
+      <div class="rule"></div>
+      <ul><li><span class="bullet"></span>Unlimited users</li><li><span class="bullet"></span>Unlimited storage</li><li><span class="bullet"></span>Dedicated manager</li></ul>
+      <button class="btn">Choose plan</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>
