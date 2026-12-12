@@ -1,0 +1,28 @@
+/* Design tokens used by the sample builds (Atlassian-style names). Press Check reads these to suggest fixes. */
+:root {
+  --ds-surface-sunken: #f7f8fa;
+  --ds-surface: #ffffff;
+  --ds-text: #172b4d;
+  --ds-text-subtle: #44546f;
+  --ds-text-subtlest: #626f86;
+  --ds-border: #dcdfe4;
+  --ds-background-brand-bold: #0c66e4;
+  --ds-text-inverse: #ffffff;
+  --ds-background-neutral: #f1f2f4;
+  --ds-background-selected: #e9f2ff;
+  --ds-icon-success: #22a06b;
+  --ds-space-025: 2px;
+  --ds-space-050: 4px;
+  --ds-space-100: 8px;
+  --ds-space-150: 12px;
+  --ds-space-200: 16px;
+  --ds-space-300: 24px;
+  --ds-space-400: 32px;
+  --ds-radius-small: 4px;
+  --ds-radius-medium: 8px;
+  --ds-radius-large: 12px;
+}
+html, body { margin: 0; }
+body { background: var(--ds-surface-sunken); font-family: Inter, system-ui, sans-serif; color: var(--ds-text); -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
