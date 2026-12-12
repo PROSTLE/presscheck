@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Local preview · work item</title>
+<link rel="icon" href="/panel/icon.svg">
+<link rel="stylesheet" href="/panel/base.css">
+<style>
+  /* Local preview host only: a plain work-item layout to see the issue panel in context. Not part of the app. */
+  body { margin: 0; background: #fff; }
+  .bar { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #091e4224; font: 500 14px/1 var(--pc-font); color: #44546f; }
+  .bar b { color: #172b4d; }
+  .bar .pill { margin-left: auto; padding: 4px 8px; border-radius: 4px; background: #f3f0ff; color: #5e4db2; font-size: 12px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; max-width: 1240px; margin: 0 auto; padding: 20px 32px 48px; }
+  .crumbs { font: 14px var(--pc-font); color: #44546f; margin-bottom: 8px; }
+  h1.title { font: 600 24px/28px var(--pc-font); color: #172b4d; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .actions { display: flex; gap: 8px; margin-bottom: 20px; }
+  .actions span { padding: 6px 12px; border-radius: 4px; background: #091e420f; font: 500 14px var(--pc-font); color: #44546f; }
+  .desc { font: 14px/20px var(--pc-font); color: #172b4d; margin: 0 0 20px; }
+  iframe.panel { width: 100%; border: 0; display: block; min-height: 120px; }
+  .side { border: 1px solid #091e4224; border-radius: 8px; padding: 16px; font: 14px/20px var(--pc-font); align-self: start; }
+  .side dt { color: #626f86; font-size: 12px; margin-top: 12px; }
+  .side dd { margin: 2px 0 0; color: #172b4d; }
+  .status { display: inline-flex; padding: 2px 8px; border-radius: 3px; background: #e9f2ff; color: #0055cc; font: 600 12px/18px var(--pc-font); }
+</style>
+</head>
+<body>
+<div class="bar"><b>Local preview</b> · Press Check demo project <span class="pill">npm run preview</span></div>
+<div class="page">
+  <main>
+    <div class="crumbs">Projects / Press Check demo / <span id="key"></span></div>
+    <h1 class="title" id="title">Work item</h1>
+    <div class="actions"><span>Edit</span><span>Comment</span><span>Assign</span></div>
+    <p class="desc" id="desc"></p>
+    <iframe class="panel" id="panel" title="Press Check panel"></iframe>
+  </main>
+  <aside class="side">
+    <span class="status">IN PROGRESS</span>
+    <dl>
+      <dt>Assignee</dt><dd>Coding agent</dd>
+      <dt>Reporter</dt><dd>Designer</dd>
+      <dt>Linked design</dt><dd id="frame">Figma frame</dd>
+      <dt>Workflow rule</dt><dd>Press Check gate on Done</dd>
+    </dl>
+  </aside>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const issue = q.get('issue') || 'PC-1';
+  document.getElementById('key').textContent = issue;
+  if (q.get('theme') === 'dark') {
+    document.documentElement.setAttribute('data-color-mode', 'dark');
+    const st = document.createElement('style');
+    st.textContent = 'body{background:#1d2125}.bar{border-color:#a6c5e229;color:#9fadbc}.bar b,h1.title,.desc,.side dd{color:#b6c2cf}.crumbs,.side dt{color:#8c9bab}.actions span{background:#a1bdd914;color:#9fadbc}.side{border-color:#a6c5e229}';
+    document.head.append(st);
+  }
+  const f = document.getElementById('panel');
+  f.src = `/panel/?issue=${encodeURIComponent(issue)}${q.get('theme') ? `&theme=${q.get('theme')}` : ''}`;
+  fetch('/__invoke/sheet', { method: 'POST', body: JSON.stringify({ payload: { issueKey: issue }, context: { extension: { issue: { key: issue } } } }) })
+    .then((r) => r.json())
+    .then((r) => {
+      if (r.ok && r.data) {
+        document.getElementById('title').textContent = r.data.summary || issue;
+        document.getElementById('frame').textContent = `Figma frame · ${r.data.check.design.name}`;
+        document.getElementById('desc').textContent = 'Build the screen from the linked Figma frame. The Press Check panel below measures each pushed build.';
+      }
+    });
+  setInterval(() => {
+    try { f.style.height = `${f.contentDocument.body.scrollHeight + 8}px`; } catch {}
+  }, 250);
+</script>
+</body>
+</html>
