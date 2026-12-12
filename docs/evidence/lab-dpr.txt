@@ -1,0 +1,14 @@
+Tamper lab: untouched sample pages measured in the browser (Chromium, Playwright) at several device pixel ratios.
+Command: node bench/lab-dpr.mjs   Date: 2026-12-12T08:20Z
+dpr 1 sign-in: 100% | untouched page: clean
+dpr 1 pricing: 100% | untouched page: clean
+dpr 1 settings: 100% | untouched page: clean
+dpr 1.25 sign-in: 100% | untouched page: clean
+dpr 1.25 pricing: 100% | untouched page: clean
+dpr 1.25 settings: 100% | untouched page: clean
+dpr 1.5 sign-in: 100% | untouched page: clean
+dpr 1.5 pricing: 100% | untouched page: clean
+dpr 1.5 settings: 100% | untouched page: clean
+dpr 2 sign-in: 100% | untouched page: clean
+dpr 2 pricing: 100% | untouched page: clean
+dpr 2 settings: 100% | untouched page: clean

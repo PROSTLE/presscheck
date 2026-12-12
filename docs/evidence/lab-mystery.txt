@@ -1,0 +1,8 @@
+Tamper lab, 3 mistakes planted at once per round (seeded), judged like the benchmark (new root finding of the right kind on the target).
+Date: 2026-12-12T08:20:36.837Z  Browser: Chromium (Playwright)  Preview: http://127.0.0.1:4320
+sign-in   20 rounds, 60 mistakes: caught 59 (untouched page: clean)
+pricing   20 rounds, 60 mistakes: caught 60 (untouched page: clean)
+settings  20 rounds, 60 mistakes: caught 60 (untouched page: clean)
+ALL: caught 179 of 180 (99.4%)
+Misses:
+sign-in round 15: Caught 2 of 3 | Header → Email field · gap | margin-top 24px → 32px | #email | height 40px → 46px | Divider · missing | hidden (display: none)
