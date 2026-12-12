@@ -1,0 +1,1741 @@
+{
+ "name": "Press Check samples / inbox",
+ "lastModified": "2026-12-12T00:00:00Z",
+ "version": "1",
+ "nodes": {
+  "1:1": {
+   "document": {
+    "id": "1:1",
+    "name": "Inbox",
+    "type": "FRAME",
+    "visible": true,
+    "absoluteBoundingBox": {
+     "x": 0,
+     "y": 0,
+     "width": 960,
+     "height": 720
+    },
+    "absoluteRenderBounds": {
+     "x": 0,
+     "y": 0,
+     "width": 960,
+     "height": 720
+    },
+    "fills": [
+     {
+      "blendMode": "NORMAL",
+      "type": "SOLID",
+      "color": {
+       "r": 0.9686274509803922,
+       "g": 0.9725490196078431,
+       "b": 0.9803921568627451,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "cornerRadius": 0,
+    "clipsContent": false,
+    "layoutMode": "NONE",
+    "children": [
+     {
+      "id": "1:2",
+      "name": "Inbox header",
+      "type": "FRAME",
+      "visible": true,
+      "absoluteBoundingBox": {
+       "x": 64,
+       "y": 40,
+       "width": 832,
+       "height": 32
+      },
+      "absoluteRenderBounds": {
+       "x": 64,
+       "y": 40,
+       "width": 832,
+       "height": 32
+      },
+      "fills": [],
+      "strokes": [],
+      "strokeWeight": 1,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 0,
+      "clipsContent": false,
+      "layoutMode": "HORIZONTAL",
+      "paddingTop": 0,
+      "paddingRight": 0,
+      "paddingBottom": 0,
+      "paddingLeft": 0,
+      "itemSpacing": 0,
+      "primaryAxisAlignItems": "SPACE_BETWEEN",
+      "primaryAxisSizingMode": "FIXED",
+      "counterAxisAlignItems": "CENTER",
+      "children": [
+       {
+        "id": "1:3",
+        "name": "Inbox title",
+        "type": "TEXT",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 40,
+         "width": 64.06640625,
+         "height": 32
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 40,
+         "width": 64.06640625,
+         "height": 32
+        },
+        "characters": "Inbox",
+        "style": {
+         "fontFamily": "Inter",
+         "fontPostScriptName": "Inter-SemiBold",
+         "fontWeight": 600,
+         "fontSize": 24,
+         "textAlignHorizontal": "LEFT",
+         "textAlignVertical": "TOP",
+         "letterSpacing": 0,
+         "lineHeightPx": 32,
+         "lineHeightUnit": "PIXELS",
+         "textAutoResize": "WIDTH_AND_HEIGHT"
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.09019607843137255,
+           "g": 0.16862745098039217,
+           "b": 0.30196078431372547,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": []
+       },
+       {
+        "id": "1:4",
+        "name": "Mark all",
+        "type": "TEXT",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 790.0087890625,
+         "y": 46,
+         "width": 105.9912109375,
+         "height": 20
+        },
+        "absoluteRenderBounds": {
+         "x": 790.0087890625,
+         "y": 46,
+         "width": 105.9912109375,
+         "height": 20
+        },
+        "characters": "Mark all as read",
+        "style": {
+         "fontFamily": "Inter",
+         "fontPostScriptName": "Inter-Medium",
+         "fontWeight": 500,
+         "fontSize": 14,
+         "textAlignHorizontal": "LEFT",
+         "textAlignVertical": "TOP",
+         "letterSpacing": 0,
+         "lineHeightPx": 20,
+         "lineHeightUnit": "PIXELS",
+         "textAutoResize": "WIDTH_AND_HEIGHT"
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.047058823529411764,
+           "g": 0.4,
+           "b": 0.8941176470588236,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": []
+       }
+      ]
+     },
+     {
+      "id": "1:5",
+      "name": "Tabs",
+      "type": "FRAME",
+      "visible": true,
+      "absoluteBoundingBox": {
+       "x": 64,
+       "y": 92,
+       "width": 832,
+       "height": 28
+      },
+      "absoluteRenderBounds": {
+       "x": 64,
+       "y": 92,
+       "width": 832,
+       "height": 28
+      },
+      "fills": [],
+      "strokes": [],
+      "strokeWeight": 1,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 0,
+      "clipsContent": false,
+      "layoutMode": "HORIZONTAL",
+      "paddingTop": 0,
+      "paddingRight": 0,
+      "paddingBottom": 0,
+      "paddingLeft": 0,
+      "itemSpacing": 24,
+      "primaryAxisAlignItems": "MIN",
+      "primaryAxisSizingMode": "FIXED",
+      "counterAxisAlignItems": "MIN",
+      "children": [
+       {
+        "id": "1:6",
+        "name": "All tab",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 92,
+         "width": 17.513671875,
+         "height": 28
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 92,
+         "width": 17.513671875,
+         "height": 28
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 6,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:7",
+          "name": "All tab text",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 64,
+           "y": 92,
+           "width": 17.513671875,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 64,
+           "y": 92,
+           "width": 17.513671875,
+           "height": 20
+          },
+          "characters": "All",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-SemiBold",
+           "fontWeight": 600,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.047058823529411764,
+             "g": 0.4,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         },
+         {
+          "id": "1:8",
+          "name": "Tab underline",
+          "type": "RECTANGLE",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 64,
+           "y": 118,
+           "width": 17.513671875,
+           "height": 2
+          },
+          "absoluteRenderBounds": {
+           "x": 64,
+           "y": 118,
+           "width": 17.513671875,
+           "height": 2
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.047058823529411764,
+             "g": 0.4,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false
+         }
+        ]
+       },
+       {
+        "id": "1:9",
+        "name": "Mentions tab",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 105.513671875,
+         "y": 92,
+         "width": 62.1318359375,
+         "height": 20
+        },
+        "absoluteRenderBounds": {
+         "x": 105.513671875,
+         "y": 92,
+         "width": 62.1318359375,
+         "height": 20
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 6,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:10",
+          "name": "Mentions tab text",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 105.513671875,
+           "y": 92,
+           "width": 62.1318359375,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 105.513671875,
+           "y": 92,
+           "width": 62.1318359375,
+           "height": 20
+          },
+          "characters": "Mentions",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Medium",
+           "fontWeight": 500,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.26666666666666666,
+             "g": 0.32941176470588235,
+             "b": 0.43529411764705883,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         }
+        ]
+       },
+       {
+        "id": "1:11",
+        "name": "Assigned tab",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 191.6455078125,
+         "y": 92,
+         "width": 62.453125,
+         "height": 20
+        },
+        "absoluteRenderBounds": {
+         "x": 191.6455078125,
+         "y": 92,
+         "width": 62.453125,
+         "height": 20
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "itemSpacing": 6,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:12",
+          "name": "Assigned tab text",
+          "type": "TEXT",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 191.6455078125,
+           "y": 92,
+           "width": 62.453125,
+           "height": 20
+          },
+          "absoluteRenderBounds": {
+           "x": 191.6455078125,
+           "y": 92,
+           "width": 62.453125,
+           "height": 20
+          },
+          "characters": "Assigned",
+          "style": {
+           "fontFamily": "Inter",
+           "fontPostScriptName": "Inter-Medium",
+           "fontWeight": 500,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "textAlignVertical": "TOP",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.26666666666666666,
+             "g": 0.32941176470588235,
+             "b": 0.43529411764705883,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "1:13",
+      "name": "Tabs divider",
+      "type": "RECTANGLE",
+      "visible": true,
+      "absoluteBoundingBox": {
+       "x": 64,
+       "y": 120,
+       "width": 832,
+       "height": 1
+      },
+      "absoluteRenderBounds": {
+       "x": 64,
+       "y": 120,
+       "width": 832,
+       "height": 1
+      },
+      "fills": [
+       {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+         "r": 0.8627450980392157,
+         "g": 0.8745098039215686,
+         "b": 0.8941176470588236,
+         "a": 1
+        }
+       }
+      ],
+      "strokes": [],
+      "strokeWeight": 1,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 0,
+      "clipsContent": false
+     },
+     {
+      "id": "1:14",
+      "name": "Notes",
+      "type": "FRAME",
+      "visible": true,
+      "absoluteBoundingBox": {
+       "x": 64,
+       "y": 141,
+       "width": 832,
+       "height": 290
+      },
+      "absoluteRenderBounds": {
+       "x": 64,
+       "y": 141,
+       "width": 832,
+       "height": 290
+      },
+      "fills": [
+       {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+         "r": 1,
+         "g": 1,
+         "b": 1,
+         "a": 1
+        }
+       }
+      ],
+      "strokes": [
+       {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+         "r": 0.8627450980392157,
+         "g": 0.8745098039215686,
+         "b": 0.8941176470588236,
+         "a": 1
+        }
+       }
+      ],
+      "strokeWeight": 1,
+      "strokeAlign": "INSIDE",
+      "cornerRadius": 8,
+      "clipsContent": false,
+      "layoutMode": "VERTICAL",
+      "paddingTop": 0,
+      "paddingRight": 0,
+      "paddingBottom": 0,
+      "paddingLeft": 0,
+      "itemSpacing": 0,
+      "primaryAxisAlignItems": "MIN",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisAlignItems": "MIN",
+      "children": [
+       {
+        "id": "1:15",
+        "name": "Meera Iyer row",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 141,
+         "width": 832,
+         "height": 96
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 141,
+         "width": 832,
+         "height": 96
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "HORIZONTAL",
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "itemSpacing": 12,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:16",
+          "name": "Avatar",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 80,
+           "y": 157,
+           "width": 32,
+           "height": 32
+          },
+          "absoluteRenderBounds": {
+           "x": 80,
+           "y": 157,
+           "width": 32,
+           "height": 32
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false,
+          "layoutMode": "NONE",
+          "children": [
+           {
+            "id": "1:17",
+            "name": "Avatar circle",
+            "type": "ELLIPSE",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 80,
+             "y": 157,
+             "width": 32,
+             "height": 32
+            },
+            "absoluteRenderBounds": {
+             "x": 80,
+             "y": 157,
+             "width": 32,
+             "height": 32
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.43137254901960786,
+               "g": 0.36470588235294116,
+               "b": 0.7764705882352941,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "cornerRadius": 0,
+            "clipsContent": false
+           }
+          ]
+         },
+         {
+          "id": "1:18",
+          "name": "Note body",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 124,
+           "y": 157,
+           "width": 736,
+           "height": 64
+          },
+          "absoluteRenderBounds": {
+           "x": 124,
+           "y": 157,
+           "width": 736,
+           "height": 64
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false,
+          "layoutMode": "VERTICAL",
+          "paddingTop": 0,
+          "paddingRight": 0,
+          "paddingBottom": 0,
+          "paddingLeft": 0,
+          "itemSpacing": 4,
+          "primaryAxisAlignItems": "MIN",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisAlignItems": "MIN",
+          "children": [
+           {
+            "id": "1:19",
+            "name": "Note heading",
+            "type": "FRAME",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 157,
+             "width": 176.54296875,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 157,
+             "width": 176.54296875,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "cornerRadius": 0,
+            "clipsContent": false,
+            "layoutMode": "HORIZONTAL",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "itemSpacing": 6,
+            "primaryAxisAlignItems": "MIN",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "1:20",
+              "name": "Note name",
+              "type": "TEXT",
+              "visible": true,
+              "absoluteBoundingBox": {
+               "x": 124,
+               "y": 157,
+               "width": 72.26953125,
+               "height": 20
+              },
+              "absoluteRenderBounds": {
+               "x": 124,
+               "y": 157,
+               "width": 72.26953125,
+               "height": 20
+              },
+              "characters": "Meera Iyer",
+              "style": {
+               "fontFamily": "Inter",
+               "fontPostScriptName": "Inter-SemiBold",
+               "fontWeight": 600,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "textAlignVertical": "TOP",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              },
+              "fills": [
+               {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019607843137255,
+                 "g": 0.16862745098039217,
+                 "b": 0.30196078431372547,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": []
+             },
+             {
+              "id": "1:21",
+              "name": "Note action",
+              "type": "TEXT",
+              "visible": true,
+              "absoluteBoundingBox": {
+               "x": 202.26953125,
+               "y": 157,
+               "width": 98.2734375,
+               "height": 20
+              },
+              "absoluteRenderBounds": {
+               "x": 202.26953125,
+               "y": 157,
+               "width": 98.2734375,
+               "height": 20
+              },
+              "characters": "mentioned you",
+              "style": {
+               "fontFamily": "Inter",
+               "fontPostScriptName": "Inter-Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "textAlignVertical": "TOP",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              },
+              "fills": [
+               {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                 "r": 0.26666666666666666,
+                 "g": 0.32941176470588235,
+                 "b": 0.43529411764705883,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": []
+             }
+            ]
+           },
+           {
+            "id": "1:22",
+            "name": "Note snippet",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 181,
+             "width": 736,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 181,
+             "width": 736,
+             "height": 20
+            },
+            "characters": "Can you check the spacing on the new pricing cards before Friday?",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019607843137255,
+               "g": 0.16862745098039217,
+               "b": 0.30196078431372547,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           },
+           {
+            "id": "1:23",
+            "name": "Note time",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 205,
+             "width": 55.869140625,
+             "height": 16
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 205,
+             "width": 55.869140625,
+             "height": 16
+            },
+            "characters": "2 min ago",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 12,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 16,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.26666666666666666,
+               "g": 0.32941176470588235,
+               "b": 0.43529411764705883,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           }
+          ]
+         },
+         {
+          "id": "1:24",
+          "name": "Unread dot",
+          "type": "RECTANGLE",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 872,
+           "y": 157,
+           "width": 8,
+           "height": 8
+          },
+          "absoluteRenderBounds": {
+           "x": 872,
+           "y": 157,
+           "width": 8,
+           "height": 8
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.047058823529411764,
+             "g": 0.4,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 4,
+          "clipsContent": false
+         }
+        ]
+       },
+       {
+        "id": "1:25",
+        "name": "Note divider",
+        "type": "RECTANGLE",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 237,
+         "width": 832,
+         "height": 1
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 237,
+         "width": 832,
+         "height": 1
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.8627450980392157,
+           "g": 0.8745098039215686,
+           "b": 0.8941176470588236,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false
+       },
+       {
+        "id": "1:26",
+        "name": "Arjun Rao row",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 238,
+         "width": 832,
+         "height": 96
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 238,
+         "width": 832,
+         "height": 96
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "HORIZONTAL",
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "itemSpacing": 12,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:27",
+          "name": "Avatar",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 80,
+           "y": 254,
+           "width": 32,
+           "height": 32
+          },
+          "absoluteRenderBounds": {
+           "x": 80,
+           "y": 254,
+           "width": 32,
+           "height": 32
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false,
+          "layoutMode": "NONE",
+          "children": [
+           {
+            "id": "1:28",
+            "name": "Avatar circle",
+            "type": "ELLIPSE",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 80,
+             "y": 254,
+             "width": 32,
+             "height": 32
+            },
+            "absoluteRenderBounds": {
+             "x": 80,
+             "y": 254,
+             "width": 32,
+             "height": 32
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.11372549019607843,
+               "g": 0.47843137254901963,
+               "b": 0.9882352941176471,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "cornerRadius": 0,
+            "clipsContent": false
+           }
+          ]
+         },
+         {
+          "id": "1:29",
+          "name": "Note body",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 124,
+           "y": 254,
+           "width": 736,
+           "height": 64
+          },
+          "absoluteRenderBounds": {
+           "x": 124,
+           "y": 254,
+           "width": 736,
+           "height": 64
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false,
+          "layoutMode": "VERTICAL",
+          "paddingTop": 0,
+          "paddingRight": 0,
+          "paddingBottom": 0,
+          "paddingLeft": 0,
+          "itemSpacing": 4,
+          "primaryAxisAlignItems": "MIN",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisAlignItems": "MIN",
+          "children": [
+           {
+            "id": "1:30",
+            "name": "Note heading",
+            "type": "FRAME",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 254,
+             "width": 217.1552734375,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 254,
+             "width": 217.1552734375,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "cornerRadius": 0,
+            "clipsContent": false,
+            "layoutMode": "HORIZONTAL",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "itemSpacing": 6,
+            "primaryAxisAlignItems": "MIN",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "1:31",
+              "name": "Note name",
+              "type": "TEXT",
+              "visible": true,
+              "absoluteBoundingBox": {
+               "x": 124,
+               "y": 254,
+               "width": 65.912109375,
+               "height": 20
+              },
+              "absoluteRenderBounds": {
+               "x": 124,
+               "y": 254,
+               "width": 65.912109375,
+               "height": 20
+              },
+              "characters": "Arjun Rao",
+              "style": {
+               "fontFamily": "Inter",
+               "fontPostScriptName": "Inter-SemiBold",
+               "fontWeight": 600,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "textAlignVertical": "TOP",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              },
+              "fills": [
+               {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019607843137255,
+                 "g": 0.16862745098039217,
+                 "b": 0.30196078431372547,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": []
+             },
+             {
+              "id": "1:32",
+              "name": "Note action",
+              "type": "TEXT",
+              "visible": true,
+              "absoluteBoundingBox": {
+               "x": 195.912109375,
+               "y": 254,
+               "width": 145.2431640625,
+               "height": 20
+              },
+              "absoluteRenderBounds": {
+               "x": 195.912109375,
+               "y": 254,
+               "width": 145.2431640625,
+               "height": 20
+              },
+              "characters": "assigned you ATL-214",
+              "style": {
+               "fontFamily": "Inter",
+               "fontPostScriptName": "Inter-Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "textAlignVertical": "TOP",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              },
+              "fills": [
+               {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                 "r": 0.26666666666666666,
+                 "g": 0.32941176470588235,
+                 "b": 0.43529411764705883,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": []
+             }
+            ]
+           },
+           {
+            "id": "1:33",
+            "name": "Note snippet",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 278,
+             "width": 736,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 278,
+             "width": 736,
+             "height": 20
+            },
+            "characters": "Fix the button height on the settings page so it matches the design system.",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019607843137255,
+               "g": 0.16862745098039217,
+               "b": 0.30196078431372547,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           },
+           {
+            "id": "1:34",
+            "name": "Note time",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 302,
+             "width": 58.828125,
+             "height": 16
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 302,
+             "width": 58.828125,
+             "height": 16
+            },
+            "characters": "1 hour ago",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 12,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 16,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.26666666666666666,
+               "g": 0.32941176470588235,
+               "b": 0.43529411764705883,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           }
+          ]
+         },
+         {
+          "id": "1:35",
+          "name": "Unread dot",
+          "type": "RECTANGLE",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 872,
+           "y": 254,
+           "width": 8,
+           "height": 8
+          },
+          "absoluteRenderBounds": {
+           "x": 872,
+           "y": 254,
+           "width": 8,
+           "height": 8
+          },
+          "fills": [
+           {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+             "r": 0.047058823529411764,
+             "g": 0.4,
+             "b": 0.8941176470588236,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 4,
+          "clipsContent": false
+         }
+        ]
+       },
+       {
+        "id": "1:36",
+        "name": "Note divider",
+        "type": "RECTANGLE",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 334,
+         "width": 832,
+         "height": 1
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 334,
+         "width": 832,
+         "height": 1
+        },
+        "fills": [
+         {
+          "blendMode": "NORMAL",
+          "type": "SOLID",
+          "color": {
+           "r": 0.8627450980392157,
+           "g": 0.8745098039215686,
+           "b": 0.8941176470588236,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false
+       },
+       {
+        "id": "1:37",
+        "name": "Sara Khan row",
+        "type": "FRAME",
+        "visible": true,
+        "absoluteBoundingBox": {
+         "x": 64,
+         "y": 335,
+         "width": 832,
+         "height": 96
+        },
+        "absoluteRenderBounds": {
+         "x": 64,
+         "y": 335,
+         "width": 832,
+         "height": 96
+        },
+        "fills": [],
+        "strokes": [],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 0,
+        "clipsContent": false,
+        "layoutMode": "HORIZONTAL",
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "itemSpacing": 12,
+        "primaryAxisAlignItems": "MIN",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisAlignItems": "MIN",
+        "children": [
+         {
+          "id": "1:38",
+          "name": "Avatar",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 80,
+           "y": 351,
+           "width": 32,
+           "height": 32
+          },
+          "absoluteRenderBounds": {
+           "x": 80,
+           "y": 351,
+           "width": 32,
+           "height": 32
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false,
+          "layoutMode": "NONE",
+          "children": [
+           {
+            "id": "1:39",
+            "name": "Avatar circle",
+            "type": "ELLIPSE",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 80,
+             "y": 351,
+             "width": 32,
+             "height": 32
+            },
+            "absoluteRenderBounds": {
+             "x": 80,
+             "y": 351,
+             "width": 32,
+             "height": 32
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.13333333333333333,
+               "g": 0.6274509803921569,
+               "b": 0.4196078431372549,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "cornerRadius": 0,
+            "clipsContent": false
+           }
+          ]
+         },
+         {
+          "id": "1:40",
+          "name": "Note body",
+          "type": "FRAME",
+          "visible": true,
+          "absoluteBoundingBox": {
+           "x": 124,
+           "y": 351,
+           "width": 756,
+           "height": 64
+          },
+          "absoluteRenderBounds": {
+           "x": 124,
+           "y": 351,
+           "width": 756,
+           "height": 64
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeWeight": 1,
+          "strokeAlign": "INSIDE",
+          "cornerRadius": 0,
+          "clipsContent": false,
+          "layoutMode": "VERTICAL",
+          "paddingTop": 0,
+          "paddingRight": 0,
+          "paddingBottom": 0,
+          "paddingLeft": 0,
+          "itemSpacing": 4,
+          "primaryAxisAlignItems": "MIN",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisAlignItems": "MIN",
+          "children": [
+           {
+            "id": "1:41",
+            "name": "Note heading",
+            "type": "FRAME",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 351,
+             "width": 153.6904296875,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 351,
+             "width": 153.6904296875,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "cornerRadius": 0,
+            "clipsContent": false,
+            "layoutMode": "HORIZONTAL",
+            "paddingTop": 0,
+            "paddingRight": 0,
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "itemSpacing": 6,
+            "primaryAxisAlignItems": "MIN",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "1:42",
+              "name": "Note name",
+              "type": "TEXT",
+              "visible": true,
+              "absoluteBoundingBox": {
+               "x": 124,
+               "y": 351,
+               "width": 69.1591796875,
+               "height": 20
+              },
+              "absoluteRenderBounds": {
+               "x": 124,
+               "y": 351,
+               "width": 69.1591796875,
+               "height": 20
+              },
+              "characters": "Sara Khan",
+              "style": {
+               "fontFamily": "Inter",
+               "fontPostScriptName": "Inter-SemiBold",
+               "fontWeight": 600,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "textAlignVertical": "TOP",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              },
+              "fills": [
+               {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019607843137255,
+                 "g": 0.16862745098039217,
+                 "b": 0.30196078431372547,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": []
+             },
+             {
+              "id": "1:43",
+              "name": "Note action",
+              "type": "TEXT",
+              "visible": true,
+              "absoluteBoundingBox": {
+               "x": 199.1591796875,
+               "y": 351,
+               "width": 78.53125,
+               "height": 20
+              },
+              "absoluteRenderBounds": {
+               "x": 199.1591796875,
+               "y": 351,
+               "width": 78.53125,
+               "height": 20
+              },
+              "characters": "commented",
+              "style": {
+               "fontFamily": "Inter",
+               "fontPostScriptName": "Inter-Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "textAlignVertical": "TOP",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              },
+              "fills": [
+               {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                 "r": 0.26666666666666666,
+                 "g": 0.32941176470588235,
+                 "b": 0.43529411764705883,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": []
+             }
+            ]
+           },
+           {
+            "id": "1:44",
+            "name": "Note snippet",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 375,
+             "width": 756,
+             "height": 20
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 375,
+             "width": 756,
+             "height": 20
+            },
+            "characters": "Looks good to me. Shipping it after the review.",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019607843137255,
+               "g": 0.16862745098039217,
+               "b": 0.30196078431372547,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           },
+           {
+            "id": "1:45",
+            "name": "Note time",
+            "type": "TEXT",
+            "visible": true,
+            "absoluteBoundingBox": {
+             "x": 124,
+             "y": 399,
+             "width": 56.33203125,
+             "height": 16
+            },
+            "absoluteRenderBounds": {
+             "x": 124,
+             "y": 399,
+             "width": 56.33203125,
+             "height": 16
+            },
+            "characters": "Yesterday",
+            "style": {
+             "fontFamily": "Inter",
+             "fontPostScriptName": "Inter-Regular",
+             "fontWeight": 400,
+             "fontSize": 12,
+             "textAlignHorizontal": "LEFT",
+             "textAlignVertical": "TOP",
+             "letterSpacing": 0,
+             "lineHeightPx": 16,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            },
+            "fills": [
+             {
+              "blendMode": "NORMAL",
+              "type": "SOLID",
+              "color": {
+               "r": 0.26666666666666666,
+               "g": 0.32941176470588235,
+               "b": 0.43529411764705883,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "components": {},
+   "styles": {},
+   "schemaVersion": 0
+  }
+ }
+}

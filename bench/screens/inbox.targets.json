@@ -1,0 +1,156 @@
+{
+ "screen": "inbox",
+ "heldOut": true,
+ "targets": [
+  {
+   "id": "inbox/spacing/.tabs/margin-top",
+   "family": "spacing",
+   "selector": ".tabs",
+   "prop": "margin-top"
+  },
+  {
+   "id": "inbox/spacing/.tabs/column-gap",
+   "family": "spacing",
+   "selector": ".tabs",
+   "prop": "column-gap"
+  },
+  {
+   "id": "inbox/spacing/.note.n1/padding-left",
+   "family": "spacing",
+   "selector": ".note.n1",
+   "prop": "padding-left"
+  },
+  {
+   "id": "inbox/spacing/.n2 .body/row-gap",
+   "family": "spacing",
+   "selector": ".n2 .body",
+   "prop": "row-gap"
+  },
+  {
+   "id": "inbox/spacing/.notes/margin-top",
+   "family": "spacing",
+   "selector": ".notes",
+   "prop": "margin-top"
+  },
+  {
+   "id": "inbox/spacing/.who/column-gap",
+   "family": "spacing",
+   "selector": ".who",
+   "prop": "column-gap"
+  },
+  {
+   "id": "inbox/font-size/h1",
+   "family": "font-size",
+   "selector": "h1",
+   "prop": "font-size"
+  },
+  {
+   "id": "inbox/font-size/.n1 .snippet",
+   "family": "font-size",
+   "selector": ".n1 .snippet",
+   "prop": "font-size"
+  },
+  {
+   "id": "inbox/font-size/.when",
+   "family": "font-size",
+   "selector": ".when",
+   "prop": "font-size"
+  },
+  {
+   "id": "inbox/font-weight/.n2 .name",
+   "family": "font-weight",
+   "selector": ".n2 .name",
+   "prop": "font-weight"
+  },
+  {
+   "id": "inbox/font-weight/.top a",
+   "family": "font-weight",
+   "selector": ".top a",
+   "prop": "font-weight"
+  },
+  {
+   "id": "inbox/font-weight/.tab.on",
+   "family": "font-weight",
+   "selector": ".tab.on",
+   "prop": "font-weight"
+  },
+  {
+   "id": "inbox/color/.n3 .what",
+   "family": "color",
+   "selector": ".n3 .what",
+   "prop": "color"
+  },
+  {
+   "id": "inbox/color/.top a",
+   "family": "color",
+   "selector": ".top a",
+   "prop": "color"
+  },
+  {
+   "id": "inbox/color/.n1 .snippet",
+   "family": "color",
+   "selector": ".n1 .snippet",
+   "prop": "color"
+  },
+  {
+   "id": "inbox/background/.n1 .dot",
+   "family": "background",
+   "selector": ".n1 .dot",
+   "prop": "background-color"
+  },
+  {
+   "id": "inbox/background/.tab .bar",
+   "family": "background",
+   "selector": ".tab .bar",
+   "prop": "background-color"
+  },
+  {
+   "id": "inbox/radius/.notes",
+   "family": "radius",
+   "selector": ".notes",
+   "prop": "border-radius"
+  },
+  {
+   "id": "inbox/radius/.dot",
+   "family": "radius",
+   "selector": ".dot",
+   "prop": "border-radius"
+  },
+  {
+   "id": "inbox/height/.tab .bar",
+   "family": "height",
+   "selector": ".tab .bar",
+   "prop": "height"
+  },
+  {
+   "id": "inbox/remove/.n2 .dot",
+   "family": "remove",
+   "selector": ".n2 .dot",
+   "prop": null
+  },
+  {
+   "id": "inbox/remove/.n3 .avatar",
+   "family": "remove",
+   "selector": ".n3 .avatar",
+   "prop": null
+  },
+  {
+   "id": "inbox/remove/.tab .bar",
+   "family": "remove",
+   "selector": ".tab .bar",
+   "prop": null
+  },
+  {
+   "id": "inbox/text/.n2 .what",
+   "family": "text",
+   "selector": ".n2 .what",
+   "prop": null
+  },
+  {
+   "id": "inbox/text/.top a",
+   "family": "text",
+   "selector": ".top a",
+   "prop": null
+  }
+ ]
+}

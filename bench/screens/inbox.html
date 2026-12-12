@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inbox · Atlas</title>
+<link rel="stylesheet" href="../fonts/inter.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .wrap { width: 832px; margin-left: 64px; padding-top: 40px; min-height: 680px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .top a { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ds-background-brand-bold); text-decoration: none; }
+  .tabs { margin-top: 20px; display: flex; gap: var(--ds-space-300); border-bottom: 1px solid var(--ds-border); }
+  .tab { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ds-text-subtle); text-decoration: none; }
+  .tab.on { font-weight: 600; color: var(--ds-background-brand-bold); }
+  .tab .bar { height: 2px; background: var(--ds-background-brand-bold); }
+  .notes { list-style: none; margin: 20px 0 0; padding: 0; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-medium); }
+  .note { display: flex; align-items: flex-start; gap: var(--ds-space-150); padding: var(--ds-space-200); }
+  .note + .note { border-top: 1px solid var(--ds-border); }
+  .avatar { flex: none; display: block; }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .who { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; }
+  .who .name { font-weight: 600; }
+  .who .what { color: var(--ds-text-subtle); }
+  .snippet { font-size: 14px; line-height: 20px; }
+  .when { font-size: 12px; line-height: 16px; color: var(--ds-text-subtle); }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--ds-background-brand-bold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Inbox</h1><a href="#read">Mark all as read</a></div>
+  <nav class="tabs"><a class="tab on" href="#all">All<span class="bar"></span></a><a class="tab" href="#mentions">Mentions</a><a class="tab" href="#assigned">Assigned</a></nav>
+  <ul class="notes">
+    <li class="note n1"><svg class="avatar" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#6E5DC6"/></svg><div class="body"><div class="who"><span class="name">Meera Iyer</span><span class="what">mentioned you</span></div><p class="snippet">Can you check the spacing on the new pricing cards before Friday?</p><span class="when">2 min ago</span></div><span class="dot"></span></li>
+    <li class="note n2"><svg class="avatar" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1D7AFC"/></svg><div class="body"><div class="who"><span class="name">Arjun Rao</span><span class="what">assigned you ATL-214</span></div><p class="snippet">Fix the button height on the settings page so it matches the design system.</p><span class="when">1 hour ago</span></div><span class="dot"></span></li>
+    <li class="note n3"><svg class="avatar" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#22A06B"/></svg><div class="body"><div class="who"><span class="name">Sara Khan</span><span class="what">commented</span></div><p class="snippet">Looks good to me. Shipping it after the review.</p><span class="when">Yesterday</span></div></li>
+  </ul>
+</div>
+</body>
+</html>
