@@ -1,0 +1,65 @@
+Press Check benchmark — 2026-12-11T20:29:23.648Z
+Run label: PRE-REGISTERED (engine hashes match docs/PREREG.md)
+Command: node bench/run-benchmark.mjs   Results: bench/results/2026-12-11T20-23-39-827Z/
+Browser: Chromium (Playwright), viewport 960 px, DPR 1, bundled Inter. Pixel-diff threshold T (rule A) = 6169 px.
+
+Clean builds (no injection):
+  sign-in   dev       fidelity 100%  findings 0  matched 16/16  relations 38  pixelA diff 1802
+  pricing   dev       fidelity 100%  findings 0  matched 47/47  relations 114  pixelA diff 4935
+  settings  dev       fidelity 100%  findings 0  matched 26/26  relations 66  pixelA diff 3630
+  checkout  HELD-OUT  fidelity 100%  findings 0  matched 34/34  relations 85  pixelA diff 1045
+  inbox     HELD-OUT  fidelity 98%  findings 2  matched 27/28  relations 64  pixelA diff 10979 (FLAGGED)
+      - [blocking] Tabs divider is in the design but not in the build
+      - [noticeable] body > div.wrap > nav.tabs is in the build but not in the design
+
+HELD-OUT screens (checkout, inbox) — 126 cases
+  family        n   detected            value correct   false/case   pixel A flagged  pixel A localised  pixel B flagged
+  spacing       36    91.7% [78–97%]      86.1%           0.17         66.7%           100.0%          100.0%
+  font-size     18   100.0% [82–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  font-weight    8   100.0% [68–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  color         18   100.0% [82–100%]    100.0%           0.00         50.0%            88.9%           38.9%
+  background    15   100.0% [80–100%]    100.0%           0.00         53.3%            73.3%           60.0%
+  radius        12   100.0% [76–100%]    100.0%           0.00         50.0%            75.0%           66.7%
+  height         9    88.9% [56–98%]      88.9%           0.11         77.8%           100.0%          100.0%
+  remove         6   100.0% [61–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  text           4   100.0% [51–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  ALL          126    96.8% [92–99%]      95.2%           0.06         57.1%            92.9%           83.3%
+
+Development screens (sign-in, pricing, settings) — optimistic, used during development — 184 cases
+  family        n   detected            value correct   false/case   pixel A flagged  pixel A localised  pixel B flagged
+  spacing       57   100.0% [94–100%]    100.0%           0.11         66.7%           100.0%          100.0%
+  font-size     27   100.0% [88–100%]    100.0%           0.00          7.4%           100.0%          100.0%
+  font-weight   15   100.0% [80–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  color         27   100.0% [88–100%]    100.0%           0.00          0.0%            92.6%           40.7%
+  background    18   100.0% [82–100%]    100.0%           0.00         55.6%            88.9%           61.1%
+  radius        18   100.0% [82–100%]    100.0%           0.00          0.0%           100.0%           83.3%
+  height         9   100.0% [70–100%]    100.0%           0.00         33.3%           100.0%          100.0%
+  remove         7   100.0% [65–100%]    100.0%           0.29         71.4%           100.0%          100.0%
+  text           6   100.0% [61–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  ALL          184   100.0% [98–100%]    100.0%           0.04         31.5%            97.8%           85.9%
+
+Kill gate (held-out): recall on spacing+colour+type = 96.3% [90–99%] (need ≥ 80%); clean-screen findings = 0, 2 (need ≤ 2 each) → PASS
+
+Missed cases:
+  HELD inbox/spacing/.notes/margin-top size 2: .notes{margin-top:22px !important}
+  HELD inbox/spacing/.notes/margin-top size 4: .notes{margin-top:24px !important}
+  HELD inbox/spacing/.notes/margin-top size 8: .notes{margin-top:28px !important}
+  HELD inbox/height/.tab .bar size 10: .tab .bar{height:12px !important}
+
+Cases with false findings:
+  dev  settings/spacing/.digest/margin-top size 2: Space between Panel and Actions: 194px, design 192px
+  dev  settings/spacing/.digest/margin-top size 4: Space between Panel and Actions: 196px, design 192px
+  dev  settings/spacing/.digest/margin-top size 8: Space between Panel and Actions: 200px, design 192px
+  dev  settings/spacing/.help/margin-top size 2: Space between Panel and Actions: 194px, design 192px
+  dev  settings/spacing/.help/margin-top size 4: Space between Panel and Actions: 196px, design 192px
+  dev  settings/spacing/.help/margin-top size 8: Space between Panel and Actions: 200px, design 192px
+  dev  settings/remove/#digest size 0: Space between Panel and Actions: 144px, design 192px
+  dev  settings/remove/.help size 0: Space between Panel and Actions: 168px, design 192px
+  HELD inbox/spacing/.n2 .body/row-gap size 2: Note divider is in the design but not in the build | body > div.wrap > ul.notes > li.note:nth-of-type(3) is in the build but not in the design
+  HELD inbox/spacing/.n2 .body/row-gap size 4: Note divider is in the design but not in the build | body > div.wrap > ul.notes > li.note:nth-of-type(3) is in the build but not in the design
+  HELD inbox/spacing/.n2 .body/row-gap size 8: Note divider is in the design but not in the build | body > div.wrap > ul.notes > li.note:nth-of-type(3) is in the build but not in the design
+  HELD inbox/height/.tab .bar size 10: body > div.wrap > nav.tabs > a.tab:nth-of-type(1) > span.bar is in the build but not in the design
+
+Detected but wrong value:
+  HELD checkout/spacing/.pair/column-gap size 4: inset-right: Right padding of City input after “Bengaluru”: 170.7px, design 172.7px | inset-right: Right padding of Postcode input after “560001”: 188.8px, design 190.8px
+  HELD checkout/spacing/.pair/column-gap size 8: inset-right: Right padding of City input after “Bengaluru”: 168.7px, design 172.7px | inset-right: Right padding of Postcode input after “560001”: 186.8px, design 190.8px
