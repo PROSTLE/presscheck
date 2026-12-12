@@ -1,0 +1,1203 @@
+{
+ "schema": "presscheck.result/1",
+ "fidelity": 100,
+ "counts": {
+  "blocking": 0,
+  "noticeable": 0,
+  "cosmetic": 0,
+  "consequences": 0
+ },
+ "alignment": {
+  "dx": -0.005859375,
+  "dy": 0,
+  "anchors": 19
+ },
+ "tolerances": {
+  "spacing": 1,
+  "size": 2,
+  "position": 2,
+  "fontSize": 0.5,
+  "lineHeight": 1,
+  "letterSpacing": 0.25,
+  "colorDeltaE": 2,
+  "radius": 1,
+  "strokeWidth": 0.5,
+  "opacity": 0.05
+ },
+ "stats": {
+  "designElements": 28,
+  "buildElements": 28,
+  "matched": 28,
+  "relations": 71
+ },
+ "matches": [
+  {
+   "design": "d:1:1",
+   "build": "b:root",
+   "selector": "body"
+  },
+  {
+   "design": "d:1:5",
+   "build": "b:6",
+   "selector": "body > main.page > section.profile > div.who:nth-of-type(2) > h2"
+  },
+  {
+   "design": "d:1:6",
+   "build": "b:8",
+   "selector": "body > main.page > section.profile > div.who:nth-of-type(2) > p"
+  },
+  {
+   "design": "d:1:9",
+   "build": "b:12",
+   "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(1) > b"
+  },
+  {
+   "design": "d:1:10",
+   "build": "b:14",
+   "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(1) > span"
+  },
+  {
+   "design": "d:1:12",
+   "build": "b:17",
+   "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(2) > b"
+  },
+  {
+   "design": "d:1:13",
+   "build": "b:19",
+   "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(2) > span"
+  },
+  {
+   "design": "d:1:15",
+   "build": "b:22",
+   "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(3) > b"
+  },
+  {
+   "design": "d:1:16",
+   "build": "b:24",
+   "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(3) > span"
+  },
+  {
+   "design": "d:1:20",
+   "build": "b:28",
+   "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:22",
+   "build": "b:30",
+   "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:24",
+   "build": "b:32",
+   "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(3)"
+  },
+  {
+   "design": "d:1:27",
+   "build": "b:36",
+   "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(1) > dt"
+  },
+  {
+   "design": "d:1:28",
+   "build": "b:38",
+   "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(1) > dd"
+  },
+  {
+   "design": "d:1:30",
+   "build": "b:41",
+   "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(2) > dt"
+  },
+  {
+   "design": "d:1:31",
+   "build": "b:43",
+   "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(2) > dd"
+  },
+  {
+   "design": "d:1:33",
+   "build": "b:46",
+   "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(3) > dt"
+  },
+  {
+   "design": "d:1:34",
+   "build": "b:48",
+   "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(3) > dd"
+  },
+  {
+   "design": "d:1:37",
+   "build": "b:51",
+   "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.msg:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:39",
+   "build": "b:53",
+   "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.follow:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:2",
+   "build": "b:2",
+   "selector": "body > main.page > section.profile"
+  },
+  {
+   "design": "d:1:3",
+   "build": "b:3",
+   "selector": "body > main.page > section.profile > div.photo:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:17",
+   "build": "b:25",
+   "selector": "body > main.page > section.profile > div.rule:nth-of-type(4)"
+  },
+  {
+   "design": "d:1:19",
+   "build": "b:27",
+   "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:21",
+   "build": "b:29",
+   "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:23",
+   "build": "b:31",
+   "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(3)"
+  },
+  {
+   "design": "d:1:36",
+   "build": "b:50",
+   "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.msg:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:38",
+   "build": "b:52",
+   "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.follow:nth-of-type(2)"
+  }
+ ],
+ "design": [
+  {
+   "id": "d:1:1",
+   "kind": "box",
+   "name": "Profile",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 720
+   },
+   "ref": {
+    "figmaId": "1:1",
+    "name": "Profile",
+    "path": "Profile"
+   },
+   "parent": null,
+   "root": true
+  },
+  {
+   "id": "d:1:2",
+   "kind": "box",
+   "name": "Profile card",
+   "box": {
+    "x": 280,
+    "y": 56,
+    "w": 400,
+    "h": 495
+   },
+   "ref": {
+    "figmaId": "1:2",
+    "name": "Profile card",
+    "path": "Profile / Profile card"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:3",
+   "kind": "box",
+   "name": "Avatar photo",
+   "box": {
+    "x": 444,
+    "y": 88,
+    "w": 72,
+    "h": 72
+   },
+   "ref": {
+    "figmaId": "1:3",
+    "name": "Avatar photo",
+    "path": "Profile / Profile card / Avatar photo"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:5",
+   "kind": "text",
+   "name": "Person name",
+   "box": {
+    "x": 413.9990234375,
+    "y": 180,
+    "w": 132.001953125,
+    "h": 28
+   },
+   "text": "Kavya Menon",
+   "ref": {
+    "figmaId": "1:5",
+    "name": "Person name",
+    "path": "Profile / Profile card / Identity / Person name"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:6",
+   "kind": "text",
+   "name": "Person role",
+   "box": {
+    "x": 364.103515625,
+    "y": 212,
+    "w": 231.79296875,
+    "h": 20
+   },
+   "text": "Product designer · Design Systems",
+   "ref": {
+    "figmaId": "1:6",
+    "name": "Person role",
+    "path": "Profile / Profile card / Identity / Person role"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:9",
+   "kind": "text",
+   "name": "Reviews value",
+   "box": {
+    "x": 338.6875,
+    "y": 252,
+    "w": 34.23828125,
+    "h": 28
+   },
+   "text": "128",
+   "ref": {
+    "figmaId": "1:9",
+    "name": "Reviews value",
+    "path": "Profile / Profile card / Stats / Reviews stat / Reviews value"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:10",
+   "kind": "text",
+   "name": "Reviews label",
+   "box": {
+    "x": 332,
+    "y": 282,
+    "w": 47.61328125,
+    "h": 16
+   },
+   "text": "Reviews",
+   "ref": {
+    "figmaId": "1:10",
+    "name": "Reviews label",
+    "path": "Profile / Profile card / Stats / Reviews stat / Reviews label"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:12",
+   "kind": "text",
+   "name": "Shipped value",
+   "box": {
+    "x": 463.162109375,
+    "y": 252,
+    "w": 26.123046875,
+    "h": 28
+   },
+   "text": "42",
+   "ref": {
+    "figmaId": "1:12",
+    "name": "Shipped value",
+    "path": "Profile / Profile card / Stats / Shipped stat / Shipped value"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:13",
+   "kind": "text",
+   "name": "Shipped label",
+   "box": {
+    "x": 452.5751953125,
+    "y": 282,
+    "w": 47.296875,
+    "h": 16
+   },
+   "text": "Shipped",
+   "ref": {
+    "figmaId": "1:13",
+    "name": "Shipped label",
+    "path": "Profile / Profile card / Stats / Shipped stat / Shipped label"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:15",
+   "kind": "text",
+   "name": "Accepted value",
+   "box": {
+    "x": 577.2724609375,
+    "y": 252,
+    "w": 46.2890625,
+    "h": 28
+   },
+   "text": "96%",
+   "ref": {
+    "figmaId": "1:15",
+    "name": "Accepted value",
+    "path": "Profile / Profile card / Stats / Accepted stat / Accepted value"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:16",
+   "kind": "text",
+   "name": "Accepted label",
+   "box": {
+    "x": 572.833984375,
+    "y": 282,
+    "w": 55.166015625,
+    "h": 16
+   },
+   "text": "Accepted",
+   "ref": {
+    "figmaId": "1:16",
+    "name": "Accepted label",
+    "path": "Profile / Profile card / Stats / Accepted stat / Accepted label"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:17",
+   "kind": "box",
+   "name": "Profile divider",
+   "box": {
+    "x": 308,
+    "y": 318,
+    "w": 344,
+    "h": 1
+   },
+   "ref": {
+    "figmaId": "1:17",
+    "name": "Profile divider",
+    "path": "Profile / Profile card / Profile divider"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:19",
+   "kind": "box",
+   "name": "Figma chip",
+   "box": {
+    "x": 367.3486328125,
+    "y": 339,
+    "w": 55.00390625,
+    "h": 24
+   },
+   "ref": {
+    "figmaId": "1:19",
+    "name": "Figma chip",
+    "path": "Profile / Profile card / Chips / Figma chip"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:20",
+   "kind": "text",
+   "name": "Figma chip text",
+   "box": {
+    "x": 377.3486328125,
+    "y": 343,
+    "w": 35.00390625,
+    "h": 16
+   },
+   "text": "Figma",
+   "ref": {
+    "figmaId": "1:20",
+    "name": "Figma chip text",
+    "path": "Profile / Profile card / Chips / Figma chip / Figma chip text"
+   },
+   "parent": "d:1:19",
+   "root": false
+  },
+  {
+   "id": "d:1:21",
+   "kind": "box",
+   "name": "Accessibility chip",
+   "box": {
+    "x": 430.3525390625,
+    "y": 339,
+    "w": 92.984375,
+    "h": 24
+   },
+   "ref": {
+    "figmaId": "1:21",
+    "name": "Accessibility chip",
+    "path": "Profile / Profile card / Chips / Accessibility chip"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:22",
+   "kind": "text",
+   "name": "Accessibility chip text",
+   "box": {
+    "x": 440.3525390625,
+    "y": 343,
+    "w": 72.984375,
+    "h": 16
+   },
+   "text": "Accessibility",
+   "ref": {
+    "figmaId": "1:22",
+    "name": "Accessibility chip text",
+    "path": "Profile / Profile card / Chips / Accessibility chip / Accessibility chip text"
+   },
+   "parent": "d:1:21",
+   "root": false
+  },
+  {
+   "id": "d:1:23",
+   "kind": "box",
+   "name": "Tokens chip",
+   "box": {
+    "x": 531.3369140625,
+    "y": 339,
+    "w": 61.314453125,
+    "h": 24
+   },
+   "ref": {
+    "figmaId": "1:23",
+    "name": "Tokens chip",
+    "path": "Profile / Profile card / Chips / Tokens chip"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:24",
+   "kind": "text",
+   "name": "Tokens chip text",
+   "box": {
+    "x": 541.3369140625,
+    "y": 343,
+    "w": 41.314453125,
+    "h": 16
+   },
+   "text": "Tokens",
+   "ref": {
+    "figmaId": "1:24",
+    "name": "Tokens chip text",
+    "path": "Profile / Profile card / Chips / Tokens chip / Tokens chip text"
+   },
+   "parent": "d:1:23",
+   "root": false
+  },
+  {
+   "id": "d:1:27",
+   "kind": "text",
+   "name": "Team key",
+   "box": {
+    "x": 308,
+    "y": 383,
+    "w": 36.3671875,
+    "h": 20
+   },
+   "text": "Team",
+   "ref": {
+    "figmaId": "1:27",
+    "name": "Team key",
+    "path": "Profile / Profile card / Details / Team row / Team key"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:28",
+   "kind": "text",
+   "name": "Team value",
+   "box": {
+    "x": 577.8232421875,
+    "y": 383,
+    "w": 74.1767578125,
+    "h": 20
+   },
+   "text": "Platform UI",
+   "ref": {
+    "figmaId": "1:28",
+    "name": "Team value",
+    "path": "Profile / Profile card / Details / Team row / Team value"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:30",
+   "kind": "text",
+   "name": "Location key",
+   "box": {
+    "x": 308,
+    "y": 413,
+    "w": 56.943359375,
+    "h": 20
+   },
+   "text": "Location",
+   "ref": {
+    "figmaId": "1:30",
+    "name": "Location key",
+    "path": "Profile / Profile card / Details / Location row / Location key"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:31",
+   "kind": "text",
+   "name": "Location value",
+   "box": {
+    "x": 583.75,
+    "y": 413,
+    "w": 68.25,
+    "h": 20
+   },
+   "text": "Bengaluru",
+   "ref": {
+    "figmaId": "1:31",
+    "name": "Location value",
+    "path": "Profile / Profile card / Details / Location row / Location value"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:33",
+   "kind": "text",
+   "name": "Joined key",
+   "box": {
+    "x": 308,
+    "y": 443,
+    "w": 44.7822265625,
+    "h": 20
+   },
+   "text": "Joined",
+   "ref": {
+    "figmaId": "1:33",
+    "name": "Joined key",
+    "path": "Profile / Profile card / Details / Joined row / Joined key"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:34",
+   "kind": "text",
+   "name": "Joined value",
+   "box": {
+    "x": 570.6318359375,
+    "y": 443,
+    "w": 81.3681640625,
+    "h": 20
+   },
+   "text": "March 2024",
+   "ref": {
+    "figmaId": "1:34",
+    "name": "Joined value",
+    "path": "Profile / Profile card / Details / Joined row / Joined value"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:36",
+   "kind": "box",
+   "name": "Message button",
+   "box": {
+    "x": 308,
+    "y": 483,
+    "w": 166,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:36",
+    "name": "Message button",
+    "path": "Profile / Profile card / Profile actions / Message button"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:37",
+   "kind": "text",
+   "name": "Message label",
+   "box": {
+    "x": 360.1767578125,
+    "y": 493,
+    "w": 61.646484375,
+    "h": 20
+   },
+   "text": "Message",
+   "ref": {
+    "figmaId": "1:37",
+    "name": "Message label",
+    "path": "Profile / Profile card / Profile actions / Message button / Message label"
+   },
+   "parent": "d:1:36",
+   "root": false
+  },
+  {
+   "id": "d:1:38",
+   "kind": "box",
+   "name": "Follow button",
+   "box": {
+    "x": 486,
+    "y": 483,
+    "w": 166,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:38",
+    "name": "Follow button",
+    "path": "Profile / Profile card / Profile actions / Follow button"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:39",
+   "kind": "text",
+   "name": "Follow label",
+   "box": {
+    "x": 547.15234375,
+    "y": 493,
+    "w": 43.6953125,
+    "h": 20
+   },
+   "text": "Follow",
+   "ref": {
+    "figmaId": "1:39",
+    "name": "Follow label",
+    "path": "Profile / Profile card / Profile actions / Follow button / Follow label"
+   },
+   "parent": "d:1:38",
+   "root": false
+  }
+ ],
+ "build": [
+  {
+   "id": "b:root",
+   "kind": "box",
+   "name": "page",
+   "box": {
+    "x": 0.005859375,
+    "y": 0,
+    "w": 960,
+    "h": 720
+   },
+   "ref": {
+    "selector": "body"
+   },
+   "parent": null,
+   "root": true
+  },
+  {
+   "id": "b:2",
+   "kind": "box",
+   "name": "body > main.page > section.profile",
+   "box": {
+    "x": 280.005859375,
+    "y": 56,
+    "w": 400,
+    "h": 495
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile",
+    "tag": "section"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:3",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.photo:nth-of-type(1)",
+   "box": {
+    "x": 444.005859375,
+    "y": 88,
+    "w": 72,
+    "h": 72
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.photo:nth-of-type(1)",
+    "tag": "div"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:6",
+   "kind": "text",
+   "name": "Kavya Menon",
+   "box": {
+    "x": 413.990234375,
+    "y": 180,
+    "w": 132.015625,
+    "h": 28
+   },
+   "text": "Kavya Menon",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.who:nth-of-type(2) > h2",
+    "tag": "h2"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:8",
+   "kind": "text",
+   "name": "Product designer · Design Systems",
+   "box": {
+    "x": 364.099609375,
+    "y": 212,
+    "w": 231.796875,
+    "h": 20
+   },
+   "text": "Product designer · Design Systems",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.who:nth-of-type(2) > p",
+    "tag": "p"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:12",
+   "kind": "text",
+   "name": "128",
+   "box": {
+    "x": 338.693359375,
+    "y": 252,
+    "w": 34.25,
+    "h": 28
+   },
+   "text": "128",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(1) > b",
+    "tag": "b"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:14",
+   "kind": "text",
+   "name": "Reviews",
+   "box": {
+    "x": 332.005859375,
+    "y": 282,
+    "w": 47.625,
+    "h": 16
+   },
+   "text": "Reviews",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(1) > span",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:17",
+   "kind": "text",
+   "name": "42",
+   "box": {
+    "x": 463.162109375,
+    "y": 252,
+    "w": 26.125,
+    "h": 28
+   },
+   "text": "42",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(2) > b",
+    "tag": "b"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:19",
+   "kind": "text",
+   "name": "Shipped",
+   "box": {
+    "x": 452.583984375,
+    "y": 282,
+    "w": 47.296875,
+    "h": 16
+   },
+   "text": "Shipped",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(2) > span",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:22",
+   "kind": "text",
+   "name": "96%",
+   "box": {
+    "x": 577.271484375,
+    "y": 252,
+    "w": 46.296875,
+    "h": 28
+   },
+   "text": "96%",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(3) > b",
+    "tag": "b"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:24",
+   "kind": "text",
+   "name": "Accepted",
+   "box": {
+    "x": 572.833984375,
+    "y": 282,
+    "w": 55.171875,
+    "h": 16
+   },
+   "text": "Accepted",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.stats:nth-of-type(3) > div.stat:nth-of-type(3) > span",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:25",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.rule:nth-of-type(4)",
+   "box": {
+    "x": 308.005859375,
+    "y": 318,
+    "w": 344,
+    "h": 1
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.rule:nth-of-type(4)",
+    "tag": "div"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:27",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(1)",
+   "box": {
+    "x": 367.333984375,
+    "y": 339,
+    "w": 55.015625,
+    "h": 24
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(1)",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:28",
+   "kind": "text",
+   "name": "Figma",
+   "box": {
+    "x": 377.333984375,
+    "y": 343,
+    "w": 35.015625,
+    "h": 16
+   },
+   "text": "Figma",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(1)",
+    "tag": "span"
+   },
+   "parent": "b:27",
+   "root": false
+  },
+  {
+   "id": "b:29",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(2)",
+   "box": {
+    "x": 430.349609375,
+    "y": 339,
+    "w": 92.984375,
+    "h": 24
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(2)",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:30",
+   "kind": "text",
+   "name": "Accessibility",
+   "box": {
+    "x": 440.349609375,
+    "y": 343,
+    "w": 72.984375,
+    "h": 16
+   },
+   "text": "Accessibility",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(2)",
+    "tag": "span"
+   },
+   "parent": "b:29",
+   "root": false
+  },
+  {
+   "id": "b:31",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(3)",
+   "box": {
+    "x": 531.333984375,
+    "y": 339,
+    "w": 61.328125,
+    "h": 24
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(3)",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:32",
+   "kind": "text",
+   "name": "Tokens",
+   "box": {
+    "x": 541.333984375,
+    "y": 343,
+    "w": 41.328125,
+    "h": 16
+   },
+   "text": "Tokens",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.chips:nth-of-type(5) > span.chip:nth-of-type(3)",
+    "tag": "span"
+   },
+   "parent": "b:31",
+   "root": false
+  },
+  {
+   "id": "b:36",
+   "kind": "text",
+   "name": "Team",
+   "box": {
+    "x": 308.005859375,
+    "y": 383,
+    "w": 36.375,
+    "h": 20
+   },
+   "text": "Team",
+   "ref": {
+    "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(1) > dt",
+    "tag": "dt"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:38",
+   "kind": "text",
+   "name": "Platform UI",
+   "box": {
+    "x": 577.818359375,
+    "y": 383,
+    "w": 74.1875,
+    "h": 20
+   },
+   "text": "Platform UI",
+   "ref": {
+    "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(1) > dd",
+    "tag": "dd"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:41",
+   "kind": "text",
+   "name": "Location",
+   "box": {
+    "x": 308.005859375,
+    "y": 413,
+    "w": 56.953125,
+    "h": 20
+   },
+   "text": "Location",
+   "ref": {
+    "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(2) > dt",
+    "tag": "dt"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:43",
+   "kind": "text",
+   "name": "Bengaluru",
+   "box": {
+    "x": 583.755859375,
+    "y": 413,
+    "w": 68.25,
+    "h": 20
+   },
+   "text": "Bengaluru",
+   "ref": {
+    "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(2) > dd",
+    "tag": "dd"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:46",
+   "kind": "text",
+   "name": "Joined",
+   "box": {
+    "x": 308.005859375,
+    "y": 443,
+    "w": 44.796875,
+    "h": 20
+   },
+   "text": "Joined",
+   "ref": {
+    "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(3) > dt",
+    "tag": "dt"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:48",
+   "kind": "text",
+   "name": "March 2024",
+   "box": {
+    "x": 570.630859375,
+    "y": 443,
+    "w": 81.375,
+    "h": 20
+   },
+   "text": "March 2024",
+   "ref": {
+    "selector": "body > main.page > section.profile > dl > div.kv:nth-of-type(3) > dd",
+    "tag": "dd"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:50",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.msg:nth-of-type(1)",
+   "box": {
+    "x": 308.005859375,
+    "y": 483,
+    "w": 167,
+    "h": 40
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.msg:nth-of-type(1)",
+    "tag": "button"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:51",
+   "kind": "text",
+   "name": "Message",
+   "box": {
+    "x": 360.677734375,
+    "y": 493,
+    "w": 61.65625,
+    "h": 20
+   },
+   "text": "Message",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.msg:nth-of-type(1)",
+    "tag": "button"
+   },
+   "parent": "b:50",
+   "root": false
+  },
+  {
+   "id": "b:52",
+   "kind": "box",
+   "name": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.follow:nth-of-type(2)",
+   "box": {
+    "x": 487.005859375,
+    "y": 483,
+    "w": 165,
+    "h": 40
+   },
+   "ref": {
+    "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.follow:nth-of-type(2)",
+    "tag": "button"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:53",
+   "kind": "text",
+   "name": "Follow",
+   "box": {
+    "x": 547.646484375,
+    "y": 493,
+    "w": 43.703125,
+    "h": 20
+   },
+   "text": "Follow",
+   "ref": {
+    "selector": "body > main.page > section.profile > div.acts:nth-of-type(6) > button.follow:nth-of-type(2)",
+    "tag": "button"
+   },
+   "parent": "b:52",
+   "root": false
+  }
+ ],
+ "deviations": [],
+ "frame": {
+  "id": "1:1",
+  "name": "Profile",
+  "width": 960,
+  "height": 720
+ }
+}

@@ -1,0 +1,1453 @@
+{
+ "schema": "presscheck.result/1",
+ "fidelity": 100,
+ "counts": {
+  "blocking": 0,
+  "noticeable": 0,
+  "cosmetic": 0,
+  "consequences": 0
+ },
+ "alignment": {
+  "dx": 0,
+  "dy": 0,
+  "anchors": 24
+ },
+ "tolerances": {
+  "spacing": 1,
+  "size": 2,
+  "position": 2,
+  "fontSize": 0.5,
+  "lineHeight": 1,
+  "letterSpacing": 0.25,
+  "colorDeltaE": 2,
+  "radius": 1,
+  "strokeWidth": 0.5,
+  "opacity": 0.05
+ },
+ "stats": {
+  "designElements": 34,
+  "buildElements": 34,
+  "matched": 34,
+  "relations": 80
+ },
+ "matches": [
+  {
+   "design": "d:1:1",
+   "build": "b:root",
+   "selector": "body"
+  },
+  {
+   "design": "d:1:3",
+   "build": "b:4",
+   "selector": "body > div.layout > form.form > h1"
+  },
+  {
+   "design": "d:1:4",
+   "build": "b:6",
+   "selector": "body > div.layout > form.form > h2:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:6",
+   "build": "b:9",
+   "selector": "body > div.layout > form.form > div.f-name:nth-of-type(1) > label"
+  },
+  {
+   "design": "d:1:8",
+   "build": "b:11",
+   "selector": "#name"
+  },
+  {
+   "design": "d:1:10",
+   "build": "b:14",
+   "selector": "body > div.layout > form.form > div.f-email:nth-of-type(2) > label"
+  },
+  {
+   "design": "d:1:12",
+   "build": "b:16",
+   "selector": "#email"
+  },
+  {
+   "design": "d:1:13",
+   "build": "b:18",
+   "selector": "body > div.layout > form.form > h2:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:15",
+   "build": "b:21",
+   "selector": "body > div.layout > form.form > div.f-street:nth-of-type(3) > label"
+  },
+  {
+   "design": "d:1:17",
+   "build": "b:23",
+   "selector": "#street"
+  },
+  {
+   "design": "d:1:20",
+   "build": "b:27",
+   "selector": "body > div.layout > form.form > div.pair:nth-of-type(4) > div.f-city:nth-of-type(1) > label"
+  },
+  {
+   "design": "d:1:22",
+   "build": "b:29",
+   "selector": "#city"
+  },
+  {
+   "design": "d:1:24",
+   "build": "b:32",
+   "selector": "body > div.layout > form.form > div.pair:nth-of-type(4) > div.f-post:nth-of-type(2) > label"
+  },
+  {
+   "design": "d:1:26",
+   "build": "b:34",
+   "selector": "#post"
+  },
+  {
+   "design": "d:1:28",
+   "build": "b:36",
+   "selector": "body > div.layout > form.form > button.pay"
+  },
+  {
+   "design": "d:1:30",
+   "build": "b:39",
+   "selector": "body > div.layout > aside.summary > h2"
+  },
+  {
+   "design": "d:1:32",
+   "build": "b:42",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(1) > span:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:33",
+   "build": "b:44",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(1) > span:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:35",
+   "build": "b:47",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(2) > span:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:36",
+   "build": "b:49",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(2) > span:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:38",
+   "build": "b:52",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(3) > span:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:39",
+   "build": "b:54",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(3) > span:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:42",
+   "build": "b:58",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(5) > span:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:43",
+   "build": "b:60",
+   "selector": "body > div.layout > aside.summary > div.line:nth-of-type(5) > span:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:45",
+   "build": "b:62",
+   "selector": "body > div.layout > aside.summary > span.badge"
+  },
+  {
+   "design": "d:1:7",
+   "build": "b:10",
+   "selector": "#name"
+  },
+  {
+   "design": "d:1:11",
+   "build": "b:15",
+   "selector": "#email"
+  },
+  {
+   "design": "d:1:16",
+   "build": "b:22",
+   "selector": "#street"
+  },
+  {
+   "design": "d:1:21",
+   "build": "b:28",
+   "selector": "#city"
+  },
+  {
+   "design": "d:1:25",
+   "build": "b:33",
+   "selector": "#post"
+  },
+  {
+   "design": "d:1:27",
+   "build": "b:35",
+   "selector": "body > div.layout > form.form > button.pay"
+  },
+  {
+   "design": "d:1:29",
+   "build": "b:37",
+   "selector": "body > div.layout > aside.summary"
+  },
+  {
+   "design": "d:1:40",
+   "build": "b:55",
+   "selector": "body > div.layout > aside.summary > div.sep:nth-of-type(4)"
+  },
+  {
+   "design": "d:1:44",
+   "build": "b:61",
+   "selector": "body > div.layout > aside.summary > span.badge"
+  }
+ ],
+ "design": [
+  {
+   "id": "d:1:1",
+   "kind": "box",
+   "name": "Checkout",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 800
+   },
+   "ref": {
+    "figmaId": "1:1",
+    "name": "Checkout",
+    "path": "Checkout"
+   },
+   "parent": null,
+   "root": true
+  },
+  {
+   "id": "d:1:3",
+   "kind": "text",
+   "name": "Page title",
+   "box": {
+    "x": 64,
+    "y": 48,
+    "w": 131.76953125,
+    "h": 36
+   },
+   "text": "Checkout",
+   "ref": {
+    "figmaId": "1:3",
+    "name": "Page title",
+    "path": "Checkout / Form column / Page title"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:4",
+   "kind": "text",
+   "name": "Contact heading",
+   "box": {
+    "x": 64,
+    "y": 104,
+    "w": 61.203125,
+    "h": 24
+   },
+   "text": "Contact",
+   "ref": {
+    "figmaId": "1:4",
+    "name": "Contact heading",
+    "path": "Checkout / Form column / Contact heading"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:6",
+   "kind": "text",
+   "name": "Full name label",
+   "box": {
+    "x": 64,
+    "y": 148,
+    "w": 59.44580078125,
+    "h": 20
+   },
+   "text": "Full name",
+   "ref": {
+    "figmaId": "1:6",
+    "name": "Full name label",
+    "path": "Checkout / Form column / Full name field / Full name label"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:7",
+   "kind": "box",
+   "name": "Full name input",
+   "box": {
+    "x": 64,
+    "y": 174,
+    "w": 520,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:7",
+    "name": "Full name input",
+    "path": "Checkout / Form column / Full name field / Full name input"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:8",
+   "kind": "text",
+   "name": "Full name input text",
+   "box": {
+    "x": 76,
+    "y": 184,
+    "w": 82.537109375,
+    "h": 20
+   },
+   "text": "Priya Raman",
+   "ref": {
+    "figmaId": "1:8",
+    "name": "Full name input text",
+    "path": "Checkout / Form column / Full name field / Full name input / Full name input text"
+   },
+   "parent": "d:1:7",
+   "root": false
+  },
+  {
+   "id": "d:1:10",
+   "kind": "text",
+   "name": "Email label",
+   "box": {
+    "x": 64,
+    "y": 234,
+    "w": 33.31884765625,
+    "h": 20
+   },
+   "text": "Email",
+   "ref": {
+    "figmaId": "1:10",
+    "name": "Email label",
+    "path": "Checkout / Form column / Email field / Email label"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:11",
+   "kind": "box",
+   "name": "Email input",
+   "box": {
+    "x": 64,
+    "y": 260,
+    "w": 520,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:11",
+    "name": "Email input",
+    "path": "Checkout / Form column / Email field / Email input"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:12",
+   "kind": "text",
+   "name": "Email input text",
+   "box": {
+    "x": 76,
+    "y": 270,
+    "w": 134.982421875,
+    "h": 20
+   },
+   "text": "priya@example.com",
+   "ref": {
+    "figmaId": "1:12",
+    "name": "Email input text",
+    "path": "Checkout / Form column / Email field / Email input / Email input text"
+   },
+   "parent": "d:1:11",
+   "root": false
+  },
+  {
+   "id": "d:1:13",
+   "kind": "text",
+   "name": "Delivery heading",
+   "box": {
+    "x": 64,
+    "y": 320,
+    "w": 63.9609375,
+    "h": 24
+   },
+   "text": "Delivery",
+   "ref": {
+    "figmaId": "1:13",
+    "name": "Delivery heading",
+    "path": "Checkout / Form column / Delivery heading"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:15",
+   "kind": "text",
+   "name": "Street address label",
+   "box": {
+    "x": 64,
+    "y": 364,
+    "w": 90.63818359375,
+    "h": 20
+   },
+   "text": "Street address",
+   "ref": {
+    "figmaId": "1:15",
+    "name": "Street address label",
+    "path": "Checkout / Form column / Street address field / Street address label"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:16",
+   "kind": "box",
+   "name": "Street address input",
+   "box": {
+    "x": 64,
+    "y": 390,
+    "w": 520,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:16",
+    "name": "Street address input",
+    "path": "Checkout / Form column / Street address field / Street address input"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:17",
+   "kind": "text",
+   "name": "Street address input text",
+   "box": {
+    "x": 76,
+    "y": 400,
+    "w": 167.876953125,
+    "h": 20
+   },
+   "text": "House number and street",
+   "ref": {
+    "figmaId": "1:17",
+    "name": "Street address input text",
+    "path": "Checkout / Form column / Street address field / Street address input / Street address input text"
+   },
+   "parent": "d:1:16",
+   "root": false
+  },
+  {
+   "id": "d:1:20",
+   "kind": "text",
+   "name": "City label",
+   "box": {
+    "x": 64,
+    "y": 450,
+    "w": 24.97802734375,
+    "h": 20
+   },
+   "text": "City",
+   "ref": {
+    "figmaId": "1:20",
+    "name": "City label",
+    "path": "Checkout / Form column / City row / City field / City label"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:21",
+   "kind": "box",
+   "name": "City input",
+   "box": {
+    "x": 64,
+    "y": 476,
+    "w": 252,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:21",
+    "name": "City input",
+    "path": "Checkout / Form column / City row / City field / City input"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:22",
+   "kind": "text",
+   "name": "City input text",
+   "box": {
+    "x": 76,
+    "y": 486,
+    "w": 67.2587890625,
+    "h": 20
+   },
+   "text": "Bengaluru",
+   "ref": {
+    "figmaId": "1:22",
+    "name": "City input text",
+    "path": "Checkout / Form column / City row / City field / City input / City input text"
+   },
+   "parent": "d:1:21",
+   "root": false
+  },
+  {
+   "id": "d:1:24",
+   "kind": "text",
+   "name": "Postcode label",
+   "box": {
+    "x": 332,
+    "y": 450,
+    "w": 58.4365234375,
+    "h": 20
+   },
+   "text": "Postcode",
+   "ref": {
+    "figmaId": "1:24",
+    "name": "Postcode label",
+    "path": "Checkout / Form column / City row / Postcode field / Postcode label"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:25",
+   "kind": "box",
+   "name": "Postcode input",
+   "box": {
+    "x": 332,
+    "y": 476,
+    "w": 252,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:25",
+    "name": "Postcode input",
+    "path": "Checkout / Form column / City row / Postcode field / Postcode input"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:26",
+   "kind": "text",
+   "name": "Postcode input text",
+   "box": {
+    "x": 344,
+    "y": 486,
+    "w": 49.177734375,
+    "h": 20
+   },
+   "text": "560001",
+   "ref": {
+    "figmaId": "1:26",
+    "name": "Postcode input text",
+    "path": "Checkout / Form column / City row / Postcode field / Postcode input / Postcode input text"
+   },
+   "parent": "d:1:25",
+   "root": false
+  },
+  {
+   "id": "d:1:27",
+   "kind": "box",
+   "name": "Pay button",
+   "box": {
+    "x": 64,
+    "y": 536,
+    "w": 520,
+    "h": 44
+   },
+   "ref": {
+    "figmaId": "1:27",
+    "name": "Pay button",
+    "path": "Checkout / Form column / Pay button"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:28",
+   "kind": "text",
+   "name": "Pay label",
+   "box": {
+    "x": 282.153076171875,
+    "y": 548,
+    "w": 83.69384765625,
+    "h": 20
+   },
+   "text": "Pay $48.00",
+   "ref": {
+    "figmaId": "1:28",
+    "name": "Pay label",
+    "path": "Checkout / Form column / Pay button / Pay label"
+   },
+   "parent": "d:1:27",
+   "root": false
+  },
+  {
+   "id": "d:1:29",
+   "kind": "box",
+   "name": "Summary card",
+   "box": {
+    "x": 616,
+    "y": 104,
+    "w": 280,
+    "h": 241
+   },
+   "ref": {
+    "figmaId": "1:29",
+    "name": "Summary card",
+    "path": "Checkout / Summary card"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:30",
+   "kind": "text",
+   "name": "Summary title",
+   "box": {
+    "x": 636,
+    "y": 124,
+    "w": 120.7265625,
+    "h": 24
+   },
+   "text": "Order summary",
+   "ref": {
+    "figmaId": "1:30",
+    "name": "Summary title",
+    "path": "Checkout / Summary card / Summary title"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:32",
+   "kind": "text",
+   "name": "Notebooks label",
+   "box": {
+    "x": 636,
+    "y": 160,
+    "w": 90.2685546875,
+    "h": 20
+   },
+   "text": "Notebook × 2",
+   "ref": {
+    "figmaId": "1:32",
+    "name": "Notebooks label",
+    "path": "Checkout / Summary card / Notebooks / Notebooks label"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:33",
+   "kind": "text",
+   "name": "Notebooks amount",
+   "box": {
+    "x": 827.888671875,
+    "y": 160,
+    "w": 48.111328125,
+    "h": 20
+   },
+   "text": "$24.00",
+   "ref": {
+    "figmaId": "1:33",
+    "name": "Notebooks amount",
+    "path": "Checkout / Summary card / Notebooks / Notebooks amount"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:35",
+   "kind": "text",
+   "name": "Pens label",
+   "box": {
+    "x": 636,
+    "y": 192,
+    "w": 49.369140625,
+    "h": 20
+   },
+   "text": "Pen set",
+   "ref": {
+    "figmaId": "1:35",
+    "name": "Pens label",
+    "path": "Checkout / Summary card / Pens / Pens label"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:36",
+   "kind": "text",
+   "name": "Pens amount",
+   "box": {
+    "x": 830.8349609375,
+    "y": 192,
+    "w": 45.1650390625,
+    "h": 20
+   },
+   "text": "$16.00",
+   "ref": {
+    "figmaId": "1:36",
+    "name": "Pens amount",
+    "path": "Checkout / Summary card / Pens / Pens amount"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:38",
+   "kind": "text",
+   "name": "Shipping label",
+   "box": {
+    "x": 636,
+    "y": 224,
+    "w": 58.0439453125,
+    "h": 20
+   },
+   "text": "Shipping",
+   "ref": {
+    "figmaId": "1:38",
+    "name": "Shipping label",
+    "path": "Checkout / Summary card / Shipping / Shipping label"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:39",
+   "kind": "text",
+   "name": "Shipping amount",
+   "box": {
+    "x": 836.5087890625,
+    "y": 224,
+    "w": 39.4912109375,
+    "h": 20
+   },
+   "text": "$8.00",
+   "ref": {
+    "figmaId": "1:39",
+    "name": "Shipping amount",
+    "path": "Checkout / Summary card / Shipping / Shipping amount"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:40",
+   "kind": "box",
+   "name": "Summary divider",
+   "box": {
+    "x": 636,
+    "y": 256,
+    "w": 240,
+    "h": 1
+   },
+   "ref": {
+    "figmaId": "1:40",
+    "name": "Summary divider",
+    "path": "Checkout / Summary card / Summary divider"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:42",
+   "kind": "text",
+   "name": "Total label",
+   "box": {
+    "x": 636,
+    "y": 269,
+    "w": 38.15625,
+    "h": 24
+   },
+   "text": "Total",
+   "ref": {
+    "figmaId": "1:42",
+    "name": "Total label",
+    "path": "Checkout / Summary card / Total / Total label"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:43",
+   "kind": "text",
+   "name": "Total amount",
+   "box": {
+    "x": 818.171875,
+    "y": 269,
+    "w": 57.828125,
+    "h": 24
+   },
+   "text": "$48.00",
+   "ref": {
+    "figmaId": "1:43",
+    "name": "Total amount",
+    "path": "Checkout / Summary card / Total / Total amount"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:44",
+   "kind": "box",
+   "name": "Returns badge",
+   "box": {
+    "x": 636,
+    "y": 305,
+    "w": 82.48828125,
+    "h": 20
+   },
+   "ref": {
+    "figmaId": "1:44",
+    "name": "Returns badge",
+    "path": "Checkout / Summary card / Returns badge"
+   },
+   "parent": "d:1:29",
+   "root": false
+  },
+  {
+   "id": "d:1:45",
+   "kind": "text",
+   "name": "Returns text",
+   "box": {
+    "x": 642,
+    "y": 307,
+    "w": 70.48828125,
+    "h": 16
+   },
+   "text": "Free returns",
+   "ref": {
+    "figmaId": "1:45",
+    "name": "Returns text",
+    "path": "Checkout / Summary card / Returns badge / Returns text"
+   },
+   "parent": "d:1:44",
+   "root": false
+  }
+ ],
+ "build": [
+  {
+   "id": "b:root",
+   "kind": "box",
+   "name": "page",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 800
+   },
+   "ref": {
+    "selector": "body"
+   },
+   "parent": null,
+   "root": true
+  },
+  {
+   "id": "b:4",
+   "kind": "text",
+   "name": "Checkout",
+   "box": {
+    "x": 64,
+    "y": 48,
+    "w": 131.78125,
+    "h": 36
+   },
+   "text": "Checkout",
+   "ref": {
+    "selector": "body > div.layout > form.form > h1",
+    "tag": "h1"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:6",
+   "kind": "text",
+   "name": "Contact",
+   "box": {
+    "x": 64,
+    "y": 104,
+    "w": 61.203125,
+    "h": 24
+   },
+   "text": "Contact",
+   "ref": {
+    "selector": "body > div.layout > form.form > h2:nth-of-type(1)",
+    "tag": "h2"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:9",
+   "kind": "text",
+   "name": "Full name",
+   "box": {
+    "x": 64,
+    "y": 148,
+    "w": 59.453125,
+    "h": 20
+   },
+   "text": "Full name",
+   "ref": {
+    "selector": "body > div.layout > form.form > div.f-name:nth-of-type(1) > label",
+    "tag": "label"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:10",
+   "kind": "box",
+   "name": "#name",
+   "box": {
+    "x": 64,
+    "y": 174,
+    "w": 520,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#name",
+    "tag": "input"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:11",
+   "kind": "text",
+   "name": "Priya Raman",
+   "box": {
+    "x": 76,
+    "y": 184,
+    "w": 82.537109375,
+    "h": 20
+   },
+   "text": "Priya Raman",
+   "ref": {
+    "selector": "#name",
+    "tag": "input"
+   },
+   "parent": "b:10",
+   "root": false
+  },
+  {
+   "id": "b:14",
+   "kind": "text",
+   "name": "Email",
+   "box": {
+    "x": 64,
+    "y": 234,
+    "w": 33.328125,
+    "h": 20
+   },
+   "text": "Email",
+   "ref": {
+    "selector": "body > div.layout > form.form > div.f-email:nth-of-type(2) > label",
+    "tag": "label"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:15",
+   "kind": "box",
+   "name": "#email",
+   "box": {
+    "x": 64,
+    "y": 260,
+    "w": 520,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#email",
+    "tag": "input"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:16",
+   "kind": "text",
+   "name": "priya@example.com",
+   "box": {
+    "x": 76,
+    "y": 270,
+    "w": 134.982421875,
+    "h": 20
+   },
+   "text": "priya@example.com",
+   "ref": {
+    "selector": "#email",
+    "tag": "input"
+   },
+   "parent": "b:15",
+   "root": false
+  },
+  {
+   "id": "b:18",
+   "kind": "text",
+   "name": "Delivery",
+   "box": {
+    "x": 64,
+    "y": 320,
+    "w": 63.96875,
+    "h": 24
+   },
+   "text": "Delivery",
+   "ref": {
+    "selector": "body > div.layout > form.form > h2:nth-of-type(2)",
+    "tag": "h2"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:21",
+   "kind": "text",
+   "name": "Street address",
+   "box": {
+    "x": 64,
+    "y": 364,
+    "w": 90.640625,
+    "h": 20
+   },
+   "text": "Street address",
+   "ref": {
+    "selector": "body > div.layout > form.form > div.f-street:nth-of-type(3) > label",
+    "tag": "label"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:22",
+   "kind": "box",
+   "name": "#street",
+   "box": {
+    "x": 64,
+    "y": 390,
+    "w": 520,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#street",
+    "tag": "input"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:23",
+   "kind": "text",
+   "name": "House number and street",
+   "box": {
+    "x": 76,
+    "y": 400,
+    "w": 167.876953125,
+    "h": 20
+   },
+   "text": "House number and street",
+   "ref": {
+    "selector": "#street",
+    "tag": "input"
+   },
+   "parent": "b:22",
+   "root": false
+  },
+  {
+   "id": "b:27",
+   "kind": "text",
+   "name": "City",
+   "box": {
+    "x": 64,
+    "y": 450,
+    "w": 24.984375,
+    "h": 20
+   },
+   "text": "City",
+   "ref": {
+    "selector": "body > div.layout > form.form > div.pair:nth-of-type(4) > div.f-city:nth-of-type(1) > label",
+    "tag": "label"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:28",
+   "kind": "box",
+   "name": "#city",
+   "box": {
+    "x": 64,
+    "y": 476,
+    "w": 252,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#city",
+    "tag": "input"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:29",
+   "kind": "text",
+   "name": "Bengaluru",
+   "box": {
+    "x": 76,
+    "y": 486,
+    "w": 67.2587890625,
+    "h": 20
+   },
+   "text": "Bengaluru",
+   "ref": {
+    "selector": "#city",
+    "tag": "input"
+   },
+   "parent": "b:28",
+   "root": false
+  },
+  {
+   "id": "b:32",
+   "kind": "text",
+   "name": "Postcode",
+   "box": {
+    "x": 332,
+    "y": 450,
+    "w": 58.4375,
+    "h": 20
+   },
+   "text": "Postcode",
+   "ref": {
+    "selector": "body > div.layout > form.form > div.pair:nth-of-type(4) > div.f-post:nth-of-type(2) > label",
+    "tag": "label"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:33",
+   "kind": "box",
+   "name": "#post",
+   "box": {
+    "x": 332,
+    "y": 476,
+    "w": 252,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#post",
+    "tag": "input"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:34",
+   "kind": "text",
+   "name": "560001",
+   "box": {
+    "x": 344,
+    "y": 486,
+    "w": 49.177734375,
+    "h": 20
+   },
+   "text": "560001",
+   "ref": {
+    "selector": "#post",
+    "tag": "input"
+   },
+   "parent": "b:33",
+   "root": false
+  },
+  {
+   "id": "b:35",
+   "kind": "box",
+   "name": "body > div.layout > form.form > button.pay",
+   "box": {
+    "x": 64,
+    "y": 536,
+    "w": 520,
+    "h": 44
+   },
+   "ref": {
+    "selector": "body > div.layout > form.form > button.pay",
+    "tag": "button"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:36",
+   "kind": "text",
+   "name": "Pay $48.00",
+   "box": {
+    "x": 282.140625,
+    "y": 548,
+    "w": 83.703125,
+    "h": 20
+   },
+   "text": "Pay $48.00",
+   "ref": {
+    "selector": "body > div.layout > form.form > button.pay",
+    "tag": "button"
+   },
+   "parent": "b:35",
+   "root": false
+  },
+  {
+   "id": "b:37",
+   "kind": "box",
+   "name": "body > div.layout > aside.summary",
+   "box": {
+    "x": 616,
+    "y": 104,
+    "w": 280,
+    "h": 241
+   },
+   "ref": {
+    "selector": "body > div.layout > aside.summary",
+    "tag": "aside"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:39",
+   "kind": "text",
+   "name": "Order summary",
+   "box": {
+    "x": 636,
+    "y": 124,
+    "w": 120.734375,
+    "h": 24
+   },
+   "text": "Order summary",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > h2",
+    "tag": "h2"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:42",
+   "kind": "text",
+   "name": "Notebook × 2",
+   "box": {
+    "x": 636,
+    "y": 160,
+    "w": 90.28125,
+    "h": 20
+   },
+   "text": "Notebook × 2",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:44",
+   "kind": "text",
+   "name": "$24.00",
+   "box": {
+    "x": 827.875,
+    "y": 160,
+    "w": 48.125,
+    "h": 20
+   },
+   "text": "$24.00",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(1) > span:nth-of-type(2)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:47",
+   "kind": "text",
+   "name": "Pen set",
+   "box": {
+    "x": 636,
+    "y": 192,
+    "w": 49.375,
+    "h": 20
+   },
+   "text": "Pen set",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(2) > span:nth-of-type(1)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:49",
+   "kind": "text",
+   "name": "$16.00",
+   "box": {
+    "x": 830.828125,
+    "y": 192,
+    "w": 45.171875,
+    "h": 20
+   },
+   "text": "$16.00",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(2) > span:nth-of-type(2)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:52",
+   "kind": "text",
+   "name": "Shipping",
+   "box": {
+    "x": 636,
+    "y": 224,
+    "w": 58.046875,
+    "h": 20
+   },
+   "text": "Shipping",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(3) > span:nth-of-type(1)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:54",
+   "kind": "text",
+   "name": "$8.00",
+   "box": {
+    "x": 836.5,
+    "y": 224,
+    "w": 39.5,
+    "h": 20
+   },
+   "text": "$8.00",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(3) > span:nth-of-type(2)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:55",
+   "kind": "box",
+   "name": "body > div.layout > aside.summary > div.sep:nth-of-type(4)",
+   "box": {
+    "x": 636,
+    "y": 256,
+    "w": 240,
+    "h": 1
+   },
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.sep:nth-of-type(4)",
+    "tag": "div"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:58",
+   "kind": "text",
+   "name": "Total",
+   "box": {
+    "x": 636,
+    "y": 269,
+    "w": 38.15625,
+    "h": 24
+   },
+   "text": "Total",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(5) > span:nth-of-type(1)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:60",
+   "kind": "text",
+   "name": "$48.00",
+   "box": {
+    "x": 818.171875,
+    "y": 269,
+    "w": 57.828125,
+    "h": 24
+   },
+   "text": "$48.00",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > div.line:nth-of-type(5) > span:nth-of-type(2)",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:61",
+   "kind": "box",
+   "name": "body > div.layout > aside.summary > span.badge",
+   "box": {
+    "x": 636,
+    "y": 305,
+    "w": 82.5,
+    "h": 20
+   },
+   "ref": {
+    "selector": "body > div.layout > aside.summary > span.badge",
+    "tag": "span"
+   },
+   "parent": "b:37",
+   "root": false
+  },
+  {
+   "id": "b:62",
+   "kind": "text",
+   "name": "Free returns",
+   "box": {
+    "x": 642,
+    "y": 307,
+    "w": 70.5,
+    "h": 16
+   },
+   "text": "Free returns",
+   "ref": {
+    "selector": "body > div.layout > aside.summary > span.badge",
+    "tag": "span"
+   },
+   "parent": "b:61",
+   "root": false
+  }
+ ],
+ "deviations": [],
+ "frame": {
+  "id": "1:1",
+  "name": "Checkout",
+  "width": 960,
+  "height": 800
+ }
+}
