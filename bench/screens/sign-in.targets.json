@@ -1,0 +1,156 @@
+{
+ "screen": "sign-in",
+ "heldOut": false,
+ "targets": [
+  {
+   "id": "sign-in/spacing/.card/padding-top",
+   "family": "spacing",
+   "selector": ".card",
+   "prop": "padding-top"
+  },
+  {
+   "id": "sign-in/spacing/.card/padding-left",
+   "family": "spacing",
+   "selector": ".card",
+   "prop": "padding-left"
+  },
+  {
+   "id": "sign-in/spacing/.subtitle/margin-top",
+   "family": "spacing",
+   "selector": ".subtitle",
+   "prop": "margin-top"
+  },
+  {
+   "id": "sign-in/spacing/.field:nth-of-type(1)/margin-top",
+   "family": "spacing",
+   "selector": ".field:nth-of-type(1)",
+   "prop": "margin-top"
+  },
+  {
+   "id": "sign-in/spacing/.options/margin-top",
+   "family": "spacing",
+   "selector": ".options",
+   "prop": "margin-top"
+  },
+  {
+   "id": "sign-in/spacing/hr/margin-top",
+   "family": "spacing",
+   "selector": "hr",
+   "prop": "margin-top"
+  },
+  {
+   "id": "sign-in/spacing/#email/margin-top",
+   "family": "spacing",
+   "selector": "#email",
+   "prop": "margin-top"
+  },
+  {
+   "id": "sign-in/font-size/.title",
+   "family": "font-size",
+   "selector": ".title",
+   "prop": "font-size"
+  },
+  {
+   "id": "sign-in/font-size/.subtitle",
+   "family": "font-size",
+   "selector": ".subtitle",
+   "prop": "font-size"
+  },
+  {
+   "id": "sign-in/font-size/.options a",
+   "family": "font-size",
+   "selector": ".options a",
+   "prop": "font-size"
+  },
+  {
+   "id": "sign-in/font-weight/.title",
+   "family": "font-weight",
+   "selector": ".title",
+   "prop": "font-weight"
+  },
+  {
+   "id": "sign-in/font-weight/.field label",
+   "family": "font-weight",
+   "selector": ".field label",
+   "prop": "font-weight"
+  },
+  {
+   "id": "sign-in/font-weight/.footer",
+   "family": "font-weight",
+   "selector": ".footer",
+   "prop": "font-weight"
+  },
+  {
+   "id": "sign-in/color/.title",
+   "family": "color",
+   "selector": ".title",
+   "prop": "color"
+  },
+  {
+   "id": "sign-in/color/.subtitle",
+   "family": "color",
+   "selector": ".subtitle",
+   "prop": "color"
+  },
+  {
+   "id": "sign-in/color/.options a",
+   "family": "color",
+   "selector": ".options a",
+   "prop": "color"
+  },
+  {
+   "id": "sign-in/background/.primary",
+   "family": "background",
+   "selector": ".primary",
+   "prop": "background-color"
+  },
+  {
+   "id": "sign-in/background/.card",
+   "family": "background",
+   "selector": ".card",
+   "prop": "background-color"
+  },
+  {
+   "id": "sign-in/radius/.card",
+   "family": "radius",
+   "selector": ".card",
+   "prop": "border-radius"
+  },
+  {
+   "id": "sign-in/radius/.primary",
+   "family": "radius",
+   "selector": ".primary",
+   "prop": "border-radius"
+  },
+  {
+   "id": "sign-in/height/#email",
+   "family": "height",
+   "selector": "#email",
+   "prop": "height"
+  },
+  {
+   "id": "sign-in/remove/.options span",
+   "family": "remove",
+   "selector": ".options span",
+   "prop": null
+  },
+  {
+   "id": "sign-in/remove/hr",
+   "family": "remove",
+   "selector": "hr",
+   "prop": null
+  },
+  {
+   "id": "sign-in/text/.primary",
+   "family": "text",
+   "selector": ".primary",
+   "prop": null
+  },
+  {
+   "id": "sign-in/text/.footer",
+   "family": "text",
+   "selector": ".footer",
+   "prop": null
+  }
+ ]
+}
