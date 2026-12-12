@@ -1,0 +1,602 @@
+// Compare a design element list with a build element list: align, match, diff, explain, score.
+import { colorDistance, toHex } from './color.js';
+import { matchWithThreshold } from './hungarian.js';
+import { area, bottom, centerX, centerY, designRelations, dropInvisible, edges, iou, measure, right } from './structure.js';
+import { treeRelations, measureTree, itemGeom, RELATION_LABEL, CSS_HINT } from './relations.js';
+
+export const DEFAULT_TOLERANCES = {
+  spacing: 1, // px, a relation must differ by more than this
+  size: 2, // px
+  position: 2, // px (only for elements with no spacing relation)
+  fontSize: 0.5,
+  lineHeight: 1,
+  letterSpacing: 0.25,
+  colorDeltaE: 2,
+  radius: 1,
+  strokeWidth: 0.5,
+  opacity: 0.05,
+};
+
+const SEVERITY_WEIGHT = { blocking: 1, noticeable: 0.5, cosmetic: 0.2 };
+
+const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const lower = (s) => norm(s).toLowerCase();
+
+export function dice(a, b) {
+  a = lower(a);
+  b = lower(b);
+  if (a === b) return 1;
+  if (a.length < 2 || b.length < 2) return 0;
+  const grams = new Map();
+  for (let i = 0; i < a.length - 1; i++) {
+    const g = a.slice(i, i + 2);
+    grams.set(g, (grams.get(g) || 0) + 1);
+  }
+  let hits = 0;
+  for (let i = 0; i < b.length - 1; i++) {
+    const g = b.slice(i, i + 2);
+    const n = grams.get(g) || 0;
+    if (n > 0) {
+      grams.set(g, n - 1);
+      hits++;
+    }
+  }
+  return (2 * hits) / (a.length - 1 + (b.length - 1));
+}
+
+const median = (xs) => {
+  if (!xs.length) return 0;
+  const s = xs.slice().sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+function anchorX(el, align) {
+  const b = el.box;
+  if (align === 'center') return centerX(b);
+  if (align === 'right') return right(b);
+  return b.x;
+}
+
+/** Translation that best overlays the build on the design, from texts that occur exactly once on each side. */
+export function estimateAlignment(design, build) {
+  const count = (els) => {
+    const m = new Map();
+    for (const e of els) if (e.kind === 'text') m.set(lower(e.text), (m.get(lower(e.text)) || 0) + 1);
+    return m;
+  };
+  const dc = count(design);
+  const bc = count(build);
+  const dxs = [];
+  const dys = [];
+  for (const d of design) {
+    if (d.kind !== 'text' || dc.get(lower(d.text)) !== 1 || bc.get(lower(d.text)) !== 1) continue;
+    const b = build.find((e) => e.kind === 'text' && lower(e.text) === lower(d.text));
+    const align = d.hug ? 'left' : d.align;
+    dxs.push(anchorX(b, align) - anchorX(d, align));
+    dys.push(b.box.y - d.box.y);
+  }
+  return { dx: median(dxs), dy: median(dys), anchors: dxs.length };
+}
+
+const shift = (box, dx, dy) => ({ x: box.x - dx, y: box.y - dy, w: box.w, h: box.h });
+
+function matchKind(kind, design, build, al) {
+  const D = design.filter((e) => e.kind === kind && !e.root);
+  const B = build.filter((e) => e.kind === kind && !e.root);
+  if (!D.length || !B.length) return { pairs: [], unD: D, unB: B };
+  const cost = D.map((d) =>
+    B.map((b) => {
+      const bb = shift(b.box, al.dx, al.dy);
+      if (kind === 'text') {
+        const align = d.hug ? 'left' : d.align;
+        const dist = Math.hypot(anchorX({ box: bb }, align) - anchorX(d, align), bb.y - d.box.y);
+        return 0.55 * (1 - dice(d.text, b.text)) + 0.45 * Math.min(1, dist / 160);
+      }
+      const dist = Math.hypot(centerX(bb) - centerX(d.box), centerY(bb) - centerY(d.box));
+      // Grow both boxes by 2px before IoU so thin elements (1px dividers) still overlap after a 1px shift.
+      const grow = (b) => ({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 });
+      const ar = Math.abs(Math.log((area(grow(bb)) + 1) / (area(grow(d.box)) + 1)));
+      let c = 0.45 * (1 - iou(grow(d.box), grow(bb))) + 0.25 * Math.min(1, dist / 120) + 0.2 * Math.min(1, ar / 1.5);
+      if (kind === 'box') {
+        const de = d.fill && b.fill ? colorDistance(d.fill, b.fill, d.backdrop) : d.fill || b.fill ? 25 : 0;
+        c += 0.1 * Math.min(1, de / 25);
+        if (!!d.divider !== !!b.divider) c += 0.05;
+      }
+      return c;
+    }),
+  );
+  const maxCost = kind === 'text' ? 0.62 : 0.6;
+  const { pairs, unmatchedRows, unmatchedCols } = matchWithThreshold(cost, maxCost);
+  return { pairs: pairs.map(([i, j]) => [D[i], B[j]]), unD: unmatchedRows.map((i) => D[i]), unB: unmatchedCols.map((j) => B[j]) };
+}
+
+function sev(kind, absDelta) {
+  switch (kind) {
+    case 'spacing':
+      return absDelta >= 4 ? 'blocking' : absDelta >= 2 ? 'noticeable' : 'cosmetic';
+    case 'size':
+      return absDelta >= 6 ? 'blocking' : 'noticeable';
+    case 'color':
+      return absDelta >= 5 ? 'blocking' : 'noticeable';
+    case 'radius':
+      return absDelta >= 4 ? 'blocking' : 'noticeable';
+    case 'line-height':
+      return absDelta >= 2 ? 'noticeable' : 'cosmetic';
+    case 'letter-spacing':
+      return absDelta >= 1 ? 'noticeable' : 'cosmetic';
+    default:
+      return 'noticeable';
+  }
+}
+
+const fmtPx = (v) => `${Math.round(v * 10) / 10}px`;
+const label = (el) => (el.kind === 'text' ? `“${el.text.length > 32 ? `${el.text.slice(0, 31)}…` : el.text}”` : el.name || el.kind);
+
+const TOKEN_CATEGORY = {
+  'font-size': { want: /font|text|type|size/, avoid: /space|gap|radius|border|shadow|line/ },
+  'line-height': { want: /line|leading/, avoid: /space|radius/ },
+  spacing: { want: /space|spacing|gap|inset|pad|margin/, avoid: /radius|font|line|border|shadow/ },
+  radius: { want: /radius|round|corner/, avoid: /space|font/ },
+  'text-color': { want: /text|fg|foreground|content|link/, avoid: null },
+  background: { want: /background|bg|surface|fill|elevation/, avoid: null },
+  border: { want: /border|divider|line|stroke|outline/, avoid: null },
+};
+
+/** Token names in the build whose value equals the expected value, preferring the right token family. */
+export function tokensFor(tokens, expected, unit, category) {
+  if (!tokens) return [];
+  const want = unit === 'color' ? String(expected).toLowerCase() : `${Math.round(expected * 100) / 100}px`;
+  const hits = [];
+  for (const [name, raw] of Object.entries(tokens)) {
+    const v = String(raw).trim().toLowerCase();
+    const eq = unit === 'color' ? v === want || v === want.slice(0, 7) : v === want || (want === '0px' && v === '0');
+    if (eq) hits.push(name);
+  }
+  const cat = TOKEN_CATEGORY[category];
+  if (!cat) return hits;
+  const good = hits.filter((n) => cat.want.test(n) && !(cat.avoid && cat.avoid.test(n)));
+  if (good.length) return good;
+  // Numbers are ambiguous across families, so never suggest a token from the wrong family.
+  if (unit !== 'color') return [];
+  return hits.filter((n) => !(cat.avoid && cat.avoid.test(n)));
+}
+
+const RELATION_CSS = {
+  'gap-v': 'gap / margin',
+  'gap-h': 'gap / margin',
+  'inset-top': 'padding-top',
+  'inset-bottom': 'padding-bottom',
+  'inset-left': 'padding-left',
+  'inset-right': 'padding-right',
+  'center-x': 'text-align / justify-content',
+};
+
+const RELATION_TEXT = {
+  'gap-v': (d, b) => `Space between ${label(d.A)} and ${label(d.B)}`,
+  'gap-h': (d) => `Horizontal space between ${label(d.A)} and ${label(d.B)}`,
+  'inset-top': (d) => `Top padding of ${label(d.C)} above ${label(d.A)}`,
+  'inset-bottom': (d) => `Bottom padding of ${label(d.C)} below ${label(d.A)}`,
+  'inset-left': (d) => `Left padding of ${label(d.C)} before ${label(d.A)}`,
+  'inset-right': (d) => `Right padding of ${label(d.C)} after ${label(d.A)}`,
+  'center-x': (d) => `Horizontal centring of ${label(d.A)} in ${label(d.C)}`,
+};
+
+/**
+ * Compare design and build element documents.
+ * @returns result with deviations, matches, fidelity score.
+ */
+export function compare(designDoc, buildDoc, options = {}) {
+  const tol = { ...DEFAULT_TOLERANCES, ...(options.tolerances || {}) };
+  const design = dropInvisible(designDoc.elements.map((e) => ({ ...e })));
+  const build = dropInvisible(buildDoc.elements.map((e) => ({ ...e })));
+  const tokens = buildDoc.tokens || {};
+  const al = estimateAlignment(design, build);
+
+  const map = new Map(); // design id -> build element
+  const rev = new Map(); // build id -> design element
+  const dRoot = design.find((e) => e.root);
+  const bRoot = build.find((e) => e.root);
+  if (dRoot && bRoot) {
+    map.set(dRoot.id, bRoot);
+    rev.set(bRoot.id, dRoot);
+  }
+  const unmatchedDesign = [];
+  const unmatchedBuild = [];
+  for (const kind of ['text', 'box', 'graphic']) {
+    const { pairs, unD, unB } = matchKind(kind, design, build, al);
+    for (const [d, b] of pairs) {
+      map.set(d.id, b);
+      rev.set(b.id, d);
+    }
+    unmatchedDesign.push(...unD);
+    unmatchedBuild.push(...unB);
+  }
+  const dById = new Map(design.map((e) => [e.id, e]));
+
+  const deviations = [];
+  const add = (dev) => {
+    const d = dev.designId ? dById.get(dev.designId) : null;
+    const ref = d?.ref?.figmaId || dev.designId || dev.buildId;
+    deviations.push({
+      ...dev,
+      signature: `${dev.property}|${ref}|${dev.relatedRef || ''}|${dev.expectedKey ?? dev.expected}`,
+      designRef: d?.ref || null,
+      selector: dev.buildId ? build.find((x) => x.id === dev.buildId)?.ref?.selector || null : null,
+    });
+  };
+
+  // ---- Element properties ----
+  for (const d of design) {
+    if (d.root) continue;
+    const b = map.get(d.id);
+    if (!b) continue;
+    const boxes = { design: d.box, build: shift(b.box, al.dx, al.dy) };
+    const base = { designId: d.id, buildId: b.id, boxes };
+    if (d.kind === 'text') {
+      if (norm(d.text) !== norm(b.text)) {
+        add({ ...base, kind: 'text', property: 'text', severity: 'blocking', expected: d.text, actual: b.text, message: `Text differs: expected ${label(d)}, found ${label(b)}`, fix: `Change the text to “${d.text}”.` });
+      }
+      const fd = d.font || {};
+      const fb = b.font || {};
+      if (fd.family && fb.family && fd.family.toLowerCase() !== fb.family.toLowerCase()) {
+        add({ ...base, kind: 'font', property: 'font-family', severity: 'blocking', expected: fd.family, actual: fb.family, message: `${label(d)} uses ${fb.family}, design uses ${fd.family}`, fix: `font-family: "${fd.family}"` });
+      }
+      if (fd.size != null && fb.size != null && Math.abs(fd.size - fb.size) > tol.fontSize) {
+        const tk = tokensFor(tokens, fd.size, 'px', 'font-size');
+        add({ ...base, kind: 'font', property: 'font-size', severity: 'blocking', expected: fd.size, actual: fb.size, delta: fb.size - fd.size, unit: 'px', token: tk[0] || null, message: `${label(d)} font size ${fmtPx(fb.size)}, design ${fmtPx(fd.size)}`, fix: `font-size: ${tk[0] ? `var(${tk[0]})` : fmtPx(fd.size)}` });
+      }
+      if (fd.weight != null && fb.weight != null && fd.weight !== fb.weight) {
+        add({ ...base, kind: 'font', property: 'font-weight', severity: 'blocking', expected: fd.weight, actual: fb.weight, delta: fb.weight - fd.weight, message: `${label(d)} weight ${fb.weight}, design ${fd.weight}`, fix: `font-weight: ${fd.weight}` });
+      }
+      if (fd.lineHeight && fb.lineHeight && Math.abs(fd.lineHeight - fb.lineHeight) > tol.lineHeight) {
+        const delta = fb.lineHeight - fd.lineHeight;
+        add({ ...base, kind: 'font', property: 'line-height', severity: sev('line-height', Math.abs(delta)), expected: fd.lineHeight, actual: fb.lineHeight, delta, unit: 'px', message: `${label(d)} line height ${fmtPx(fb.lineHeight)}, design ${fmtPx(fd.lineHeight)}`, fix: `line-height: ${fmtPx(fd.lineHeight)}` });
+      }
+      if (Math.abs((fd.letterSpacing || 0) - (fb.letterSpacing || 0)) > tol.letterSpacing) {
+        const delta = (fb.letterSpacing || 0) - (fd.letterSpacing || 0);
+        add({ ...base, kind: 'font', property: 'letter-spacing', severity: sev('letter-spacing', Math.abs(delta)), expected: fd.letterSpacing || 0, actual: fb.letterSpacing || 0, delta, unit: 'px', message: `${label(d)} letter spacing ${fmtPx(fb.letterSpacing || 0)}, design ${fmtPx(fd.letterSpacing || 0)}`, fix: `letter-spacing: ${fmtPx(fd.letterSpacing || 0)}` });
+      }
+      if (d.color && b.color) {
+        const de = colorDistance(d.color, b.color, d.backdrop);
+        if (de > tol.colorDeltaE) {
+          const hex = toHex(d.color);
+          const tk = tokensFor(tokens, hex, 'color', 'text-color');
+          add({ ...base, kind: 'color', property: 'color', severity: sev('color', de), expected: hex, actual: toHex(b.color), delta: Math.round(de * 10) / 10, unit: 'ΔE', token: tk[0] || null, message: `${label(d)} colour ${toHex(b.color)}, design ${hex} (ΔE ${de.toFixed(1)})`, fix: `color: ${tk[0] ? `var(${tk[0]})` : hex}` });
+        }
+      }
+      if (d.lines && b.lines && d.lines !== b.lines) {
+        add({ ...base, kind: 'wrap', property: 'line-count', severity: 'noticeable', expected: d.lines, actual: b.lines, delta: b.lines - d.lines, message: `${label(d)} wraps to ${b.lines} line(s), design has ${d.lines}`, fix: 'Check the container width, font and letter spacing so the text wraps as designed.' });
+      }
+      continue;
+    }
+
+    if (d.kind === 'box' || d.kind === 'graphic') {
+      const bb = b.box;
+      for (const [dim, prop] of [
+        ['w', 'width'],
+        ['h', 'height'],
+      ]) {
+        const delta = bb[dim] - d.box[dim];
+        if (Math.abs(delta) > tol.size) {
+          add({ ...base, kind: 'size', property: prop, severity: sev('size', Math.abs(delta)), expected: d.box[dim], actual: bb[dim], delta, unit: 'px', axis: dim === 'w' ? 'x' : 'y', message: `${label(d)} ${prop} ${fmtPx(bb[dim])}, design ${fmtPx(d.box[dim])}`, fix: `${prop}: ${fmtPx(d.box[dim])}` });
+        }
+      }
+    }
+    if (d.kind === 'box') {
+      if (d.fill || b.fill) {
+        const de = d.fill && b.fill ? colorDistance(d.fill, b.fill, d.backdrop) : 100;
+        if (de > tol.colorDeltaE) {
+          const hex = toHex(d.fill);
+          const tk = d.fill ? tokensFor(tokens, hex, 'color', d.divider ? 'border' : 'background') : [];
+          add({ ...base, kind: 'color', property: d.divider ? 'divider-color' : 'background', severity: sev('color', de), expected: hex, actual: toHex(b.fill), delta: Math.round(Math.min(de, 100) * 10) / 10, unit: 'ΔE', token: tk[0] || null, message: `${label(d)} ${d.divider ? 'line colour' : 'background'} ${toHex(b.fill)}, design ${hex}${de < 100 ? ` (ΔE ${de.toFixed(1)})` : ''}`, fix: `${d.divider ? 'border-color' : 'background-color'}: ${tk[0] ? `var(${tk[0]})` : hex}` });
+        }
+      }
+      if (!d.divider && d.radius && b.radius) {
+        const names = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+        const deltas = d.radius.map((r, i) => (b.radius[i] ?? 0) - r);
+        const worst = deltas.reduce((m, v, i) => (Math.abs(v) > Math.abs(m.v) ? { v, i } : m), { v: 0, i: 0 });
+        if (Math.abs(worst.v) > tol.radius) {
+          const uniform = new Set(d.radius).size === 1;
+          const prop = uniform ? 'border-radius' : `border-${names[worst.i]}-radius`;
+          add({ ...base, kind: 'radius', property: 'radius', severity: sev('radius', Math.abs(worst.v)), expected: d.radius[worst.i], actual: b.radius[worst.i], delta: worst.v, unit: 'px', message: `${label(d)} corner radius ${fmtPx(b.radius[worst.i])}, design ${fmtPx(d.radius[worst.i])}`, fix: `${prop}: ${fmtPx(d.radius[worst.i])}` });
+        }
+      }
+      if (!d.divider) {
+        const ds = d.stroke;
+        const bs = b.stroke;
+        if (!!ds !== !!bs) {
+          add({ ...base, kind: 'stroke', property: 'border', severity: 'noticeable', expected: ds ? `${fmtPx(ds.width)} ${toHex(ds.color)}` : 'none', actual: bs ? `${fmtPx(bs.width)} ${toHex(bs.color)}` : 'none', message: `${label(d)} border ${bs ? 'present' : 'missing'}; design ${ds ? 'has' : 'has no'} border`, fix: ds ? `border: ${fmtPx(ds.width)} solid ${toHex(ds.color)}` : 'border: none' });
+        } else if (ds && bs) {
+          if (Math.abs(ds.width - bs.width) > tol.strokeWidth) {
+            add({ ...base, kind: 'stroke', property: 'border-width', severity: 'noticeable', expected: ds.width, actual: bs.width, delta: bs.width - ds.width, unit: 'px', message: `${label(d)} border width ${fmtPx(bs.width)}, design ${fmtPx(ds.width)}`, fix: `border-width: ${fmtPx(ds.width)}` });
+          }
+          const de = colorDistance(ds.color, bs.color, d.backdrop);
+          if (de > tol.colorDeltaE) {
+            add({ ...base, kind: 'color', property: 'border-color', severity: sev('color', de), expected: toHex(ds.color), actual: toHex(bs.color), delta: Math.round(de * 10) / 10, unit: 'ΔE', message: `${label(d)} border colour ${toHex(bs.color)}, design ${toHex(ds.color)}`, fix: `border-color: ${toHex(ds.color)}` });
+          }
+        }
+      }
+    }
+  }
+
+  // ---- Spacing relations ----
+  const useTree = !!designDoc.tree;
+  const rels = useTree ? treeRelations(designDoc, design) : designRelations(design);
+  const measureFn = useTree ? measureTree : measure;
+  const getD = (id) => dById.get(id);
+  const getB = (id) => map.get(id);
+  const firstId = (item) => (!item ? null : item.type === 'el' ? item.id : item.members[0]);
+  const membersOf = (item) => (!item ? [] : item.type === 'el' ? [item.id] : item.members);
+  const measuredRelations = [];
+  for (const rel of rels) {
+    const dv = measureFn(rel, getD);
+    const bv = measureFn(rel, getB);
+    if (dv == null || bv == null) continue;
+    measuredRelations.push(rel);
+    const delta = bv - dv;
+    if (Math.abs(delta) <= tol.spacing) continue;
+    let involved;
+    let ownerId;
+    let containerId;
+    let msgBase;
+    let cssHint;
+    if (useTree) {
+      involved = [...membersOf(rel.a), ...membersOf(rel.b)];
+      containerId = rel.frame.painted || null;
+      ownerId = rel.type.startsWith('inset') && containerId ? containerId : firstId(rel.b) || firstId(rel.a);
+      msgBase = RELATION_LABEL[rel.type](rel);
+      cssHint = CSS_HINT[rel.type];
+    } else {
+      const A = dById.get(rel.a);
+      const Bel = rel.b ? dById.get(rel.b) : null;
+      const C = rel.container ? dById.get(rel.container) : null;
+      involved = [rel.a, rel.b].filter(Boolean);
+      containerId = rel.container || null;
+      ownerId = rel.type.startsWith('inset') || rel.type === 'center-x' ? rel.container : rel.b || rel.a;
+      msgBase = RELATION_TEXT[rel.type]({ A, B: Bel, C });
+      cssHint = RELATION_CSS[rel.type];
+    }
+    const tk = /^(gap|inset)/.test(rel.type) ? tokensFor(tokens, dv, 'px', 'spacing') : [];
+    let fix = `${cssHint}: ${fmtPx(dv)}${tk[0] ? ` (var(${tk[0]}))` : ''}`;
+    const bc = containerId ? map.get(containerId) : null;
+    if (rel.type.startsWith('inset') && bc?.padding) {
+      const side = { 'inset-top': 't', 'inset-bottom': 'b', 'inset-left': 'l', 'inset-right': 'r' }[rel.type];
+      const target = Math.round(bc.padding[side] - delta);
+      const ttk = tokensFor(tokens, target, 'px', 'spacing');
+      fix = `${cssHint}: ${fmtPx(target)}${ttk[0] ? ` (var(${ttk[0]}))` : ''} — currently ${fmtPx(bc.padding[side])}`;
+    }
+    const dBoxes = [];
+    const bBoxes = [];
+    if (useTree) {
+      for (const it of [rel.a, rel.b].filter(Boolean)) {
+        const g1 = itemGeom(it, getD);
+        const g2 = itemGeom(it, getB);
+        if (g1) dBoxes.push(g1.box);
+        if (g2) bBoxes.push(shift(g2.box, al.dx, al.dy));
+      }
+      if (containerId) {
+        dBoxes.push(dById.get(containerId).box);
+        if (bc) bBoxes.push(shift(bc.box, al.dx, al.dy));
+      }
+    } else {
+      for (const id of [rel.a, rel.b, rel.container].filter(Boolean)) {
+        if (dById.get(id)) dBoxes.push(dById.get(id).box);
+        if (map.get(id)) bBoxes.push(shift(map.get(id).box, al.dx, al.dy));
+      }
+    }
+    add({
+      designId: ownerId,
+      buildId: ownerId ? map.get(ownerId)?.id : null,
+      relation: { type: rel.type, involved, container: containerId, frame: useTree ? rel.frame.name : null, justify: useTree ? rel.frame.justify : null, items: useTree ? [rel.a.name, rel.b?.name].filter(Boolean) : null },
+      relatedRef: rel.id,
+      kind: 'spacing',
+      property: rel.type,
+      severity: sev('spacing', Math.abs(delta)),
+      expected: Math.round(dv * 10) / 10,
+      expectedKey: Math.round(dv),
+      actual: Math.round(bv * 10) / 10,
+      delta: Math.round(delta * 10) / 10,
+      unit: 'px',
+      token: tk[0] || null,
+      boxes: { design: dBoxes, build: bBoxes },
+      message: `${msgBase}: ${fmtPx(bv)}, design ${fmtPx(dv)}`,
+      fix,
+    });
+  }
+
+  // ---- Missing and extra ----
+  for (const d of unmatchedDesign) {
+    add({ designId: d.id, buildId: null, kind: 'missing', property: 'presence', severity: 'blocking', expected: label(d), actual: 'not found', boxes: { design: d.box, build: null }, message: `${label(d)} is in the design but not in the build`, fix: `Add ${d.kind === 'text' ? `the text “${d.text}”` : `the ${d.kind}`} shown in the design.` });
+  }
+  for (const b of unmatchedBuild) {
+    add({ designId: null, buildId: b.id, kind: 'extra', property: 'presence', severity: 'noticeable', expected: 'not in design', actual: label(b), boxes: { design: null, build: shift(b.box, al.dx, al.dy) }, message: `${label(b)} is in the build but not in the design`, fix: 'Remove it, or add it to the design if it is intended.' });
+  }
+
+  // ---- Positions for elements that no relation covers ----
+  const covered = new Set();
+  for (const r of measuredRelations) {
+    if (useTree) [r.a, r.b].filter(Boolean).forEach((it) => membersOf(it).forEach((id) => covered.add(id)));
+    else [r.a, r.b].filter(Boolean).forEach((id) => covered.add(id));
+  }
+  for (const d of design) {
+    if (d.root || covered.has(d.id)) continue;
+    const b = map.get(d.id);
+    if (!b) continue;
+    const ed = edges(d);
+    const eb = edges(b);
+    const dx = (ed.left ?? ed.cx ?? ed.right) - ((ed.left != null ? eb.left : ed.cx != null ? eb.cx : eb.right) - al.dx);
+    const dy = ed.top - (eb.top - al.dy);
+    const off = Math.hypot(dx, dy);
+    if (off > tol.position) {
+      add({ designId: d.id, buildId: b.id, kind: 'position', property: 'position', severity: sev('spacing', off), expected: `${fmtPx(ed.left ?? ed.cx ?? ed.right)}, ${fmtPx(ed.top)}`, actual: `${fmtPx((eb.left ?? eb.cx) - al.dx)}, ${fmtPx(eb.top - al.dy)}`, delta: Math.round(off * 10) / 10, unit: 'px', boxes: { design: d.box, build: shift(b.box, al.dx, al.dy) }, message: `${label(d)} is ${fmtPx(off)} away from its designed position`, fix: 'Check the margins and alignment around this element.' });
+    }
+  }
+
+  markConsequences(deviations, design);
+
+  // ---- Score ----
+  const units = new Map(); // unit key -> penalty
+  for (const dev of deviations) {
+    if (dev.consequenceOf) continue;
+    const key = dev.relatedRef || dev.designId || dev.buildId;
+    units.set(key, Math.min(1, (units.get(key) || 0) + SEVERITY_WEIGHT[dev.severity]));
+  }
+  const maxUnits = design.filter((e) => !e.root).length + measuredRelations.length;
+  const penalty = [...units.values()].reduce((a, b) => a + b, 0);
+  const fidelity = maxUnits ? Math.max(0, Math.round(100 * (1 - penalty / maxUnits))) : 100;
+  const counts = { blocking: 0, noticeable: 0, cosmetic: 0, consequences: 0 };
+  for (const d of deviations) {
+    if (d.consequenceOf) counts.consequences++;
+    else counts[d.severity]++;
+  }
+  const order = { blocking: 0, noticeable: 1, cosmetic: 2 };
+  deviations.sort((a, b) => (!!a.consequenceOf - !!b.consequenceOf) || order[a.severity] - order[b.severity] || Math.abs(b.delta || 0) - Math.abs(a.delta || 0));
+  deviations.forEach((d, i) => {
+    d.id = `dev-${i + 1}`;
+  });
+
+  return {
+    schema: 'presscheck.result/1',
+    fidelity,
+    counts,
+    alignment: al,
+    tolerances: tol,
+    stats: { designElements: design.length, buildElements: build.length, matched: map.size, relations: measuredRelations.length },
+    matches: [...map.entries()].map(([did, b]) => ({ design: did, build: b.id, selector: b.ref?.selector || null })),
+    design: design.map(slim),
+    build: build.map((e) => slim({ ...e, box: shift(e.box, al.dx, al.dy) })),
+    deviations,
+  };
+}
+
+function slim(e) {
+  return { id: e.id, kind: e.kind, name: e.name, box: e.box, text: e.text, ref: e.ref, parent: e.parent, root: !!e.root };
+}
+
+/** Mark deviations that are explained by another deviation so they do not count twice. */
+function markConsequences(devs, design) {
+  const byElement = new Map();
+  for (const d of devs) {
+    if (!d.designId) continue;
+    if (!byElement.has(d.designId)) byElement.set(d.designId, []);
+    byElement.get(d.designId).push(d);
+  }
+  const sizeChanging = new Set(['font-size', 'line-height', 'line-count', 'height', 'width', 'font-weight', 'letter-spacing', 'text', 'font-family']);
+  // Edges measured from the start of a start-packed frame (top, left) do not move when the element itself
+  // grows or shrinks; only its far edge does. (v4: before, any size change made these relations knock-ons,
+  // which hid real padding mistakes behind unrelated type changes on the same element.)
+  const START_EDGE = new Set(['inset-top', 'align-top', 'inset-left', 'align-left']);
+  const startPacked = (r) => !['center', 'end', 'space-between'].includes(r.justify);
+  const near = (a, b) => Math.abs(a - b) <= 0.5;
+  const within = (b, o) => b.x >= o.x - 1 && b.y >= o.y - 1 && b.x + b.w <= o.x + o.w + 1 && b.y + b.h <= o.y + o.h + 1;
+  // A missing element explains a relation only when it formed the edge the relation measures.
+  const missingMatters = (d, m) => {
+    const mb = m.boxes?.design;
+    const items = Array.isArray(d.boxes?.design) ? d.boxes.design : [d.boxes?.design];
+    if (!mb || !items[0]) return true;
+    const t = d.relation.type;
+    if ((t === 'inset-top' || t === 'align-top') && startPacked(d.relation)) return near(mb.y, items[0].y);
+    if ((t === 'inset-left' || t === 'align-left') && startPacked(d.relation)) return near(mb.x, items[0].x);
+    if ((t === 'gap-v' || t === 'gap-h') && items[1]) {
+      const [A, B] = items;
+      const v = t === 'gap-v';
+      if (within(mb, A)) return v ? near(mb.y + mb.h, A.y + A.h) : near(mb.x + mb.w, A.x + A.w);
+      if (within(mb, B)) return v ? near(mb.y, B.y) : near(mb.x, B.x);
+    }
+    return true;
+  };
+  // A size change only moves edges on its own axis (v4): a taller box does not shift anything sideways.
+  const H_REL = new Set(['gap-h', 'inset-left', 'inset-right', 'align-left', 'align-right', 'align-cx', 'pos-x']);
+  const ONLY_V = new Set(['height', 'line-height', 'line-count']);
+  const ONLY_H = new Set(['width', 'letter-spacing']);
+  const sameAxisChange = (relType, prop) => (H_REL.has(relType) ? !ONLY_V.has(prop) : !ONLY_H.has(prop));
+  // 1. Relations whose measured edge moved because an element changed size or went missing are consequences.
+  for (const d of devs) {
+    if (d.kind !== 'spacing' || !d.relation) continue;
+    const involved = d.relation.involved || [];
+    const missing = devs.find((x) => x.kind === 'missing' && involved.includes(x.designId) && missingMatters(d, x));
+    if (missing) {
+      d.consequenceOf = missing.signature;
+      continue;
+    }
+    // In flow layouts a gap does not change when a neighbour changes size, so a gap deviation is its own cause,
+    // except in frames that distribute free space (space-between), where widths move the gap.
+    const isGap = d.relation.type === 'gap-v' || d.relation.type === 'gap-h';
+    if (isGap && d.relation.justify !== 'space-between') continue;
+    // Content centred (or spread) in a frame: its insets follow the frame's own size. (v4)
+    const t1 = d.relation.type;
+    if (/^inset-/.test(t1) && ['center', 'space-between'].includes(d.relation.justify) && d.relation.container) {
+      const dim = t1 === 'inset-left' || t1 === 'inset-right' ? 'width' : 'height';
+      const own = (byElement.get(d.relation.container) || []).find((x) => x.kind === 'size' && x.property === dim && !x.consequenceOf);
+      if (own) {
+        d.consequenceOf = own.signature;
+        continue;
+      }
+    }
+    if (START_EDGE.has(d.relation.type) && startPacked(d.relation)) continue;
+    for (const id of involved) {
+      const own = (byElement.get(id) || []).find((x) => x !== d && sizeChanging.has(x.property) && sameAxisChange(d.relation.type, x.property) && !x.consequenceOf);
+      if (own) {
+        d.consequenceOf = own.signature;
+        break;
+      }
+    }
+  }
+  // 2. A relation about a whole group is explained by a relation inside that group (e.g. a right-aligned
+  //    button group moves because the gap between its buttons changed).
+  const spacing = devs.filter((d) => d.kind === 'spacing' && d.relation?.involved?.length);
+  spacing.sort((a, b) => a.relation.involved.length - b.relation.involved.length);
+  for (const d of spacing) {
+    if (d.consequenceOf) continue;
+    const set = new Set(d.relation.involved);
+    // Only spacing *between* members can move a group (v4: an item-to-edge alignment inside the group is not a cause).
+    const cause = spacing.find(
+      (x) => x !== d && !x.consequenceOf && /^gap-/.test(x.relation.type) && x.relation.involved.length < set.size && x.relation.involved.every((id) => set.has(id)),
+    );
+    if (cause) d.consequenceOf = cause.signature;
+  }
+  // 2b. The same offset on several items of one frame (e.g. every child 4px off the card's left edge) has one
+  //     cause, the frame's padding: the first such relation is reported, the rest point to it. (v4)
+  const firstOf = new Map();
+  for (const d of devs) {
+    if (d.kind !== 'spacing' || !d.relation || d.consequenceOf || !d.relation.container || typeof d.delta !== 'number') continue;
+    if (!['align-left', 'align-right', 'align-top', 'align-bottom'].includes(d.relation.type)) continue;
+    const key = `${d.relation.type}|${d.relation.container}|${Math.round(d.delta * 2) / 2}`;
+    if (firstOf.has(key)) d.consequenceOf = firstOf.get(key).signature;
+    else firstOf.set(key, d);
+  }
+  // 3. A container's size change is a consequence of spacing, size or presence changes inside it on the same axis.
+  const childrenOf = new Map();
+  for (const e of design) {
+    if (!e.parent) continue;
+    if (!childrenOf.has(e.parent)) childrenOf.set(e.parent, []);
+    childrenOf.get(e.parent).push(e.id);
+  }
+  const descendants = (id, acc = new Set()) => {
+    for (const c of childrenOf.get(id) || []) {
+      acc.add(c);
+      descendants(c, acc);
+    }
+    return acc;
+  };
+  for (const d of devs) {
+    if (d.kind !== 'size' || !d.designId || d.consequenceOf) continue;
+    const inside = descendants(d.designId);
+    const axisV = d.axis === 'y';
+    const explains = (x) => {
+      if (x === d || x.consequenceOf) return false;
+      if (x.kind === 'spacing' && x.relation) {
+        const t = x.relation.type;
+        const sameAxis = axisV ? ['gap-v', 'inset-top', 'inset-bottom'].includes(t) : ['gap-h', 'inset-left', 'inset-right'].includes(t);
+        return sameAxis && (x.relation.container === d.designId || inside.has(x.relation.container) || (x.relation.involved || []).some((id) => inside.has(id)));
+      }
+      if (x.designId && inside.has(x.designId)) return ['missing', 'size', 'wrap', 'font'].includes(x.kind);
+      return false;
+    };
+    // Prefer the most direct cause: a missing element, then spacing, then a child's size, wrapping, type. (v4)
+    const rank = (x) => ['missing', 'spacing', 'size', 'wrap', 'font'].indexOf(x.kind);
+    const cause = devs.filter(explains).sort((a, b) => rank(a) - rank(b))[0];
+    if (cause) d.consequenceOf = cause.signature;
+  }
+}
