@@ -1,0 +1,140 @@
+// Why Done is locked, and the two ways to unlock it: let a coding agent fix the build, or accept each
+// blocking difference with a written reason. Updates live: when a fixed build arrives, the dialog turns green.
+import React, { useState } from 'react';
+import { view } from '@forge/bridge';
+import { call } from '../shared/api.js';
+import { Icon, CopyButton, Glyph, Values, Spinner, useToast } from '../shared/components.jsx';
+import { subjectOf, aspectOf, plural } from '../shared/format.js';
+import { agentPrompt } from '../shared/prompt.js';
+
+export function Gate({ data, reload, activity }) {
+  const toast = useToast();
+  const c = data.check;
+  const blocking = data.deviations.filter((d) => d.status === 'open' && c.gate.severities.includes(d.severity));
+  const [picked, setPicked] = useState(() => new Set(blocking.map((d) => d.signature)));
+  const [reason, setReason] = useState('');
+  const [scope, setScope] = useState('issue');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const lastAgent = activity.find((a) => a.type === 'agent');
+
+  const acceptAll = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      for (const d of blocking.filter((x) => picked.has(x.signature))) await call('accept', { issueKey: data.issueKey, signature: d.signature, reason, scope });
+      toast(`Accepted ${plural(picked.size, 'difference')}`);
+      await reload();
+    } catch (e) {
+      setErr(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!c.gate.blocked)
+    return (
+      <div className="col gap24" style={{ padding: 28 }}>
+        <div className="row gap16 enter">
+          <span style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--pc-ok-bg)', color: 'var(--pc-ok-icon)', display: 'grid', placeItems: 'center' }}>
+            <Icon name="unlock" size={22} />
+          </span>
+          <div className="col">
+            <span className="title-lg">Done is unlocked.</span>
+            <span className="subtle">Nothing blocking is open on build #{c.seq}.</span>
+          </div>
+        </div>
+        <div className="row" style={{ justifyContent: 'flex-end' }}>
+          <button type="button" className="btn primary" onClick={() => view.close()}>
+            Close
+          </button>
+        </div>
+      </div>
+    );
+
+  return (
+    <div className="col gap24" style={{ padding: 28 }}>
+      <div className="row gap16">
+        <span style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--pc-warn-bg)', color: 'var(--pc-warn-icon)', display: 'grid', placeItems: 'center', flex: 'none' }}>
+          <Icon name="lock" size={22} />
+        </span>
+        <div className="col">
+          <span className="title-lg">Done is locked</span>
+          <span className="subtle">
+            {plural(blocking.length, 'difference')} from the Figma design on build #{c.seq}.
+          </span>
+        </div>
+      </div>
+      <div className="row gap16 wrap" style={{ alignItems: 'stretch' }}>
+        <section className="soft col gap16 grow" style={{ padding: 20, flexBasis: 280 }}>
+          <span className="row gap8 strong">
+            <Icon name="agent" size={17} /> Let your agent fix it
+          </span>
+          <ol className="col gap10 small" style={{ margin: 0, padding: 0, listStyle: 'none', gap: 10 }}>
+            <Step done={!!lastAgent} text="Reads the findings" />
+            <Step done={false} text="Fixes the CSS and pushes" />
+            <Step done={false} text="Done unlocks by itself" />
+          </ol>
+          <span className="grow" />
+          <CopyButton text={agentPrompt(data.issueKey)} label="Copy agent prompt" done="Prompt copied" className="btn primary" />
+        </section>
+        <section className="soft col gap12 grow" style={{ padding: 20, flexBasis: 300 }}>
+          <span className="row gap8 strong">
+            <Icon name="message" size={17} /> Accept with a reason
+          </span>
+          <div className="menu" style={{ maxHeight: 180, overflow: 'auto', margin: '0 -8px' }}>
+            {blocking.map((d) => (
+              <label key={d.signature} className="item" style={{ padding: '6px 8px' }}>
+                <input
+                  type="checkbox"
+                  checked={picked.has(d.signature)}
+                  onChange={(e) => {
+                    const n = new Set(picked);
+                    e.target.checked ? n.add(d.signature) : n.delete(d.signature);
+                    setPicked(n);
+                  }}
+                />
+                <span className="grow col" style={{ minWidth: 0 }}>
+                  <span className="small strong ellipsis">{subjectOf(d)}</span>
+                  <span className="tiny subtle">{aspectOf(d)}</span>
+                </span>
+                <Values d={d} />
+              </label>
+            ))}
+          </div>
+          <textarea className="textarea" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why these are fine" aria-label="Reason" style={{ minHeight: 60 }} />
+          <div className="row between">
+            <div className="seg sm" role="group" aria-label="Scope">
+              <button type="button" aria-pressed={scope === 'issue'} onClick={() => setScope('issue')}>
+                This item
+              </button>
+              <button type="button" aria-pressed={scope === 'always'} onClick={() => setScope('always')}>
+                Always
+              </button>
+            </div>
+            <button type="button" className="btn outline sm" disabled={busy || !picked.size || reason.trim().length < 3} onClick={acceptAll}>
+              {busy ? <Spinner size={12} /> : null} Accept {picked.size}
+            </button>
+          </div>
+          {err && <span className="small" style={{ color: 'var(--pc-bad-text)' }}>{err}</span>}
+        </section>
+      </div>
+      <div className="row" style={{ justifyContent: 'flex-end' }}>
+        <button type="button" className="btn subtle" onClick={() => view.close()}>
+          Close
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Step({ done, text }) {
+  return (
+    <li className="row gap8">
+      <span style={{ width: 18, height: 18, borderRadius: '50%', display: 'grid', placeItems: 'center', boxShadow: done ? 'none' : 'inset 0 0 0 1.5px var(--pc-border-bold)', background: done ? 'var(--pc-ok-icon)' : 'transparent', color: '#fff', flex: 'none' }}>
+        {done && <Icon name="check" size={11} stroke={3} />}
+      </span>
+      <span className={done ? '' : 'subtle'}>{text}</span>
+    </li>
+  );
+}
