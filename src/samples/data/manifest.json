@@ -1,0 +1,26 @@
+[
+ {
+  "name": "sign-in",
+  "firstFidelity": 77,
+  "firstOpen": 12,
+  "fixedFidelity": 100,
+  "fixedOpen": 0,
+  "bytes": 152655
+ },
+ {
+  "name": "pricing",
+  "firstFidelity": 97,
+  "firstOpen": 6,
+  "fixedFidelity": 100,
+  "fixedOpen": 0,
+  "bytes": 327692
+ },
+ {
+  "name": "settings",
+  "firstFidelity": 93,
+  "firstOpen": 6,
+  "fixedFidelity": 100,
+  "fixedOpen": 0,
+  "bytes": 209338
+ }
+]
