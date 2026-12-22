@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createService } from '../src/forge/service.js';
-import { createStore, memoryKv, CHUNK_CHARS } from '../src/forge/store.js';
+import { createStore, memoryKv, CHUNK_CHARS, LockBusyError } from '../src/forge/store.js';
 import { loadSamples, applyFixedBuild, SAMPLES } from '../src/forge/samples.js';
 import { signedHeaders } from '../src/shared/signing.js';
 import { buildPushBody } from '../cli/presscheck.mjs';
@@ -51,14 +51,36 @@ test('KVS chunking round-trips values larger than one chunk and cleans up old ch
   const kv = memoryKv();
   const store = createStore(kv);
   const big = { s: 'x'.repeat(CHUNK_CHARS * 2 + 17), n: [1, 2, 3] };
+  const chunks = () => [...kv._map.keys()].filter((k) => k.startsWith('k#'));
   await store.putBig('k', big);
   assert.deepEqual(await store.getBig('k'), big);
-  assert.ok(kv._map.has('k#2'));
+  assert.equal(chunks().length, 3);
   await store.putBig('k', { small: true });
   assert.deepEqual(await store.getBig('k'), { small: true });
-  assert.ok(!kv._map.has('k#2'), 'stale chunk removed');
+  assert.equal(chunks().length, 1, 'the old chunks are removed');
   assert.equal(await store.claimNonce('a'.repeat(32)), true);
   assert.equal(await store.claimNonce('a'.repeat(32)), false);
+});
+
+test('KVS chunking: a write that fails halfway leaves the previous value whole; old-format values still read', async () => {
+  const kv = memoryKv();
+  const store = createStore(kv);
+  const v1 = { s: 'a'.repeat(CHUNK_CHARS * 2 + 5) };
+  await store.putBig('k', v1);
+  const set = kv.set.bind(kv);
+  let writes = 0;
+  kv.set = async (k, v, o) => {
+    if (k.startsWith('k#') && ++writes === 2) throw new Error('storage error');
+    return set(k, v, o);
+  };
+  await assert.rejects(store.putBig('k', { s: 'b'.repeat(CHUNK_CHARS * 2 + 5) }));
+  kv.set = set;
+  assert.deepEqual(await store.getBig('k'), v1, 'the previous value, not a mix of two');
+  // Values written before chunks were versioned: head { chunks } and keys k2#0, k2#1.
+  await kv.set('k2', { chunks: 2, bytes: 4 });
+  await kv.set('k2#0', '{"a"');
+  await kv.set('k2#1', ':1}');
+  assert.deepEqual(await store.getBig('k2'), { a: 1 });
 });
 
 test('web trigger: signed push is measured and stored; the panel shows it', async () => {
@@ -394,4 +416,81 @@ test('a lock left behind by a crashed update is taken over once it is stale', as
   await store.withLock('issue-PC-1', async () => (ran = true), { now: () => t, sleep: async () => {} });
   assert.equal(ran, true);
   assert.equal(await kv.get('lock:issue-PC-1'), undefined, 'released afterwards');
+});
+
+test('a failing store makes the lock wait and give up, not spin', async () => {
+  const kv = memoryKv();
+  const store = createStore(kv);
+  let t = 0;
+  let writes = 0;
+  let sleeps = 0;
+  const set = kv.set.bind(kv);
+  kv.set = async (k, v, o) => {
+    if (k.startsWith('lock:')) {
+      writes++;
+      throw new Error('429 Too Many Requests');
+    }
+    return set(k, v, o);
+  };
+  await assert.rejects(
+    store.withLock('issue-PC-1', async () => {}, { now: () => t, sleep: async (ms) => { sleeps++; t += ms; }, waitMs: 2000 }),
+    (e) => e instanceof LockBusyError,
+  );
+  assert.ok(writes < 60, `${writes} writes`);
+  assert.ok(sleeps >= writes - 1, 'every retry waited');
+});
+
+test('two callers taking over the same stale lock never both hold it', async () => {
+  const base = memoryKv();
+  await base.set('lock:issue-PC-1', { token: 'crashed-holder', at: 0 }); // its holder died long ago
+  // Reads take a little time, as over the network, so both callers see the stale lock before either acts.
+  const kv = { ...base, async get(k) { const v = await base.get(k); await new Promise((r) => setTimeout(r, 10)); return v; } };
+  const store = createStore(kv);
+  let inside = 0;
+  let most = 0;
+  const work = async () => {
+    inside++;
+    most = Math.max(most, inside);
+    await new Promise((r) => setTimeout(r, 50));
+    inside--;
+  };
+  const opts = { now: () => 1_000_000, sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
+  await Promise.all([store.withLock('issue-PC-1', work, opts), store.withLock('issue-PC-1', work, opts)]);
+  assert.equal(most, 1);
+});
+
+test('a takeover whose delete fails once does not leave the lock stuck', async () => {
+  const base = memoryKv();
+  await base.set('lock:issue-PC-1', { token: 'crashed', at: 0 });
+  let failDeletes = 1;
+  const kv = { ...base, async delete(k) { if (k === 'lock:issue-PC-1' && failDeletes-- > 0) throw new Error('KVS 503'); return base.delete(k); } };
+  const store = createStore(kv);
+  let t = 1_000_000;
+  const opts = { now: () => (t += 50), sleep: async () => {}, waitMs: 20_000 };
+  assert.equal(await store.withLock('issue-PC-1', async () => 'ran', opts), 'ran');
+  t += 60_000;
+  assert.equal(await store.withLock('issue-PC-1', async () => 'ran', opts), 'ran');
+});
+
+test('accept and undo act on the build the person is looking at; the gate note follows the latest build', async () => {
+  const { svc } = await setup();
+  const mk = (w) => {
+    const c = JSON.parse(JSON.stringify(clean));
+    c.elements.find((e) => e.text === 'Sign in to Atlas').font.weight = w;
+    return c;
+  };
+  const b1 = await svc.runCheck('PC-1', { design, capture: mk(700), source: 'cli' });
+  const sig = b1.result.deviations.find((d) => d.property === 'font-weight').signature;
+  const b2 = await svc.runCheck('PC-1', { design, capture: mk(800), source: 'cli' });
+  await svc.accept({ issueKey: 'PC-1', signature: sig, reason: 'bold title approved', scope: 'issue', checkId: b1.id, accountId: 'u1' });
+  await svc.accept({ issueKey: 'PC-1', signature: sig, reason: 'extra bold approved', scope: 'issue', checkId: b2.id, accountId: 'u1' });
+  const status = async (id) => (await svc.latest('PC-1', id)).result.deviations.find((d) => d.signature === sig).status;
+  await svc.unaccept({ issueKey: 'PC-1', signature: sig, checkId: b1.id, accountId: 'u1' });
+  assert.deepEqual([await status(b1.id), await status(b2.id)], ['open', 'accepted'], 'undo on build 1 leaves build 2 alone');
+  // The latest build is clean, so Done is open; accepting on an older build must not log "gate open" again.
+  await svc.runCheck('PC-1', { design, capture: clean, source: 'cli' });
+  const opens = async () => (await svc.activity('PC-1')).filter((a) => a.type === 'gate-open').length;
+  const before = await opens();
+  await svc.accept({ issueKey: 'PC-1', signature: sig, reason: 'bold title approved again', scope: 'issue', checkId: b1.id, accountId: 'u1' });
+  assert.equal(await opens(), before);
 });
