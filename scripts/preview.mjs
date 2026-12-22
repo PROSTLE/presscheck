@@ -132,9 +132,11 @@ export async function startPreview({ listen = true, secret = process.env.PRESSCH
       res.writeHead(302, { location: '/jira/?issue=PC-1' }).end();
       return;
     }
-    let file = path.join(outDir, url.pathname);
-    if (file.endsWith('/')) file = path.join(file, 'index.html');
-    if (!file.startsWith(outDir) || !fs.existsSync(file) || file.endsWith('secret.txt')) {
+    // Resolve inside outDir with the platform's separator (Windows uses '\\', so a trailing '/' check isn't enough).
+    let file = path.resolve(outDir, '.' + decodeURIComponent(url.pathname));
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    const inside = file === path.resolve(outDir) || file.startsWith(path.resolve(outDir) + path.sep);
+    if (!inside || !fs.existsSync(file) || !fs.statSync(file).isFile() || file.endsWith('secret.txt')) {
       res.writeHead(404).end('not found');
       return;
     }
