@@ -25,7 +25,7 @@ Five deviation families are injected at three sizes each into real Chromium rend
   - the assignment solver matches scipy on 300 matrices and brute force on 300 random cases.
   - output saved in `docs/evidence/crosscheck.txt`.
 - Spacing fix suggestions (`docs/evidence/fix-suggestions.txt`, `node bench/fix-suggestions.mjs`): each suggested rule is applied to the real sample page and re-measured. The rule the review used to show (the value on the first child of the second item) fixed **0 of 8** spacing findings on the three samples. The current suggestion, the second item's own container or else the parent's gap, fixes **7 of 8**; the eighth is a knock-on of the card padding mistake and goes away when that is fixed.
-- 93 automated tests (`npm test`): unit, property, service, live-view, manifest-schema, browser tests of the UI flows (live update, accept and undo, gate, in-browser re-run, tamper lab), and the regression tests for the 22 Dec bug hunt (`test/regressions.test.js`, real Chromium; every one fails on the v4.1 code).
+- 108 automated tests (`npm test`): unit, property, service, live-view, manifest-schema, browser tests of the UI flows (live update, accept and undo, gate, in-browser re-run, tamper lab), and the regression tests for the 22 Dec bug hunt and the second review of its fixes (`test/regressions.test.js`, real Chromium where the problem is in the page, and `test/forge.test.js`).
 - Italic (new in v4.2) on every text element of the six screens: **110 of 110** reported as a root font-style finding on that element (`docs/evidence/italic-check.txt`, `node bench/italic-check.mjs`).
 - Spacing fix suggestions re-measured with engine v4.2: same result, 7 of 8 (`docs/evidence/fix-suggestions.txt`).
 

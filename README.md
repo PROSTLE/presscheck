@@ -127,7 +127,7 @@ Six of the 381 planted changes turned out to be invisible: a corner radius bigge
 
 Pixel diff against an approved earlier build does better (83.3% and 78.9%), but it needs a build that already matches and still can't say what changed or by how much. Every miss is listed with the exact planted change in [`docs/evidence/`](docs/evidence). The maths is cross-checked against independent libraries: CIEDE2000 against colour-science, and the element matching against SciPy.
 
-Before submitting we ran a bug hunt over the whole codebase. Every problem it reproduced is fixed and has a test in [`test/regressions.test.js`](test/regressions.test.js) that fails on the earlier code; [`docs/CHANGE-v4.2.md`](docs/CHANGE-v4.2.md) lists the engine changes.
+Before submitting we ran a bug hunt over the whole codebase, then had the fixes reviewed again by a pass that hadn't written them, which found more. Every problem either round reproduced is fixed and has a test in [`test/regressions.test.js`](test/regressions.test.js) or [`test/forge.test.js`](test/forge.test.js); [`docs/CHANGE-v4.2.md`](docs/CHANGE-v4.2.md) lists the engine changes.
 
 What we haven't proven yet, said plainly:
 - The sample designs are Figma-format files made by our own generator, not exports from a designer's real file.
