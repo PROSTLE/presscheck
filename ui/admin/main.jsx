@@ -140,7 +140,10 @@ function Admin() {
                 </div>
                 <span className="subtle">Your CLI or CI pushes signed captures here.</span>
                 <div className="row gap8 wrap">
-                  <button type="button" className="btn outline" disabled={busy} onClick={act(async () => setSecret((await call('rotateSecret')).secret))}>
+                  <button type="button" className="btn outline" disabled={busy} onClick={act(async () => {
+                    setSecret((await call('rotateSecret')).secret);
+                    setS((x) => ({ ...x, hasSecret: true }));
+                  })}>
                     <Icon name="refresh" size={14} />
                     {s.hasSecret ? 'Generate a new secret' : 'Generate secret'}
                   </button>

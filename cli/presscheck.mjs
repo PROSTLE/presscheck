@@ -146,7 +146,9 @@ async function main() {
       if (res.status !== 503) break;
     }
     if (!res.ok) throw new Error(`Press Check rejected the push (${res.status}): ${text}`);
-    console.log(text);
+    let reply = null;
+    try { reply = JSON.parse(text); } catch { /* not JSON: print it as it came */ }
+    console.log(reply?.status === 'accepted' ? `Accepted. ${reply.message}` : text);
   } else {
     console.log('presscheck capture | figma | check | push   (see the header of cli/presscheck.mjs)');
     process.exitCode = cmd ? 1 : 0;
