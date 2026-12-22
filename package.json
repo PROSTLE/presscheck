@@ -13,7 +13,8 @@
     "bench": "node bench/run-benchmark.mjs",
     "bench:designs": "node bench/build-designs.mjs",
     "bench:clean": "node bench/check-clean.mjs",
-    "presscheck": "node cli/presscheck.mjs"
+    "presscheck": "node cli/presscheck.mjs",
+    "check:forge-bundle": "node scripts/check-forge-bundle.mjs"
   },
   "keywords": [],
   "author": "Harshit Aryan (prostle)",
