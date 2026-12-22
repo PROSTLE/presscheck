@@ -48,21 +48,24 @@ export function createStore(kv) {
     /**
      * Run fn while holding a named lock, so read-modify-write updates of one work item's index don't
      * overwrite each other when two pushes arrive together. The lock is a KVS key created with
-     * FAIL_IF_EXISTS and a TTL, so a crashed holder can't block it for long; a holder that outlives
-     * twice the TTL is treated as stale and removed. Throws a LockBusyError after waitMs.
+     * FAIL_IF_EXISTS. It has no TTL on purpose: Forge sweeps expired keys lazily, and an expired but
+     * unswept key may still count as existing for FAIL_IF_EXISTS. Instead the lock carries the time it was
+     * taken, and a lock older than staleMs (longer than any Forge function may run) is removed.
+     * Throws a LockBusyError after waitMs.
      */
-    async withLock(name, fn, { now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), waitMs = 20_000, ttlSeconds = 60 } = {}) {
+    async withLock(name, fn, { now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), waitMs = 20_000, staleMs = 60_000 } = {}) {
       const key = `lock:${name}`;
       const rnd = () => globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
       const token = `${now().toString(36)}-${rnd().toString(36)}`;
       const start = now();
       for (let attempt = 0; ; attempt++) {
         try {
-          await kv.set(key, { token, at: now() }, { ttl: { value: ttlSeconds, unit: 'SECONDS' }, keyPolicy: 'FAIL_IF_EXISTS' });
+          await kv.set(key, { token, at: now() }, { keyPolicy: 'FAIL_IF_EXISTS' });
           break;
         } catch {
           const held = await kv.get(key).catch(() => null);
-          if (held && typeof held.at === 'number' && now() - held.at > ttlSeconds * 2000) {
+          if (!held) continue; // released between our write and our read
+          if (typeof held.at !== 'number' || now() - held.at > staleMs) {
             await kv.delete(key).catch(() => {});
             continue;
           }

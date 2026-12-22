@@ -350,3 +350,15 @@ test('a "sample" flag in a pushed design does not skip the design check', async 
   assert.equal(rec.gate.design, 'mismatch');
   assert.equal(rec.gate.blocked, true);
 });
+
+test('a lock left behind by a crashed update is taken over once it is stale', async () => {
+  const kv = memoryKv();
+  const store = createStore(kv);
+  let t = 1_000_000;
+  await kv.set('lock:issue-PC-1', { token: 'dead', at: t });
+  t += 61_000;
+  let ran = false;
+  await store.withLock('issue-PC-1', async () => (ran = true), { now: () => t, sleep: async () => {} });
+  assert.equal(ran, true);
+  assert.equal(await kv.get('lock:issue-PC-1'), undefined, 'released afterwards');
+});
