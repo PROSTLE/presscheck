@@ -8,6 +8,7 @@ import { spacingFixTarget, spacingFixCss } from '../shared/fixtarget.js';
 import { ENGINE } from '../generated/engine.js';
 import { createStore, LockBusyError } from './store.js';
 import { buildDiff } from './builddiff.js';
+import { aspectOf } from '../../ui/shared/format.js'; // plain JS, no React: the same words as the panel
 
 const MAX_HISTORY = 20;
 const MAX_ACTIVITY = 60;
@@ -652,12 +653,10 @@ export function createService(deps) {
         parts.push(rec.gate.design === 'mismatch' ? 'the pushed design is not the Figma file linked on this work item' : 'the pushed design has no Figma file to check against the link on this work item');
       }
       if (rec.gate.open) {
-        const names = rec.result.deviations
-          .filter((d) => d.status === 'open' && rec.gate.severities.includes(d.severity))
-          .slice(0, 3)
-          .map((d) => d.property)
-          .join(', ');
-        parts.push(`${rec.gate.open} blocking design difference${rec.gate.open === 1 ? '' : 's'} still open (${names})`);
+        // the same words the panel uses, each once: "font weight, text colour, width"
+        const kinds = [...new Set(rec.result.deviations.filter((d) => d.status === 'open' && rec.gate.severities.includes(d.severity)).map((d) => aspectOf(d).toLowerCase()))];
+        const names = kinds.slice(0, 3).join(', ') + (kinds.length > 3 ? ' and more' : '');
+        parts.push(`${rec.gate.open} blocking design difference${rec.gate.open === 1 ? '' : 's'} still open: ${names}`);
       }
       return {
         result: false,

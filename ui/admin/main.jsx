@@ -122,7 +122,10 @@ function Admin() {
                     <div className="col gap4">
                       <span className="strong">Created {created.length} work items</span>
                       <span className="small">
-                        {created.map((c) => `${c.key} · ${c.summary}`).join('   ')} — open one and look for the Press Check panel.
+                        {created.map((c) => `${c.key} · ${c.summary}`).join('   ')}
+                      </span>
+                      <span className="small">
+                        Open {created[0].key}, click the apps button next to its title and choose Press Check. To show the panel everywhere, open its ••• menu and choose “Show for all work items”.
                       </span>
                     </div>
                   </div>

@@ -192,6 +192,7 @@ html:not([data-color-mode='dark']) .toast { background: #172b4d; color: #fff; }
 
 /* Scrollbars inside panes */
 .scroll { overflow: auto; scrollbar-width: thin; }
+.scroll.col > * { flex-shrink: 0; } /* a short window scrolls; it never squashes the values out of view */
 
 /* Shell layout for the full-screen sheet */
 .shell { display: grid; grid-template-rows: 56px 1fr; height: 100vh; background: var(--pc-surface); }
