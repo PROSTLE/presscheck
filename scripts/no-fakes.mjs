@@ -22,10 +22,13 @@ const walk = (p) => {
 DIRS.forEach(walk);
 const problems = [];
 for (const f of files) {
-  if (f === 'cli/presscheck.mjs') continue; // CLI prints to stdout by design
+  const isCli = f === path.join('cli', 'presscheck.mjs');
   const lines = fs.readFileSync(path.join(root, f), 'utf8').split('\n');
   lines.forEach((line, i) => {
-    for (const [re, why] of RULES) if (re.test(line)) problems.push(`${f}:${i + 1}: ${why}\n    ${line.trim()}`);
+    for (const [re, why] of RULES) {
+      if (isCli && why.startsWith('console.log')) continue; // CLI prints to stdout by design
+      if (re.test(line)) problems.push(`${f}:${i + 1}: ${why}\n    ${line.trim()}`);
+    }
   });
 }
 if (problems.length) {
