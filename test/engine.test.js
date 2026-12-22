@@ -110,6 +110,7 @@ test('single-property mutations are reported once, on the right element', () => 
     { mutate: (c) => (c.elements.find((e) => e.text === 'Most popular').font.weight = 700), prop: 'font-weight', on: 'Most popular' },
     { mutate: (c) => (c.elements.find((e) => e.text === 'Choose your plan').color = { r: 60, g: 60, b: 60, a: 1 }), prop: 'color', on: 'Choose your plan' },
     { mutate: (c) => (c.elements.find((e) => e.text === 'Start free trial').text = 'Start trial'), prop: 'text', on: 'Start free trial' },
+    { mutate: (c) => (c.elements.find((e) => e.text === 'Choose your plan').font.italic = true), prop: 'font-style', on: 'Choose your plan' },
   ];
   for (const { mutate, prop, on } of cases) {
     const cap = clone(capture);

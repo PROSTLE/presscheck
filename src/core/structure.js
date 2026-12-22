@@ -63,7 +63,8 @@ export function backdropOf(el, byId) {
 }
 
 /**
- * Drop boxes a viewer cannot see: no stroke and a fill equal to what is behind them, or no paint at all.
+ * Drop boxes a viewer cannot see: no stroke and a fill equal to what is behind them, or no paint at all
+ * (a gradient counts as paint).
  * Repeats until stable because removing a box can change parents and backdrops.
  */
 export function dropInvisible(elements) {
@@ -75,6 +76,7 @@ export function dropInvisible(elements) {
       if (e.kind !== 'box' || e.root) return true;
       const hasStroke = e.stroke && e.stroke.width > 0 && e.stroke.color && e.stroke.color.a > 0.02;
       if (hasStroke) return true;
+      if (e.gradient) return true; // a gradient paints the box even though it has no single fill colour (v4.2)
       if (!e.fill || e.fill.a < 0.02) return false;
       return colorDistance(e.fill, backdropOf(e, byId)) >= 1;
     });

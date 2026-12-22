@@ -61,6 +61,21 @@ export function captureInPage(opts = {}) {
     return parts.join(' > ');
   }
 
+  // CSS text-transform, for text the browser hands back untransformed (loose text nodes, input values).
+  // capitalize upper-cases the first letter after whitespace, as Chrome does ("don't" -> "Don't"). (v4.2)
+  function applyTransform(text, t) {
+    if (t === 'uppercase') return text.toUpperCase();
+    if (t === 'lowercase') return text.toLowerCase();
+    if (t === 'capitalize') return text.replace(/(^|\s)(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+    return text;
+  }
+  // A corner radius as a length: percentages resolve against the box (CSS radius % of width/height; the
+  // smaller one is used for a circular corner). Oversized radii are scaled down in the comparison. (v4.2)
+  function radiusPx(v, w, h) {
+    const t = String(v || '0').trim().split(/\s+/)[0];
+    return t.endsWith('%') ? (parseFloat(t) / 100) * Math.min(w, h) : px(t);
+  }
+
   function rectOf(r) {
     return { x: r.left + sx - frameLeft, y: r.top + sy - frameTop, w: r.width, h: r.height };
   }
@@ -139,7 +154,7 @@ export function captureInPage(opts = {}) {
         weight: parseInt(cs.fontWeight, 10) || 400,
         lineHeight: lh,
         letterSpacing: cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing),
-        italic: cs.fontStyle === 'italic',
+        italic: /^(italic|oblique)/.test(cs.fontStyle || ''),
       },
       color: textColor ? { ...textColor, a: textColor.a * effOpacity } : null,
       align: cs.textAlign === 'start' ? 'left' : cs.textAlign === 'end' ? 'right' : cs.textAlign,
@@ -149,10 +164,21 @@ export function captureInPage(opts = {}) {
 
   function walk(el, effOpacity, insideText) {
     const cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return;
+    if (cs.display === 'none') return;
     const op = effOpacity * parseFloat(cs.opacity);
     if (op <= 0.001) return;
+    // visibility:hidden hides only this element: a child can set visibility:visible and still show. (v4.2)
+    if (cs.visibility === 'hidden' || cs.visibility === 'collapse') {
+      for (const child of el.children) walk(child, op, insideText);
+      return;
+    }
     const r = el.getBoundingClientRect();
+    // Visually hidden on purpose (screen-reader-only text, skip links parked off the page): not part of what
+    // people see, so not part of the comparison. (v4.2)
+    const clipsContent = cs.overflow !== 'visible' || (cs.clip && cs.clip !== 'auto') || (cs.clipPath && cs.clipPath !== 'none');
+    if (r.width <= 1 && r.height <= 1 && clipsContent) return;
+    if (cs.clip === 'rect(0px, 0px, 0px, 0px)' || /^inset\(50%/.test(cs.clipPath || '')) return;
+    if (r.right + sx <= 0 || r.bottom + sy <= 0) return;
     const tag = el.tagName;
     const selector = selectorOf(el);
     const base = { id: `b:${nextId++}`, tag: tag.toLowerCase(), selector };
@@ -165,16 +191,17 @@ export function captureInPage(opts = {}) {
 
     const bg = color(cs.backgroundColor);
     const bgImage = cs.backgroundImage && cs.backgroundImage !== 'none';
+    const gradient = bgImage && /gradient\(/.test(cs.backgroundImage) && !/url\(/.test(cs.backgroundImage);
     const sides = ['Top', 'Right', 'Bottom', 'Left'].map((s) => ({
       side: s.toLowerCase(),
       width: cs[`border${s}Style`] === 'none' || cs[`border${s}Style`] === 'hidden' ? 0 : px(cs[`border${s}Width`]),
       color: color(cs[`border${s}Color`]),
     }));
     const visibleSides = sides.filter((s) => s.width > 0 && s.color);
-    const radius = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((k) => px(cs[`border${k}Radius`]));
+    const radius = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((k) => radiusPx(cs[`border${k}Radius`], r.width, r.height));
 
     if (r.width > 0 && r.height > 0) {
-      if (bgImage && !bg) {
+      if (bgImage && !bg && !gradient) {
         out.push({ ...base, kind: 'graphic', box });
       } else if (!bg && visibleSides.length === 1) {
         const s = visibleSides[0];
@@ -190,14 +217,15 @@ export function captureInPage(opts = {}) {
           b.w = s.width;
         }
         out.push({ ...base, kind: 'box', box: b, fill: { ...s.color, a: s.color.a * op }, divider: true, radius: [0, 0, 0, 0] });
-      } else if (bg || visibleSides.length > 0) {
+      } else if (bg || gradient || visibleSides.length > 0) {
         const uniform = visibleSides.length === 4;
         out.push({
           ...base,
           kind: 'box',
           box,
           fill: bg ? { ...bg, a: bg.a * op } : null,
-          stroke: visibleSides.length ? { color: { ...visibleSides[0].color, a: visibleSides[0].color.a * op }, width: Math.max(...visibleSides.map((s) => s.width)), uniform } : null,
+          stroke: visibleSides.length ? { color: { ...visibleSides[0].color, a: visibleSides[0].color.a * op }, width: Math.max(...visibleSides.map((s) => s.width)), uniform, sides: visibleSides.map((s) => s.side) } : null,
+          ...(gradient ? { gradient: true } : {}),
           radius,
           padding: { t: px(cs.paddingTop), r: px(cs.paddingRight), b: px(cs.paddingBottom), l: px(cs.paddingLeft) },
           gap: cs.display.includes('flex') || cs.display.includes('grid') ? { row: px(cs.rowGap), column: px(cs.columnGap) } : null,
@@ -221,7 +249,7 @@ export function captureInPage(opts = {}) {
           w: box.w - bl - px(cs.borderRightWidth) - px(cs.paddingLeft) - px(cs.paddingRight),
           h: box.h - bt - px(cs.borderBottomWidth) - px(cs.paddingTop) - px(cs.paddingBottom),
         };
-        const rec = textRecord(el, { ...cs, color: pcs.color, textAlign: cs.textAlign, fontStyle: cs.fontStyle, fontWeight: cs.fontWeight, fontSize: cs.fontSize, fontFamily: cs.fontFamily, lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing, textTransform: cs.textTransform }, op, shown.replace(/\s+/g, ' ').trim(), content);
+        const rec = textRecord(el, { ...cs, color: pcs.color, textAlign: cs.textAlign, fontStyle: cs.fontStyle, fontWeight: cs.fontWeight, fontSize: cs.fontSize, fontFamily: cs.fontFamily, lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing, textTransform: cs.textTransform }, op, applyTransform(shown.replace(/\s+/g, ' ').trim(), (value ? cs : pcs).textTransform), content);
         if (rec) out.push({ ...base, id: `b:${nextId++}`, ...rec, placeholder: !value });
       }
       return;
@@ -264,7 +292,7 @@ export function captureInPage(opts = {}) {
     const textColor = color(cs.color);
     return {
       kind: 'text',
-      text: node.textContent.replace(/\s+/g, ' ').trim(),
+      text: applyTransform(node.textContent.replace(/\s+/g, ' ').trim(), cs.textTransform),
       box: { x: left + sx - frameLeft, y: lineTop, w: right - left, h: tops.length * lh },
       glyph: { x: left + sx - frameLeft, w: right - left },
       lines: tops.length,
@@ -274,7 +302,7 @@ export function captureInPage(opts = {}) {
         weight: parseInt(cs.fontWeight, 10) || 400,
         lineHeight: lh,
         letterSpacing: cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing),
-        italic: cs.fontStyle === 'italic',
+        italic: /^(italic|oblique)/.test(cs.fontStyle || ''),
       },
       color: textColor ? { ...textColor, a: textColor.a * op } : null,
       align: cs.textAlign === 'start' ? 'left' : cs.textAlign === 'end' ? 'right' : cs.textAlign,

@@ -34,7 +34,8 @@ function applyCase(text, textCase) {
   if (!textCase || textCase === 'ORIGINAL') return text;
   if (textCase === 'UPPER') return text.toUpperCase();
   if (textCase === 'LOWER') return text.toLowerCase();
-  if (textCase === 'TITLE') return text.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+  // First letter after whitespace, like CSS capitalize (\b is ASCII-only, so it capitalised "Team'S" and "üBer"). (v4.2)
+  if (textCase === 'TITLE') return text.replace(/(^|\s)(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
   return text;
 }
 
@@ -149,7 +150,10 @@ export function normalizeFigma(input, { nodeId } = {}) {
         elements.push({ id: `d:${node.id}`, kind: 'graphic', name, box, ref });
         record(node, `d:${node.id}`, !node.children || node.children.length === 0);
       } else {
-        const fill = solid ? fromFigma(solid.color, (solid.opacity ?? 1) * op) : null;
+        // A gradient on top paints the box; gradients aren't compared colour by colour, only as "gradient". (v4.2)
+        const topPaint = firstVisible(node.fills);
+        const gradient = !!topPaint && /^GRADIENT_/.test(topPaint.type || '');
+        const fill = solid && !gradient ? fromFigma(solid.color, (solid.opacity ?? 1) * op) : null;
         const isw = node.individualStrokeWeights;
         let stroke = null;
         let dividerSide = null;
@@ -157,10 +161,10 @@ export function normalizeFigma(input, { nodeId } = {}) {
           const color = fromFigma(strokePaint.color, (strokePaint.opacity ?? 1) * op);
           if (isw) {
             const sides = ['top', 'right', 'bottom', 'left'].filter((s) => (isw[s] ?? 0) > 0);
-            if (sides.length === 4) stroke = { color, width: isw.top };
-            else if (sides.length === 1 && !fill) dividerSide = { side: sides[0], width: isw[sides[0]], color };
-            else stroke = { color, width: Math.max(...sides.map((s) => isw[s])) };
-          } else stroke = { color, width: strokeWeight };
+            if (sides.length === 4) stroke = { color, width: isw.top, sides };
+            else if (sides.length === 1 && !fill && !gradient) dividerSide = { side: sides[0], width: isw[sides[0]], color };
+            else stroke = { color, width: Math.max(...sides.map((s) => isw[s])), sides };
+          } else stroke = { color, width: strokeWeight, sides: ['top', 'right', 'bottom', 'left'] };
         }
         const r = node.rectangleCornerRadii || [node.cornerRadius ?? 0, node.cornerRadius ?? 0, node.cornerRadius ?? 0, node.cornerRadius ?? 0];
         if (dividerSide) {
@@ -178,7 +182,7 @@ export function normalizeFigma(input, { nodeId } = {}) {
           }
           elements.push({ id: `d:${node.id}`, kind: 'box', name, box: b, fill: color, stroke: null, radius: [0, 0, 0, 0], divider: true, ref });
           record(node, `d:${node.id}`, !node.children || node.children.length === 0);
-        } else if ((fill && fill.a > 0.01) || stroke || isRoot) {
+        } else if ((fill && fill.a > 0.01) || stroke || isRoot || gradient) {
           const auto = node.layoutMode && node.layoutMode !== 'NONE';
           const thin = !isRoot && !stroke && fill && (box.h <= 2 || box.w <= 2) && (!node.children || node.children.length === 0);
           elements.push({
@@ -190,6 +194,7 @@ export function normalizeFigma(input, { nodeId } = {}) {
             stroke,
             radius: r,
             root: !!isRoot,
+            gradient: gradient || undefined,
             divider: thin || undefined,
             padding: auto
               ? { t: node.paddingTop ?? 0, r: node.paddingRight ?? 0, b: node.paddingBottom ?? 0, l: node.paddingLeft ?? 0 }

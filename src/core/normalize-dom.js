@@ -39,7 +39,10 @@ export function normalizeCapture(capture, { frameWidth } = {}) {
         name: raw.selector,
         box: raw.box,
         fill: parseCss(raw.fill),
-        stroke: raw.stroke ? { color: parseCss(raw.stroke.color), width: raw.stroke.width } : null,
+        stroke: raw.stroke
+          ? { color: parseCss(raw.stroke.color), width: raw.stroke.width, sides: Array.isArray(raw.stroke.sides) ? raw.stroke.sides : raw.stroke.uniform ? ['top', 'right', 'bottom', 'left'] : null }
+          : null,
+        gradient: !!raw.gradient || undefined,
         radius: raw.radius || [0, 0, 0, 0],
         divider: !!raw.divider,
         padding: raw.padding || null,

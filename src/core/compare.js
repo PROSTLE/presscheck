@@ -20,6 +20,19 @@ export const DEFAULT_TOLERANCES = {
 const SEVERITY_WEIGHT = { blocking: 1, noticeable: 0.5, cosmetic: 0.2 };
 
 const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+
+/**
+ * Corner radii as rendered. CSS (and Figma) shrink radii that don't fit the box: when two adjacent radii add
+ * up to more than the side, all radii are scaled down by the same factor. So 9999px on a 40px-high pill and
+ * 20px render the same, and are compared the same. (v4.2)
+ */
+export function usedRadii(r, box) {
+  if (!Array.isArray(r) || !box) return r;
+  const [tl, tr, br, bl] = r.map((v) => Math.max(0, Number(v) || 0));
+  const fit = (side, a, b) => (a + b > 0 ? side / (a + b) : Infinity);
+  const f = Math.min(1, fit(box.w, tl, tr), fit(box.w, bl, br), fit(box.h, tl, bl), fit(box.h, tr, br));
+  return [tl, tr, br, bl].map((v) => Math.round(v * f * 100) / 100);
+}
 const lower = (s) => norm(s).toLowerCase();
 
 export function dice(a, b) {
@@ -215,9 +228,13 @@ export function compare(designDoc, buildDoc, options = {}) {
   const dById = new Map(design.map((e) => [e.id, e]));
 
   const deviations = [];
+  // An extra build element has no design id; name it by what it is (its text, or tag and size), not by its
+  // capture-order id, which shifts when an unrelated element is inserted earlier on the page. (v4.2)
+  const stableBuildRef = (b) => (b.kind === 'text' ? `text:${lower(b.text).slice(0, 80)}` : `${b.kind}:${b.ref?.tag || ''}:${Math.round(b.box.w)}x${Math.round(b.box.h)}`);
   const add = (dev) => {
     const d = dev.designId ? dById.get(dev.designId) : null;
-    const ref = d?.ref?.figmaId || dev.designId || dev.buildId;
+    const xb = !d && dev.kind === 'extra' && dev.buildId ? build.find((x) => x.id === dev.buildId) : null;
+    const ref = d?.ref?.figmaId || dev.designId || (xb ? stableBuildRef(xb) : dev.buildId);
     deviations.push({
       ...dev,
       signature: `${dev.property}|${ref}|${dev.relatedRef || ''}|${dev.expectedKey ?? dev.expected}`,
@@ -228,7 +245,20 @@ export function compare(designDoc, buildDoc, options = {}) {
 
   // ---- Element properties ----
   for (const d of design) {
-    if (d.root) continue;
+    if (d.root) {
+      // The frame's own fill is the page background. (v4.2: before, the root was skipped entirely, so a page
+      // painted another colour scored 100%.)
+      const b = map.get(d.id);
+      if (d.fill && b?.fill) {
+        const de = colorDistance(d.fill, b.fill, { r: 255, g: 255, b: 255, a: 1 });
+        if (de > tol.colorDeltaE) {
+          const hex = toHex(d.fill);
+          const tk = tokensFor(tokens, hex, 'color', 'background');
+          add({ designId: d.id, buildId: b.id, boxes: { design: d.box, build: b.box }, kind: 'color', property: 'page-background', severity: sev('color', de), expected: hex, actual: toHex(b.fill), delta: Math.round(Math.min(de, 100) * 10) / 10, unit: 'ΔE', token: tk[0] || null, message: `Page background ${toHex(b.fill)}, design ${hex} (ΔE ${de.toFixed(1)})`, fix: `background-color: ${tk[0] ? `var(${tk[0]})` : hex}` });
+        }
+      }
+      continue;
+    }
     const b = map.get(d.id);
     if (!b) continue;
     const boxes = { design: d.box, build: shift(b.box, al.dx, al.dy) };
@@ -248,6 +278,11 @@ export function compare(designDoc, buildDoc, options = {}) {
       }
       if (fd.weight != null && fb.weight != null && fd.weight !== fb.weight) {
         add({ ...base, kind: 'font', property: 'font-weight', severity: 'blocking', expected: fd.weight, actual: fb.weight, delta: fb.weight - fd.weight, message: `${label(d)} weight ${fb.weight}, design ${fd.weight}`, fix: `font-weight: ${fd.weight}` });
+      }
+      // Italic is recorded on both sides (Figma style.italic, computed font-style) and compared like weight. (v4.2)
+      if (typeof fd.italic === 'boolean' && typeof fb.italic === 'boolean' && fd.italic !== fb.italic) {
+        const style = (v) => (v ? 'italic' : 'normal');
+        add({ ...base, kind: 'font', property: 'font-style', severity: 'blocking', expected: style(fd.italic), actual: style(fb.italic), message: `${label(d)} is ${fb.italic ? 'italic' : 'upright'}, design is ${fd.italic ? 'italic' : 'upright'}`, fix: `font-style: ${style(fd.italic)}` });
       }
       if (fd.lineHeight && fb.lineHeight && Math.abs(fd.lineHeight - fb.lineHeight) > tol.lineHeight) {
         const delta = fb.lineHeight - fd.lineHeight;
@@ -284,7 +319,12 @@ export function compare(designDoc, buildDoc, options = {}) {
       }
     }
     if (d.kind === 'box') {
-      if (d.fill || b.fill) {
+      if (d.gradient || b.gradient) {
+        // Gradients aren't compared stop by stop; a gradient on one side only is reported. (v4.2)
+        if (!!d.gradient !== !!b.gradient) {
+          add({ ...base, kind: 'color', property: 'background', severity: 'noticeable', expected: d.gradient ? 'gradient' : toHex(d.fill), actual: b.gradient ? 'gradient' : toHex(b.fill), message: `${label(d)} background is ${b.gradient ? 'a gradient' : 'solid'}, design is ${d.gradient ? 'a gradient' : 'solid'}`, fix: d.gradient ? 'Use the gradient from the design for background-image.' : `background: ${toHex(d.fill)}` });
+        }
+      } else if (d.fill || b.fill) {
         const de = d.fill && b.fill ? colorDistance(d.fill, b.fill, d.backdrop) : 100;
         if (de > tol.colorDeltaE) {
           const hex = toHex(d.fill);
@@ -294,12 +334,14 @@ export function compare(designDoc, buildDoc, options = {}) {
       }
       if (!d.divider && d.radius && b.radius) {
         const names = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
-        const deltas = d.radius.map((r, i) => (b.radius[i] ?? 0) - r);
+        const dr = usedRadii(d.radius, d.box);
+        const br = usedRadii(b.radius, b.box);
+        const deltas = dr.map((r, i) => (br[i] ?? 0) - r);
         const worst = deltas.reduce((m, v, i) => (Math.abs(v) > Math.abs(m.v) ? { v, i } : m), { v: 0, i: 0 });
         if (Math.abs(worst.v) > tol.radius) {
-          const uniform = new Set(d.radius).size === 1;
+          const uniform = new Set(dr).size === 1;
           const prop = uniform ? 'border-radius' : `border-${names[worst.i]}-radius`;
-          add({ ...base, kind: 'radius', property: 'radius', severity: sev('radius', Math.abs(worst.v)), expected: d.radius[worst.i], actual: b.radius[worst.i], delta: worst.v, unit: 'px', message: `${label(d)} corner radius ${fmtPx(b.radius[worst.i])}, design ${fmtPx(d.radius[worst.i])}`, fix: `${prop}: ${fmtPx(d.radius[worst.i])}` });
+          add({ ...base, kind: 'radius', property: 'radius', severity: sev('radius', Math.abs(worst.v)), expected: dr[worst.i], actual: br[worst.i], delta: Math.round(worst.v * 10) / 10, unit: 'px', message: `${label(d)} corner radius ${fmtPx(br[worst.i])}, design ${fmtPx(dr[worst.i])}`, fix: `${prop}: ${fmtPx(dr[worst.i])}` });
         }
       }
       if (!d.divider) {
@@ -308,6 +350,14 @@ export function compare(designDoc, buildDoc, options = {}) {
         if (!!ds !== !!bs) {
           add({ ...base, kind: 'stroke', property: 'border', severity: 'noticeable', expected: ds ? `${fmtPx(ds.width)} ${toHex(ds.color)}` : 'none', actual: bs ? `${fmtPx(bs.width)} ${toHex(bs.color)}` : 'none', message: `${label(d)} border ${bs ? 'present' : 'missing'}; design ${ds ? 'has' : 'has no'} border`, fix: ds ? `border: ${fmtPx(ds.width)} solid ${toHex(ds.color)}` : 'border: none' });
         } else if (ds && bs) {
+          // Which sides carry the border (v4.2: an input changed from a box to an underline used to pass).
+          const order = ['top', 'right', 'bottom', 'left'];
+          const sd = Array.isArray(ds.sides) ? order.filter((x) => ds.sides.includes(x)) : null;
+          const sb = Array.isArray(bs.sides) ? order.filter((x) => bs.sides.includes(x)) : null;
+          if (sd && sb && sd.join() !== sb.join()) {
+            const where = (l) => (l.length === 4 ? 'all sides' : l.join(', '));
+            add({ ...base, kind: 'stroke', property: 'border-sides', severity: 'noticeable', expected: where(sd), actual: where(sb), message: `${label(d)} border on ${where(sb)}, design on ${where(sd)}`, fix: sd.length === 4 ? `border: ${fmtPx(ds.width)} solid ${toHex(ds.color)}` : `${order.map((x) => `border-${x}: ${sd.includes(x) ? `${fmtPx(ds.width)} solid ${toHex(ds.color)}` : 'none'}`).join('; ')}` });
+          }
           if (Math.abs(ds.width - bs.width) > tol.strokeWidth) {
             add({ ...base, kind: 'stroke', property: 'border-width', severity: 'noticeable', expected: ds.width, actual: bs.width, delta: bs.width - ds.width, unit: 'px', message: `${label(d)} border width ${fmtPx(bs.width)}, design ${fmtPx(ds.width)}`, fix: `border-width: ${fmtPx(ds.width)}` });
           }
@@ -363,8 +413,13 @@ export function compare(designDoc, buildDoc, options = {}) {
     if (rel.type.startsWith('inset') && bc?.padding) {
       const side = { 'inset-top': 't', 'inset-bottom': 'b', 'inset-left': 'l', 'inset-right': 'r' }[rel.type];
       const target = Math.round(bc.padding[side] - delta);
-      const ttk = tokensFor(tokens, target, 'px', 'spacing');
-      fix = `${cssHint}: ${fmtPx(target)}${ttk[0] ? ` (var(${ttk[0]}))` : ''} — currently ${fmtPx(bc.padding[side])}`;
+      if (target >= 0) {
+        const ttk = tokensFor(tokens, target, 'px', 'spacing');
+        fix = `${cssHint}: ${fmtPx(target)}${ttk[0] ? ` (var(${ttk[0]}))` : ''} — currently ${fmtPx(bc.padding[side])}`;
+      } else {
+        // Padding can't go below zero, so the extra space comes from the item's own margin. (v4.2)
+        fix = `Remove ${fmtPx(Math.abs(delta))} of space at this edge. It isn't in the container's padding (${fmtPx(bc.padding[side])}), so check the margin of the item next to it.`;
+      }
     }
     const dBoxes = [];
     const bBoxes = [];
@@ -433,7 +488,7 @@ export function compare(designDoc, buildDoc, options = {}) {
     }
   }
 
-  markConsequences(deviations, design);
+  markConsequences(deviations, design, tol);
 
   // ---- Score ----
   const units = new Map(); // unit key -> penalty
@@ -444,7 +499,8 @@ export function compare(designDoc, buildDoc, options = {}) {
   }
   const maxUnits = design.filter((e) => !e.root).length + measuredRelations.length;
   const penalty = [...units.values()].reduce((a, b) => a + b, 0);
-  const fidelity = maxUnits ? Math.max(0, Math.round(100 * (1 - penalty / maxUnits))) : 100;
+  // v4.2: an empty design used to score 100% whatever the build held.
+  const fidelity = maxUnits ? Math.max(0, Math.round(100 * (1 - penalty / maxUnits))) : penalty > 0 ? 0 : 100;
   const counts = { blocking: 0, noticeable: 0, cosmetic: 0, consequences: 0 };
   for (const d of deviations) {
     if (d.consequenceOf) counts.consequences++;
@@ -475,14 +531,14 @@ function slim(e) {
 }
 
 /** Mark deviations that are explained by another deviation so they do not count twice. */
-function markConsequences(devs, design) {
+function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
   const byElement = new Map();
   for (const d of devs) {
     if (!d.designId) continue;
     if (!byElement.has(d.designId)) byElement.set(d.designId, []);
     byElement.get(d.designId).push(d);
   }
-  const sizeChanging = new Set(['font-size', 'line-height', 'line-count', 'height', 'width', 'font-weight', 'letter-spacing', 'text', 'font-family']);
+  const sizeChanging = new Set(['font-size', 'line-height', 'line-count', 'height', 'width', 'font-weight', 'font-style', 'letter-spacing', 'text', 'font-family']);
   // Edges measured from the start of a start-packed frame (top, left) do not move when the element itself
   // grows or shrinks; only its far edge does. (v4: before, any size change made these relations knock-ons,
   // which hid real padding mistakes behind unrelated type changes on the same element.)
@@ -511,6 +567,14 @@ function markConsequences(devs, design) {
   const ONLY_V = new Set(['height', 'line-height', 'line-count']);
   const ONLY_H = new Set(['width', 'letter-spacing']);
   const sameAxisChange = (relType, prop) => (H_REL.has(relType) ? !ONLY_V.has(prop) : !ONLY_H.has(prop));
+  // How much an element's box changed on one axis (design box vs matched build box). null = not measurable.
+  const grewBy = (x, horizontal) => {
+    const bd = x.boxes?.design;
+    const bb = x.boxes?.build;
+    if (!bd || !bb || Array.isArray(bd) || Array.isArray(bb)) return null;
+    return Math.abs(horizontal ? bb.w - bd.w : bb.h - bd.h);
+  };
+  const slack = Math.max(1, tol.spacing ?? 1);
   // 1. Relations whose measured edge moved because an element changed size or went missing are consequences.
   for (const d of devs) {
     if (d.kind !== 'spacing' || !d.relation) continue;
@@ -535,13 +599,22 @@ function markConsequences(devs, design) {
       }
     }
     if (START_EDGE.has(d.relation.type) && startPacked(d.relation)) continue;
+    // v4.2: a size change can only explain as much of the spacing change as the elements actually grew or
+    // shrank on that axis. Before, any size change on an involved element (say a 2px line-height) turned a
+    // 30px padding mistake into a knock-on and opened the gate.
+    const horizontal = H_REL.has(d.relation.type);
+    let cause = null;
+    let growth = 0;
+    let measurable = true;
     for (const id of involved) {
-      const own = (byElement.get(id) || []).find((x) => x !== d && sizeChanging.has(x.property) && sameAxisChange(d.relation.type, x.property) && !x.consequenceOf);
-      if (own) {
-        d.consequenceOf = own.signature;
-        break;
-      }
+      const owns = (byElement.get(id) || []).filter((x) => x !== d && sizeChanging.has(x.property) && sameAxisChange(d.relation.type, x.property) && !x.consequenceOf);
+      if (!owns.length) continue;
+      cause = cause || owns[0];
+      const g = grewBy(owns[0], horizontal);
+      if (g == null) measurable = false;
+      else growth += g;
     }
+    if (cause && measurable && Math.abs(d.delta) <= growth + slack) d.consequenceOf = cause.signature;
   }
   // 2. A relation about a whole group is explained by a relation inside that group (e.g. a right-aligned
   //    button group moves because the gap between its buttons changed).
@@ -550,11 +623,21 @@ function markConsequences(devs, design) {
   for (const d of spacing) {
     if (d.consequenceOf) continue;
     const set = new Set(d.relation.involved);
+    const horizontal = H_REL.has(d.relation.type);
     // Only spacing *between* members can move a group (v4: an item-to-edge alignment inside the group is not a cause).
-    const cause = spacing.find(
-      (x) => x !== d && !x.consequenceOf && /^gap-/.test(x.relation.type) && x.relation.involved.length < set.size && x.relation.involved.every((id) => set.has(id)),
+    // v4.2: and only a gap on the same axis, by at most as much as those gaps changed: a 2px horizontal gap
+    // between two tabs can't explain a 30px vertical gap above the tab row.
+    const causes = spacing.filter(
+      (x) =>
+        x !== d &&
+        !x.consequenceOf &&
+        /^gap-/.test(x.relation.type) &&
+        (x.relation.type === 'gap-h') === horizontal &&
+        x.relation.involved.length < set.size &&
+        x.relation.involved.every((id) => set.has(id)),
     );
-    if (cause) d.consequenceOf = cause.signature;
+    const moved = causes.reduce((a, x) => a + Math.abs(x.delta || 0), 0);
+    if (causes.length && Math.abs(d.delta) <= moved + slack) d.consequenceOf = causes[0].signature;
   }
   // 2b. The same offset on several items of one frame (e.g. every child 4px off the card's left edge) has one
   //     cause, the frame's padding: the first such relation is reported, the rest point to it. (v4)
@@ -589,7 +672,11 @@ function markConsequences(devs, design) {
       if (x.kind === 'spacing' && x.relation) {
         const t = x.relation.type;
         const sameAxis = axisV ? ['gap-v', 'inset-top', 'inset-bottom'].includes(t) : ['gap-h', 'inset-left', 'inset-right'].includes(t);
-        return sameAxis && (x.relation.container === d.designId || inside.has(x.relation.container) || (x.relation.involved || []).some((id) => inside.has(id)));
+        // Only spacing measured inside the container: its own padding or gaps, or a relation whose items are
+        // all inside it. v4.2: before, one item inside was enough, so the gap above a field (which spans the
+        // field's label, input and placeholder) made the input's own height change look like a side effect.
+        const inv = x.relation.involved || [];
+        return sameAxis && (x.relation.container === d.designId || inside.has(x.relation.container) || (inv.length > 0 && inv.every((id) => inside.has(id))));
       }
       if (x.designId && inside.has(x.designId)) return ['missing', 'size', 'wrap', 'font'].includes(x.kind);
       return false;
