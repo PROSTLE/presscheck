@@ -18,7 +18,12 @@ const root = path.resolve(here, '..');
 const DEV = ['sign-in', 'pricing', 'settings'];
 const HELD = ['checkout', 'inbox', 'profile'];
 const FRESH = ['profile']; // written after docs/PREREG-v2.md
-const ONLY = process.argv.slice(2);
+// --designs <folder> under bench/ swaps the design side only, e.g. "--designs figma-real" (layouts measured by
+// Figma itself, docs/RESULTS.md). The planted changes and the scoring stay the same.
+const argv = process.argv.slice(2);
+const di = argv.indexOf('--designs');
+const DESIGNS = di >= 0 ? argv.splice(di, 2)[1] : 'designs';
+const ONLY = argv;
 const SCREENS = ONLY.length ? ONLY : [...DEV, ...HELD].filter((n) => fs.existsSync(path.join(here, 'screens', `${n}.targets.json`)));
 if (ONLY.some((s) => HELD.includes(s))) throw new Error('Held-out screens only run in the full benchmark.');
 
@@ -133,7 +138,7 @@ async function shoot(page, height) {
 
 // ---- 2. Clean runs (and threshold T from the development screens) ----
 for (const name of SCREENS) {
-  const figma = JSON.parse(fs.readFileSync(path.join(here, 'designs', `${name}.figma.json`), 'utf8'));
+  const figma = JSON.parse(fs.readFileSync(path.join(here, DESIGNS, `${name}.figma.json`), 'utf8'));
   const H = Object.values(figma.nodes)[0].document.absoluteBoundingBox.height;
   const page = await openScreen(name, H);
   const { capture } = await capturePage(page, { width: 960, height: H, screenshot: false });
@@ -269,7 +274,7 @@ const lines = [];
 const P = (s = '') => lines.push(s);
 P(`Press Check benchmark — ${new Date().toISOString()}`);
 P(`Run label: ${label}`);
-P(`Command: node bench/run-benchmark.mjs   Results: bench/results/${stamp}/`);
+P(`Command: node bench/run-benchmark.mjs${DESIGNS === "designs" ? "" : ` --designs ${DESIGNS}`}   Results: bench/results/${stamp}/`);
 P(`Browser: Chromium (Playwright), viewport 960 px, DPR 1, bundled Inter. Pixel-diff threshold T (rule A) = ${T} px.`);
 P();
 P('Clean builds (no injection):');

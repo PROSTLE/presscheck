@@ -1,0 +1,1964 @@
+{
+ "name": "Press Check - real Figma test",
+ "nodes": {
+  "3:22": {
+   "document": {
+    "id": "3:22",
+    "name": "Pricing",
+    "type": "FRAME",
+    "absoluteBoundingBox": {
+     "x": 1100,
+     "y": 0,
+     "width": 960,
+     "height": 760
+    },
+    "fills": [
+     {
+      "type": "SOLID",
+      "color": {
+       "r": 0.9686274528503418,
+       "g": 0.9725490212440491,
+       "b": 0.9803921580314636,
+       "a": 1
+      }
+     }
+    ],
+    "strokes": [],
+    "strokeAlign": "INSIDE",
+    "strokeWeight": 1,
+    "children": [
+     {
+      "id": "3:23",
+      "name": "Heading",
+      "type": "FRAME",
+      "absoluteBoundingBox": {
+       "x": 1100,
+       "y": 64,
+       "width": 960,
+       "height": 72
+      },
+      "fills": [],
+      "strokes": [],
+      "strokeAlign": "INSIDE",
+      "strokeWeight": 1,
+      "layoutMode": "VERTICAL",
+      "itemSpacing": 8,
+      "counterAxisSizingMode": "FIXED",
+      "children": [
+       {
+        "id": "3:24",
+        "name": "Heading title",
+        "type": "TEXT",
+        "absoluteBoundingBox": {
+         "x": 1100,
+         "y": 64,
+         "width": 960,
+         "height": 40
+        },
+        "fills": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 0.09019608050584793,
+           "g": 0.16862745583057404,
+           "b": 0.3019607961177826,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [],
+        "strokeAlign": "OUTSIDE",
+        "strokeWeight": 1,
+        "characters": "Choose your plan",
+        "style": {
+         "fontFamily": "Inter",
+         "fontStyle": "Bold",
+         "fontWeight": 700,
+         "fontSize": 32,
+         "textAlignHorizontal": "CENTER",
+         "letterSpacing": 0,
+         "lineHeightPx": 40,
+         "lineHeightUnit": "PIXELS",
+         "textAutoResize": "HEIGHT"
+        }
+       },
+       {
+        "id": "3:25",
+        "name": "Heading subtitle",
+        "type": "TEXT",
+        "absoluteBoundingBox": {
+         "x": 1100,
+         "y": 112,
+         "width": 960,
+         "height": 24
+        },
+        "fills": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 0.2666666805744171,
+           "g": 0.3294117748737335,
+           "b": 0.43529412150382996,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [],
+        "strokeAlign": "OUTSIDE",
+        "strokeWeight": 1,
+        "characters": "Simple pricing for growing teams.",
+        "style": {
+         "fontFamily": "Inter",
+         "fontStyle": "Regular",
+         "fontWeight": 400,
+         "fontSize": 16,
+         "textAlignHorizontal": "CENTER",
+         "letterSpacing": 0,
+         "lineHeightPx": 24,
+         "lineHeightUnit": "PIXELS",
+         "textAutoResize": "HEIGHT"
+        }
+       }
+      ]
+     },
+     {
+      "id": "3:26",
+      "name": "Plans",
+      "type": "FRAME",
+      "absoluteBoundingBox": {
+       "x": 1136,
+       "y": 192,
+       "width": 888,
+       "height": 389
+      },
+      "fills": [],
+      "strokes": [],
+      "strokeAlign": "INSIDE",
+      "strokeWeight": 1,
+      "layoutMode": "HORIZONTAL",
+      "itemSpacing": 24,
+      "primaryAxisSizingMode": "FIXED",
+      "children": [
+       {
+        "id": "3:27",
+        "name": "Starter plan",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+         "x": 1136,
+         "y": 192,
+         "width": 280,
+         "height": 349
+        },
+        "fills": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 1,
+           "g": 1,
+           "b": 1,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 0.8627451062202454,
+           "g": 0.8745098114013672,
+           "b": 0.8941176533699036,
+           "a": 1
+          }
+         }
+        ],
+        "strokeAlign": "INSIDE",
+        "strokeWeight": 1,
+        "cornerRadius": 12,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 24,
+        "paddingRight": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "itemSpacing": 16,
+        "counterAxisSizingMode": "FIXED",
+        "children": [
+         {
+          "id": "3:28",
+          "name": "Plan name",
+          "type": "TEXT",
+          "absoluteBoundingBox": {
+           "x": 1160,
+           "y": 216,
+           "width": 55,
+           "height": 24
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.09019608050584793,
+             "g": 0.16862745583057404,
+             "b": 0.3019607961177826,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "OUTSIDE",
+          "strokeWeight": 1,
+          "characters": "Starter",
+          "style": {
+           "fontFamily": "Inter",
+           "fontStyle": "Semi Bold",
+           "fontWeight": 600,
+           "fontSize": 16,
+           "textAlignHorizontal": "LEFT",
+           "letterSpacing": 0,
+           "lineHeightPx": 24,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          }
+         },
+         {
+          "id": "3:29",
+          "name": "Price row",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1160,
+           "y": 256,
+           "width": 113,
+           "height": 40
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 4,
+          "counterAxisAlignItems": "MAX",
+          "children": [
+           {
+            "id": "3:30",
+            "name": "Price",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1160,
+             "y": 256,
+             "width": 57,
+             "height": 40
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019608050584793,
+               "g": 0.16862745583057404,
+               "b": 0.3019607961177826,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "$12",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Bold",
+             "fontWeight": 700,
+             "fontSize": 32,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 40,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           },
+           {
+            "id": "3:31",
+            "name": "Period",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1221,
+             "y": 276,
+             "width": 52,
+             "height": 20
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.2666666805744171,
+               "g": 0.3294117748737335,
+               "b": 0.43529412150382996,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "/ month",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         },
+         {
+          "id": "3:32",
+          "name": "Plan description",
+          "type": "TEXT",
+          "absoluteBoundingBox": {
+           "x": 1160,
+           "y": 312,
+           "width": 232,
+           "height": 40
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.2666666805744171,
+             "g": 0.3294117748737335,
+             "b": 0.43529412150382996,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "OUTSIDE",
+          "strokeWeight": 1,
+          "characters": "For small teams getting started with planning.",
+          "style": {
+           "fontFamily": "Inter",
+           "fontStyle": "Regular",
+           "fontWeight": 400,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "HEIGHT"
+          }
+         },
+         {
+          "id": "3:33",
+          "name": "Divider",
+          "type": "RECTANGLE",
+          "absoluteBoundingBox": {
+           "x": 1160,
+           "y": 368,
+           "width": 232,
+           "height": 1
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.8627451062202454,
+             "g": 0.8745098114013672,
+             "b": 0.8941176533699036,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1
+         },
+         {
+          "id": "3:34",
+          "name": "Features",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1160,
+           "y": 385,
+           "width": 232,
+           "height": 76
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 8,
+          "counterAxisSizingMode": "FIXED",
+          "children": [
+           {
+            "id": "3:35",
+            "name": "Feature Up to 10 users",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1160,
+             "y": 385,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:36",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1160,
+               "y": 391,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:37",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1176,
+               "y": 385,
+               "width": 96,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Up to 10 users",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           },
+           {
+            "id": "3:38",
+            "name": "Feature 2 GB storage",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1160,
+             "y": 413,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:39",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1160,
+               "y": 419,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:40",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1176,
+               "y": 413,
+               "width": 87,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "2 GB storage",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           },
+           {
+            "id": "3:41",
+            "name": "Feature Email support",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1160,
+             "y": 441,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:42",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1160,
+               "y": 447,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:43",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1176,
+               "y": 441,
+               "width": 91,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Email support",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "3:44",
+          "name": "Starter button",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1160,
+           "y": 477,
+           "width": 232,
+           "height": 40
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.9450980424880981,
+             "g": 0.9490196108818054,
+             "b": 0.95686274766922,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "cornerRadius": 4,
+          "layoutMode": "HORIZONTAL",
+          "paddingRight": 16,
+          "paddingLeft": 16,
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "CENTER",
+          "counterAxisAlignItems": "CENTER",
+          "children": [
+           {
+            "id": "3:45",
+            "name": "Starter button label",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1233.5,
+             "y": 487,
+             "width": 85,
+             "height": 20
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019608050584793,
+               "g": 0.16862745583057404,
+               "b": 0.3019607961177826,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "Choose plan",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Semi Bold",
+             "fontWeight": 600,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "3:46",
+        "name": "Growth plan",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+         "x": 1440,
+         "y": 192,
+         "width": 280,
+         "height": 389
+        },
+        "fills": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 1,
+           "g": 1,
+           "b": 1,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 0.0470588244497776,
+           "g": 0.4000000059604645,
+           "b": 0.8941176533699036,
+           "a": 1
+          }
+         }
+        ],
+        "strokeAlign": "INSIDE",
+        "strokeWeight": 2,
+        "cornerRadius": 12,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 24,
+        "paddingRight": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "itemSpacing": 16,
+        "counterAxisSizingMode": "FIXED",
+        "children": [
+         {
+          "id": "3:47",
+          "name": "Badge",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 216,
+           "width": 93,
+           "height": 24
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.9137254953384399,
+             "g": 0.9490196108818054,
+             "b": 1,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "cornerRadius": 12,
+          "layoutMode": "HORIZONTAL",
+          "paddingTop": 4,
+          "paddingRight": 8,
+          "paddingBottom": 4,
+          "paddingLeft": 8,
+          "children": [
+           {
+            "id": "3:48",
+            "name": "Badge text",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1472,
+             "y": 220,
+             "width": 77,
+             "height": 16
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.0470588244497776,
+               "g": 0.4000000059604645,
+               "b": 0.8941176533699036,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "Most popular",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Semi Bold",
+             "fontWeight": 600,
+             "fontSize": 12,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 16,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         },
+         {
+          "id": "3:49",
+          "name": "Plan name",
+          "type": "TEXT",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 256,
+           "width": 58,
+           "height": 24
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.09019608050584793,
+             "g": 0.16862745583057404,
+             "b": 0.3019607961177826,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "OUTSIDE",
+          "strokeWeight": 1,
+          "characters": "Growth",
+          "style": {
+           "fontFamily": "Inter",
+           "fontStyle": "Semi Bold",
+           "fontWeight": 600,
+           "fontSize": 16,
+           "textAlignHorizontal": "LEFT",
+           "letterSpacing": 0,
+           "lineHeightPx": 24,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          }
+         },
+         {
+          "id": "3:50",
+          "name": "Price row",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 296,
+           "width": 119,
+           "height": 40
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 4,
+          "counterAxisAlignItems": "MAX",
+          "children": [
+           {
+            "id": "3:51",
+            "name": "Price",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1464,
+             "y": 296,
+             "width": 63,
+             "height": 40
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019608050584793,
+               "g": 0.16862745583057404,
+               "b": 0.3019607961177826,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "$29",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Bold",
+             "fontWeight": 700,
+             "fontSize": 32,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 40,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           },
+           {
+            "id": "3:52",
+            "name": "Period",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1531,
+             "y": 316,
+             "width": 52,
+             "height": 20
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.2666666805744171,
+               "g": 0.3294117748737335,
+               "b": 0.43529412150382996,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "/ month",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         },
+         {
+          "id": "3:53",
+          "name": "Plan description",
+          "type": "TEXT",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 352,
+           "width": 232,
+           "height": 40
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.2666666805744171,
+             "g": 0.3294117748737335,
+             "b": 0.43529412150382996,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "OUTSIDE",
+          "strokeWeight": 1,
+          "characters": "For teams that ship every week and need more control.",
+          "style": {
+           "fontFamily": "Inter",
+           "fontStyle": "Regular",
+           "fontWeight": 400,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "HEIGHT"
+          }
+         },
+         {
+          "id": "3:54",
+          "name": "Divider",
+          "type": "RECTANGLE",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 408,
+           "width": 232,
+           "height": 1
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.8627451062202454,
+             "g": 0.8745098114013672,
+             "b": 0.8941176533699036,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1
+         },
+         {
+          "id": "3:55",
+          "name": "Features",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 425,
+           "width": 232,
+           "height": 76
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 8,
+          "counterAxisSizingMode": "FIXED",
+          "children": [
+           {
+            "id": "3:56",
+            "name": "Feature Up to 100 users",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1464,
+             "y": 425,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:57",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1464,
+               "y": 431,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:58",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1480,
+               "y": 425,
+               "width": 105,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Up to 100 users",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           },
+           {
+            "id": "3:59",
+            "name": "Feature 250 GB storage",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1464,
+             "y": 453,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:60",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1464,
+               "y": 459,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:61",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1480,
+               "y": 453,
+               "width": 104,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "250 GB storage",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           },
+           {
+            "id": "3:62",
+            "name": "Feature Priority support",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1464,
+             "y": 481,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:63",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1464,
+               "y": 487,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:64",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1480,
+               "y": 481,
+               "width": 103,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Priority support",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "3:65",
+          "name": "Growth button",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1464,
+           "y": 517,
+           "width": 232,
+           "height": 40
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.0470588244497776,
+             "g": 0.4000000059604645,
+             "b": 0.8941176533699036,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "cornerRadius": 4,
+          "layoutMode": "HORIZONTAL",
+          "paddingRight": 16,
+          "paddingLeft": 16,
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "CENTER",
+          "counterAxisAlignItems": "CENTER",
+          "children": [
+           {
+            "id": "3:66",
+            "name": "Growth button label",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1533,
+             "y": 527,
+             "width": 94,
+             "height": 20
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 1,
+               "g": 1,
+               "b": 1,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "Start free trial",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Semi Bold",
+             "fontWeight": 600,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "3:67",
+        "name": "Scale plan",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+         "x": 1744,
+         "y": 192,
+         "width": 280,
+         "height": 349
+        },
+        "fills": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 1,
+           "g": 1,
+           "b": 1,
+           "a": 1
+          }
+         }
+        ],
+        "strokes": [
+         {
+          "type": "SOLID",
+          "color": {
+           "r": 0.8627451062202454,
+           "g": 0.8745098114013672,
+           "b": 0.8941176533699036,
+           "a": 1
+          }
+         }
+        ],
+        "strokeAlign": "INSIDE",
+        "strokeWeight": 1,
+        "cornerRadius": 12,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 24,
+        "paddingRight": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "itemSpacing": 16,
+        "counterAxisSizingMode": "FIXED",
+        "children": [
+         {
+          "id": "3:68",
+          "name": "Plan name",
+          "type": "TEXT",
+          "absoluteBoundingBox": {
+           "x": 1768,
+           "y": 216,
+           "width": 43,
+           "height": 24
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.09019608050584793,
+             "g": 0.16862745583057404,
+             "b": 0.3019607961177826,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "OUTSIDE",
+          "strokeWeight": 1,
+          "characters": "Scale",
+          "style": {
+           "fontFamily": "Inter",
+           "fontStyle": "Semi Bold",
+           "fontWeight": 600,
+           "fontSize": 16,
+           "textAlignHorizontal": "LEFT",
+           "letterSpacing": 0,
+           "lineHeightPx": 24,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "WIDTH_AND_HEIGHT"
+          }
+         },
+         {
+          "id": "3:69",
+          "name": "Price row",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1768,
+           "y": 256,
+           "width": 119,
+           "height": 40
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "layoutMode": "HORIZONTAL",
+          "itemSpacing": 4,
+          "counterAxisAlignItems": "MAX",
+          "children": [
+           {
+            "id": "3:70",
+            "name": "Price",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1768,
+             "y": 256,
+             "width": 63,
+             "height": 40
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019608050584793,
+               "g": 0.16862745583057404,
+               "b": 0.3019607961177826,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "$59",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Bold",
+             "fontWeight": 700,
+             "fontSize": 32,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 40,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           },
+           {
+            "id": "3:71",
+            "name": "Period",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1835,
+             "y": 276,
+             "width": 52,
+             "height": 20
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.2666666805744171,
+               "g": 0.3294117748737335,
+               "b": 0.43529412150382996,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "/ month",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Regular",
+             "fontWeight": 400,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         },
+         {
+          "id": "3:72",
+          "name": "Plan description",
+          "type": "TEXT",
+          "absoluteBoundingBox": {
+           "x": 1768,
+           "y": 312,
+           "width": 232,
+           "height": 40
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.2666666805744171,
+             "g": 0.3294117748737335,
+             "b": 0.43529412150382996,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "OUTSIDE",
+          "strokeWeight": 1,
+          "characters": "For organisations with many teams and strict needs.",
+          "style": {
+           "fontFamily": "Inter",
+           "fontStyle": "Regular",
+           "fontWeight": 400,
+           "fontSize": 14,
+           "textAlignHorizontal": "LEFT",
+           "letterSpacing": 0,
+           "lineHeightPx": 20,
+           "lineHeightUnit": "PIXELS",
+           "textAutoResize": "HEIGHT"
+          }
+         },
+         {
+          "id": "3:73",
+          "name": "Divider",
+          "type": "RECTANGLE",
+          "absoluteBoundingBox": {
+           "x": 1768,
+           "y": 368,
+           "width": 232,
+           "height": 1
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.8627451062202454,
+             "g": 0.8745098114013672,
+             "b": 0.8941176533699036,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1
+         },
+         {
+          "id": "3:74",
+          "name": "Features",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1768,
+           "y": 385,
+           "width": 232,
+           "height": 76
+          },
+          "fills": [],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 8,
+          "counterAxisSizingMode": "FIXED",
+          "children": [
+           {
+            "id": "3:75",
+            "name": "Feature Unlimited users",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1768,
+             "y": 385,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:76",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1768,
+               "y": 391,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:77",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1784,
+               "y": 385,
+               "width": 103,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Unlimited users",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           },
+           {
+            "id": "3:78",
+            "name": "Feature Unlimited storage",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1768,
+             "y": 413,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:79",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1768,
+               "y": 419,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:80",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1784,
+               "y": 413,
+               "width": 117,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Unlimited storage",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           },
+           {
+            "id": "3:81",
+            "name": "Feature Dedicated manager",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+             "x": 1768,
+             "y": 441,
+             "width": 232,
+             "height": 20
+            },
+            "fills": [],
+            "strokes": [],
+            "strokeAlign": "INSIDE",
+            "strokeWeight": 1,
+            "layoutMode": "HORIZONTAL",
+            "itemSpacing": 8,
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisAlignItems": "CENTER",
+            "children": [
+             {
+              "id": "3:82",
+              "name": "Bullet",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+               "x": 1768,
+               "y": 447,
+               "width": 8,
+               "height": 8
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.13333334028720856,
+                 "g": 0.6274510025978088,
+                 "b": 0.41960784792900085,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "INSIDE",
+              "strokeWeight": 1,
+              "cornerRadius": 2
+             },
+             {
+              "id": "3:83",
+              "name": "Feature text",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+               "x": 1784,
+               "y": 441,
+               "width": 130,
+               "height": 20
+              },
+              "fills": [
+               {
+                "type": "SOLID",
+                "color": {
+                 "r": 0.09019608050584793,
+                 "g": 0.16862745583057404,
+                 "b": 0.3019607961177826,
+                 "a": 1
+                }
+               }
+              ],
+              "strokes": [],
+              "strokeAlign": "OUTSIDE",
+              "strokeWeight": 1,
+              "characters": "Dedicated manager",
+              "style": {
+               "fontFamily": "Inter",
+               "fontStyle": "Regular",
+               "fontWeight": 400,
+               "fontSize": 14,
+               "textAlignHorizontal": "LEFT",
+               "letterSpacing": 0,
+               "lineHeightPx": 20,
+               "lineHeightUnit": "PIXELS",
+               "textAutoResize": "WIDTH_AND_HEIGHT"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "3:84",
+          "name": "Scale button",
+          "type": "FRAME",
+          "absoluteBoundingBox": {
+           "x": 1768,
+           "y": 477,
+           "width": 232,
+           "height": 40
+          },
+          "fills": [
+           {
+            "type": "SOLID",
+            "color": {
+             "r": 0.9450980424880981,
+             "g": 0.9490196108818054,
+             "b": 0.95686274766922,
+             "a": 1
+            }
+           }
+          ],
+          "strokes": [],
+          "strokeAlign": "INSIDE",
+          "strokeWeight": 1,
+          "cornerRadius": 4,
+          "layoutMode": "HORIZONTAL",
+          "paddingRight": 16,
+          "paddingLeft": 16,
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "CENTER",
+          "counterAxisAlignItems": "CENTER",
+          "children": [
+           {
+            "id": "3:85",
+            "name": "Scale button label",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+             "x": 1841.5,
+             "y": 487,
+             "width": 85,
+             "height": 20
+            },
+            "fills": [
+             {
+              "type": "SOLID",
+              "color": {
+               "r": 0.09019608050584793,
+               "g": 0.16862745583057404,
+               "b": 0.3019607961177826,
+               "a": 1
+              }
+             }
+            ],
+            "strokes": [],
+            "strokeAlign": "OUTSIDE",
+            "strokeWeight": 1,
+            "characters": "Choose plan",
+            "style": {
+             "fontFamily": "Inter",
+             "fontStyle": "Semi Bold",
+             "fontWeight": 600,
+             "fontSize": 14,
+             "textAlignHorizontal": "LEFT",
+             "letterSpacing": 0,
+             "lineHeightPx": 20,
+             "lineHeightUnit": "PIXELS",
+             "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
