@@ -17,6 +17,11 @@ test('manifest.yml validates against the @forge/manifest JSON schema', () => {
   const Ajv = require('ajv');
   const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/@forge/manifest/out/schema/manifest-schema.json'), 'utf8'));
   const manifest = loadYaml(path.join(ROOT, 'manifest.yml'));
+  // Forge CLI 16 asks for app.rovo with rovo:mcp, but the published schema (13.11.0) doesn't know the field yet,
+  // so check it by the limits in Atlassian's manifest reference and validate the rest against the schema.
+  const { rovo, ...app } = manifest.app;
+  assert.ok(rovo.tag.length <= 8 && rovo.description.length <= 100 && rovo.keywords.join('').length <= 50, 'app.rovo limits');
+  manifest.app = app;
   const ajv = new Ajv({ allErrors: true, strict: false });
   const validate = ajv.compile(schema);
   const ok = validate(manifest);

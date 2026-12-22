@@ -184,3 +184,12 @@ app:
   runtime:
     name: nodejs22.x
   id: ari:cloud:ecosystem::app/920b1b05-fed5-4aed-a91b-804128d9ac8f
+  # How agents find the app's MCP tools. Forge requires it with rovo:mcp from 5 Jan 2027.
+  rovo:
+    tag: pcheck
+    description: Compares a built screen with its Figma design on a Jira work item and lists the fixes
+    keywords:
+      - design-check
+      - figma
+      - ui-review
+      - deviations

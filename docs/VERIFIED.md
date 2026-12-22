@@ -62,4 +62,3 @@
 | Figma links added by other apps | Press Check reads the description, environment and remote links. Whether a given Figma integration stores its link there (rather than only in its own panel) is not verified. |
 | Locks on real Forge storage | Written to the documented `keyPolicy: 'FAIL_IF_EXISTS'`; tested only on the in-memory store. |
 | `api.asUser()` inside Rovo actions and MCP tool calls | The docs don't say either way; confirm on the deployed app (accept-deviation checks edit permission with it). |
-| `app.rovo` metadata (required for `rovo:mcp` from 5 Jan 2027) | The current `@forge/manifest` schema (13.11.0, and 13.11.1-next.2) rejects it, so it can't be added yet. |
