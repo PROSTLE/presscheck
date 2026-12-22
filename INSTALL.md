@@ -1,0 +1,11 @@
+# Install Press Check
+
+### [Click here to install it on your Jira](https://developer.atlassian.com/console/install/920b1b05-fed5-4aed-a91b-804128d9ac8f?signature=AYABeNPWKJoSKCm0f9MLIodERgEAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBoLRAyBdD5ZycW9YNNEv%2B6wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDK6Ixw%2BArf1UgXDAmgIBEIA7PyFKgyZLXIClPxGpFDIBijvpC3SnUDumEV2jc2oG2OUpzK47rAuuY5IjoQ03gQd1W5D2hgkbbmeG50YAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGqnf3ONa%2B%2FgVPMqzRCgoH2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMX1iqQ3skldJwN5NYAgEQgDtIqZJHU0bLn1ubHsL1IItJHMYx0CGtV%2Fy4sta8Wjh6U3c0c7wT2aPsFMICkNAM50qYBX7CUcxSd9shgQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaGfpPfkY5%2FHOOzxeR%2BgB%2F8AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzormfLQxD4wIfV1OYCARCAO9Vea4vbeQWRT5srQ6mIrUbg9Rg1E%2F33t3nY8laDYeD%2FrOuDDjF%2BP0SWOuEelsN3D3fgllgWttj05B02AgAAAAAMAAAQAAAAAAAAAAAAAAAAAL2STN2M2x6uBOUmVVbBp87%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9NQCz1QctpgCjxszzneeGykP%2FbGlM442n8JOOn%2FUIANw7Or9bqPOMf%2BelCFoqDMDt9IdGBvmGPXABKBQHLx1Pzt4%3D&product=jira)
+
+You need to be an admin of the Jira site. Then:
+
+1. Open **Jira settings, Apps, Press Check** and click **Load sample project**.
+2. Open the sign-in work item, click the **apps button** next to its title and choose **Press Check**.
+3. You should see 77% and 12 findings.
+
+The full five minute tour, with the workflow gate and Rovo, is in the [step by step guide](docs/JUDGE_SETUP.md). What the app stores is on the [privacy page](PRIVACY.md).

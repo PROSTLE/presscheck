@@ -7,7 +7,7 @@
 <p align="center">
   <b>Design review for agent-built UI, right inside Jira.</b><br>
   <a href="https://youtu.be/nuAj_sECrRA">Watch the 3 minute demo</a> &nbsp;|&nbsp;
-  <a href="docs/JUDGE_SETUP.md">Try it on your Jira</a> &nbsp;|&nbsp;
+  <a href="INSTALL.md">Install it on your Jira</a> &nbsp;|&nbsp;
   <a href="docs/DETAILS.md">How it works, in detail</a>
 </p>
 
@@ -85,7 +85,7 @@ Every miss is listed in [`docs/evidence`](docs/evidence), and you can run the wh
 
 ## Try it
 
-**On Jira, in two clicks.** Install the app, open **Jira settings, Apps, Press Check**, and click **Load sample project**. You don't need Figma or a command line. The [step by step guide](docs/JUDGE_SETUP.md) takes about five minutes.
+**On Jira, in two clicks.** [Install the app](INSTALL.md), open **Jira settings, Apps, Press Check**, and click **Load sample project**. You don't need Figma or a command line. The [step by step guide](docs/JUDGE_SETUP.md) takes about five minutes.
 
 **On your computer, without Jira:**
 
