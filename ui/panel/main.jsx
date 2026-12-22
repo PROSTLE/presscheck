@@ -166,7 +166,7 @@ function Panel() {
 }
 
 function EmptyState({ issueKey, sample }) {
-  const cmd = `npx presscheck capture <preview-url> --width <frame width> --out capture.json --shot build.jpg\nnpx presscheck push --issue ${issueKey} --design design.json --build capture.json --shot build.jpg`;
+  const cmd = `npx github:PROSTLE/presscheck capture <preview-url> --width <frame width> --out capture.json --shot build.jpg\nnpx github:PROSTLE/presscheck push --issue ${issueKey} --design design.json --build capture.json --shot build.jpg`;
   return (
     <div className="panel-card col gap12" style={{ padding: 16 }}>
       <span className="row gap8">

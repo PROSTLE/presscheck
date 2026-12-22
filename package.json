@@ -16,7 +16,7 @@
     "presscheck": "node cli/presscheck.mjs"
   },
   "keywords": [],
-  "author": "",
+  "author": "Harshit Aryan (prostle)",
   "license": "MIT",
   "devDependencies": {
     "@fontsource/inter": "^5.3.1",
@@ -25,7 +25,6 @@
     "esbuild": "^0.28.2",
     "jpeg-js": "^0.4.4",
     "pixelmatch": "^7.2.0",
-    "playwright": "^1.63.0",
     "pngjs": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -35,7 +34,8 @@
     "@forge/api": "^8.6.0",
     "@forge/kvs": "^2.1.4",
     "@forge/realtime": "^1.0.3",
-    "@forge/resolver": "^2.0.2"
+    "@forge/resolver": "^2.0.2",
+    "playwright": "^1.63.0"
   },
   "type": "module",
   "private": true,
@@ -44,5 +44,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PROSTLE/presscheck.git"
   }
 }

@@ -11,16 +11,16 @@
 6. **Proof** tab: **Run it here** re-runs the engine in your browser on the stored inputs and shows the identical fingerprint; below are the benchmark and the cross-checks.
 7. Optional: to try the gate, add the **Press Check design gate** validator to the transition into Done (project settings → Workflows → the transition → Validators → Add). Moving the work item to Done is then blocked while blocking differences are open.
 8. Open **Live workspace** and click **Apply fixed build**. This stands in for the coding agent's push. The new build slides into the stream with a before/after swipe and the CSS changes measured between the two captures; the score goes to 100% and Done unlocks. (A real push from the CLI or an agent appears the same way, without reloading.)
-9. Rovo: open Rovo chat, pick the **Press Check** agent and ask "What's off on PC-12?".
+9. Rovo: open Rovo chat, pick the **Press Check** agent and ask "What's off on <one of the sample work items, e.g. PC-1>?".
 10. MCP: once a site admin enables the app's MCP tools, an external coding agent can call `list-deviations`, `get-design-spec` and `get-recheck-command`.
 
 ## With your own design and build
+The CLI runs straight from GitHub (it is not on npm). Node 20+; it uses Playwright's Chromium, or your installed Google Chrome if that isn't downloaded.
 ```bash
-npm i -D presscheck            # or run from this repo: npm run presscheck -- <command>
-FIGMA_TOKEN=... npx presscheck figma <fileKey> <nodeId> --out design.json --png design.png
-npx presscheck capture https://preview.example.com/page --width <frame width> --out capture.json --shot build.jpg
-npx presscheck check --design design.json --build capture.json          # local report
+FIGMA_TOKEN=... npx github:PROSTLE/presscheck figma <fileKey> <nodeId> --out design.json --png design.png
+npx github:PROSTLE/presscheck capture https://preview.example.com/page --width <frame width> --out capture.json --shot build.jpg
+npx github:PROSTLE/presscheck check --design design.json --build capture.json          # local report
 PRESSCHECK_WEBTRIGGER_URL=... PRESSCHECK_SECRET=... \
-  npx presscheck push --issue PC-12 --design design.json --build capture.json --shot build.jpg --png design.png
+  npx github:PROSTLE/presscheck push --issue <KEY-1> --design design.json --build capture.json --shot build.jpg --png design.png
 ```
-The web trigger URL and secret are on the admin page.
+The web trigger URL and secret are on the admin page. From a clone of the repo, `npm ci` and then `node cli/presscheck.mjs <command>` works the same way.

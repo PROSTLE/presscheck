@@ -68,7 +68,7 @@ function Admin() {
       </div>
     );
 
-  const env = `PRESSCHECK_WEBTRIGGER_URL=${s.webTriggerUrl}\nPRESSCHECK_SECRET=${secret || '<the secret>'}\nnpx presscheck capture <preview URL> --width <frame width> --out capture.json --shot build.jpg\nnpx presscheck push --issue <KEY-1> --design design.json --build capture.json --shot build.jpg --agent "<who pushed>"`;
+  const env = `PRESSCHECK_WEBTRIGGER_URL=${s.webTriggerUrl}\nPRESSCHECK_SECRET=${secret || '<the secret>'}\nnpx github:PROSTLE/presscheck capture <preview URL> --width <frame width> --out capture.json --shot build.jpg\nnpx github:PROSTLE/presscheck push --issue <KEY-1> --design design.json --build capture.json --shot build.jpg --agent "<who pushed>"`;
   return (
     <div className="col" style={{ minHeight: '100vh', background: 'var(--pc-surface)' }}>
       <header className="row gap12 wrap" style={{ padding: '20px 24px 0' }}>

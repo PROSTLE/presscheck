@@ -481,7 +481,7 @@ export function createService(deps) {
     async listDeviations({ issueKey, via }) {
       const rec = await latest(issueKey);
       await logActivity(issueKey, { type: 'agent', tool: 'list-deviations', via: via || 'rovo', checkId: rec?.id || null, open: rec ? rec.result.deviations.filter((d) => d.status === 'open').length : 0 });
-      if (!rec) return { issueKey, found: false, text: `No Press Check result on ${issueKey} yet. Run \`presscheck capture\` and \`presscheck push\` first.` };
+      if (!rec) return { issueKey, found: false, text: `No Press Check result on ${issueKey} yet. Run \`npx github:PROSTLE/presscheck capture\` and \`npx github:PROSTLE/presscheck push\` first (see get-recheck-command).` };
       const open = rec.result.deviations.filter((d) => d.status === 'open').map(summarise);
       const text = [
         `Press Check on ${issueKey}: fidelity ${rec.result.fidelity}%, ${rec.counts.blocking} blocking, ${rec.counts.noticeable} noticeable, ${rec.counts.cosmetic} cosmetic open (${rec.counts.accepted} accepted).`,
@@ -520,8 +520,8 @@ export function createService(deps) {
       const width = rec?.result?.frame?.width || '<frame width>';
       const url = rec?.build?.url || '<preview URL>';
       const cmd = [
-        `npx presscheck capture ${url} --width ${width} --out capture.json --shot build.jpg`,
-        `npx presscheck push --issue ${issueKey} --design design.json --build capture.json --shot build.jpg`,
+        `npx github:PROSTLE/presscheck capture ${url} --width ${width} --out capture.json --shot build.jpg`,
+        `npx github:PROSTLE/presscheck push --issue ${issueKey} --design design.json --build capture.json --shot build.jpg`,
       ];
       return { issueKey, commands: cmd, text: `After fixing, re-capture the page and push it so Press Check re-measures ${issueKey}:\n${cmd.join('\n')}` };
     },

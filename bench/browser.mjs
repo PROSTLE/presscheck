@@ -24,7 +24,17 @@ export async function launch() {
   const opts = {};
   if (process.env.PRESSCHECK_CHROME) opts.executablePath = process.env.PRESSCHECK_CHROME;
   else if (fs.existsSync('/usr/bin/google-chrome')) opts.executablePath = '/usr/bin/google-chrome';
-  return pw.chromium.launch(opts);
+  try {
+    return await pw.chromium.launch(opts);
+  } catch (e) {
+    // Playwright's own Chromium isn't downloaded (common with `npx github:PROSTLE/presscheck`): use installed Chrome.
+    if (opts.executablePath || !/Executable doesn't exist|install/i.test(String(e?.message))) throw e;
+    try {
+      return await pw.chromium.launch({ channel: 'chrome' });
+    } catch {
+      throw new Error('No Chromium found. Run `npx playwright install chromium`, install Google Chrome, or set PRESSCHECK_CHROME to a Chrome executable.');
+    }
+  }
 }
 
 /** CSS that loads the bundled Inter files with absolute file:// URLs. */
