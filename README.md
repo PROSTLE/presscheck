@@ -106,25 +106,26 @@ Some of the choices that make it trustworthy:
 
 - **Spacing is measured as relationships from the Figma auto layout tree**, not as absolute positions. One wrong margin is one finding, not twenty things that "moved".
 - **Root causes come first.** If the card's padding is wrong, the things it pushed around show up as side effects of that one finding.
-- **Colour uses CIEDE2000**, the standard for how different two colours look to people. Below ΔE 2, most people can't tell.
+- **Colour uses CIEDE2000**, the CIE's formula for how different two colours look to people. The default tolerance is ΔE 2, and you can change it per team.
 - **Fixes speak your codebase's language.** If the build has a design token for the right value, the fix uses `var(--your-token)`.
 - **Pushes are signed** (HMAC-SHA256 with a timestamp and a single-use nonce), so nobody can fake a passing build.
 
 ## Does it actually work? The numbers
 
-We tried to make this hard to fool ourselves about. The engine was **frozen and hashed before the main test**, and the test screens were written afterwards and never seen during development. Then we planted mistakes into real Chromium renders and counted.
+We tried to make this hard to fool ourselves about. Before the main test, the engine's file hashes were written into [`docs/PREREG.md`](docs/PREREG.md) and the test screens were written after that, so the engine never saw them. Then we planted mistakes into real Chromium renders and counted. (The git history was created later in one batch, so git timestamps don't prove that order; the hashes in the file are the record, and the current engine matches the hashes in [`docs/PREREG-v4.md`](docs/PREREG-v4.md).)
 
-| Test | Planted mistakes | Press Check caught | Pixel diff caught |
+| Test | Planted mistakes | Press Check caught | Pixel diff vs the design image |
 |---|---|---|---|
 | **Pre-registered, unseen screens** | 126 | **96.8%** (95% CI 92–99%) | 57.1% |
 | Fresh screen, written after the next freeze | 71 | **100%** (95–100%) | 23.9% |
-| Three mistakes at once, live in the browser | 180 | **179** (99.4%) | n/a |
+| Three mistakes at once, live in the browser (development screens, after the fix in engine v4) | 180 | **179** (99.4%) | n/a |
 
-Every miss is listed with its cause in [`docs/evidence/`](docs/evidence). The maths is cross-checked against independent libraries: CIEDE2000 against colour-science, and the element matching against SciPy.
+Pixel diff against an approved earlier build does better (83.3% and 78.9%), but it needs a build that already matches and still can't say what changed or by how much. Every miss is listed with the exact planted change in [`docs/evidence/`](docs/evidence). The maths is cross-checked against independent libraries: CIEDE2000 against colour-science, and the element matching against SciPy.
 
 What we haven't proven yet, said plainly:
 - The sample designs are Figma-format files made by our own generator, not exports from a designer's real file.
 - Everything was measured in Chromium.
+- The automated tests run the Forge parts against local stand-ins (storage, realtime, Jira calls). MCP access for outside agents is a Forge Preview feature, off until a site admin turns it on.
 - Text with mixed inline styles in one block is compared as one text.
 
 Full tables for every run are in [`docs/RESULTS.md`](docs/RESULTS.md), and [`docs/VERIFIED.md`](docs/VERIFIED.md) keeps the list of what is and isn't verified.
@@ -147,7 +148,7 @@ sequenceDiagram
     Dev->>CLI: fix the CSS, push again
 ```
 
-Everything runs on Atlassian. It's a Forge app with no outside servers, so it signs people in with their Jira account and stores data in Forge storage. There's no second login.
+It's a Forge app with no outside servers: no egress permissions, a static-response web trigger and Forge storage, which is what Atlassian's Runs on Atlassian programme asks for. People use it with their Jira account, so there's no second login.
 
 | Piece | Where |
 |---|---|
@@ -178,14 +179,14 @@ npm i -g @forge/cli && forge login
 forge register && forge deploy && forge install
 ```
 
-Then go to **Apps → Press Check → Load sample project**, open one of the new work items, and the whole flow works with no Figma file or CLI. Judges: see [`docs/JUDGE_SETUP.md`](docs/JUDGE_SETUP.md).
+Then go to **Jira settings → Apps → Press Check → Load sample project**, open one of the new work items, and the whole flow works with no Figma file or CLI. Judges: see [`docs/JUDGE_SETUP.md`](docs/JUDGE_SETUP.md).
 
 **Check everything yourself:**
 
 ```bash
-npm run verify       # builds the UI, runs all 60 tests, scans for faked results
-npm run bench        # the full benchmark, about 8 minutes
-npm run crosscheck   # the maths against Python libraries
+npm run verify       # builds the UI, runs all 62 tests, scans for faked results
+npm run bench        # the full benchmark, about 6–7 minutes
+npm run crosscheck   # the maths against Python libraries (needs python with colour-science and scipy)
 ```
 
 ## Licence

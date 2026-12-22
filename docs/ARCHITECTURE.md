@@ -1,13 +1,13 @@
 # How Press Check works
 
 ```
- CI / laptop                          Atlassian (Forge, Runs-on-Atlassian eligible)
+ CI / laptop                          Atlassian (Forge, no egress)
  ──────────────                       ────────────────────────────────────────────────
  presscheck figma  ─► design.json     webtrigger (static responses, HMAC + nonce)
  presscheck capture ─► capture.json ─►  └► service.runCheck ─► core engine ─► KVS (chunked)
  presscheck push  (signed)                  │
-                                            ├─ jira:issuePanel   fidelity, gate, top 3, actions
- coding agent ◄── rovo:mcp tools ◄──────────┤─ press sheet modal side-by-side / overlay / difference / boxes
+                                            ├─ jira:issuePanel   fidelity, gate, top 4, actions
+ coding agent ◄── rovo:mcp tools ◄──────────┤─ press sheet modal side-by-side / overlay / boxes
  (Claude Code, Cursor, …)                   ├─ jira:workflowValidator  blocks Done while blocking diffs are open
                                             ├─ rovo:agent + 4 actions  "what's off on PC-12?"
                                             └─ jira:adminPage    secret, tolerances, sample project
@@ -57,7 +57,7 @@
   - HMAC-SHA256 over `timestamp.nonce.body`;
   - a 5-minute clock window;
   - the nonce claimed atomically with `keyPolicy: FAIL_IF_EXISTS` and a 15-minute TTL;
-  - static responses only (Runs on Atlassian eligible).
+  - static responses only (needed for Runs on Atlassian).
 - **Permissions:** every resolver checks the signed-in user's access to the work item (`asUser`) before reading app storage. Editing actions need `EDIT_ISSUES`; admin actions need `ADMINISTER` and the admin module.
 - **Rovo actions** take the work item from `context` when present, never from model-written identity. Accepting a deviation is an `UPDATE` action, so Rovo asks the person to confirm.
 
