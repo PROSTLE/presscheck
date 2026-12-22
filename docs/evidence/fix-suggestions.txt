@@ -1,4 +1,4 @@
-# Spacing fix suggestions, re-measured in Chromium (2026-12-22T07:46:12Z, engine v4.2; same result as the v4.1 run of 2026-12-22T06:13:53Z)
+# Spacing fix suggestions, re-measured in Chromium (2026-12-22T08:42:36Z, final engine v4.2; same result as the v4.1 run of 2026-12-22T06:13:53Z)
 # node bench/fix-suggestions.mjs
 {"name":"sign-in","id":"dev-6","prop":"gap-v","now":16,"want":24,"oldRule":false,"child":true,"parent":false,"either":true,"childSel":"body > main.page > form.card > div.field:nth-of-type(2)","parentSel":"body > main.page > form.card"}
 {"name":"sign-in","id":"dev-7","prop":"gap-h","now":102.1,"want":94.2,"oldRule":false,"child":false,"parent":false,"either":false,"childSel":"body > main.page > form.card > div.options:nth-of-type(3) > a","parentSel":"body > main.page > form.card > div.options:nth-of-type(3)"}

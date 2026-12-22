@@ -1,6 +1,6 @@
-Press Check benchmark — 2026-12-22T07:45:11.897Z
+Press Check benchmark — 2026-12-22T08:39:20.016Z
 Run label: ENGINE v4.2 (bug-hunt fixes, docs/CHANGE-v4.2.md), POST-HOC on every screen; planted changes that render identically are listed, not counted
-Command: node bench/run-benchmark.mjs   Results: bench/results/2026-12-22T07-38-19-703Z/
+Command: node bench/run-benchmark.mjs   Results: bench/results/2026-12-22T08-32-40-057Z/
 Browser: Chromium (Playwright), viewport 960 px, DPR 1, bundled Inter. Pixel-diff threshold T (rule A) = 6169 px.
 
 Clean builds (no injection):
@@ -69,5 +69,4 @@ Detected but wrong value:
   HELD profile/spacing/.stats/padding-left size 4: gap-h: Horizontal space between Reviews stat and Shipped stat: 71px, design 73px | gap-h: Horizontal space between Shipped stat and Accepted stat: 71px, design 73px
   HELD profile/spacing/.stats/padding-left size 8: gap-h: Horizontal space between Reviews stat and Shipped stat: 69px, design 73px | gap-h: Horizontal space between Shipped stat and Accepted stat: 69px, design 73px
 
-Wrote bench/results/2026-12-22T07-38-19-703Z
-BENCH_EXIT 0
+Wrote bench/results/2026-12-22T08-32-40-057Z

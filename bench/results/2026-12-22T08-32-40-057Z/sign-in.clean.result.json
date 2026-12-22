@@ -1,0 +1,705 @@
+{
+ "schema": "presscheck.result/1",
+ "fidelity": 100,
+ "counts": {
+  "blocking": 0,
+  "noticeable": 0,
+  "cosmetic": 0,
+  "consequences": 0
+ },
+ "alignment": {
+  "dx": 0,
+  "dy": 0,
+  "anchors": 10
+ },
+ "tolerances": {
+  "spacing": 1,
+  "size": 2,
+  "position": 2,
+  "fontSize": 0.5,
+  "lineHeight": 1,
+  "letterSpacing": 0.25,
+  "colorDeltaE": 2,
+  "radius": 1,
+  "strokeWidth": 0.5,
+  "opacity": 0.05
+ },
+ "stats": {
+  "designElements": 16,
+  "buildElements": 16,
+  "matched": 16,
+  "relations": 36
+ },
+ "matches": [
+  {
+   "design": "d:1:1",
+   "build": "b:root",
+   "selector": "body"
+  },
+  {
+   "design": "d:1:4",
+   "build": "b:4",
+   "selector": "body > main.page > form.card > h1.title"
+  },
+  {
+   "design": "d:1:5",
+   "build": "b:6",
+   "selector": "body > main.page > form.card > p.subtitle:nth-of-type(1)"
+  },
+  {
+   "design": "d:1:7",
+   "build": "b:9",
+   "selector": "body > main.page > form.card > div.field:nth-of-type(1) > label"
+  },
+  {
+   "design": "d:1:9",
+   "build": "b:11",
+   "selector": "#email"
+  },
+  {
+   "design": "d:1:11",
+   "build": "b:14",
+   "selector": "body > main.page > form.card > div.field:nth-of-type(2) > label"
+  },
+  {
+   "design": "d:1:13",
+   "build": "b:16",
+   "selector": "#password"
+  },
+  {
+   "design": "d:1:15",
+   "build": "b:19",
+   "selector": "body > main.page > form.card > div.options:nth-of-type(3) > span"
+  },
+  {
+   "design": "d:1:16",
+   "build": "b:21",
+   "selector": "body > main.page > form.card > div.options:nth-of-type(3) > a"
+  },
+  {
+   "design": "d:1:18",
+   "build": "b:23",
+   "selector": "body > main.page > form.card > button.primary"
+  },
+  {
+   "design": "d:1:20",
+   "build": "b:26",
+   "selector": "body > main.page > form.card > p.footer:nth-of-type(2)"
+  },
+  {
+   "design": "d:1:2",
+   "build": "b:2",
+   "selector": "body > main.page > form.card"
+  },
+  {
+   "design": "d:1:8",
+   "build": "b:10",
+   "selector": "#email"
+  },
+  {
+   "design": "d:1:12",
+   "build": "b:15",
+   "selector": "#password"
+  },
+  {
+   "design": "d:1:17",
+   "build": "b:22",
+   "selector": "body > main.page > form.card > button.primary"
+  },
+  {
+   "design": "d:1:19",
+   "build": "b:24",
+   "selector": "body > main.page > form.card > hr"
+  }
+ ],
+ "design": [
+  {
+   "id": "d:1:1",
+   "kind": "box",
+   "name": "Sign in",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 720
+   },
+   "ref": {
+    "figmaId": "1:1",
+    "name": "Sign in",
+    "path": "Sign in"
+   },
+   "parent": null,
+   "root": true
+  },
+  {
+   "id": "d:1:2",
+   "kind": "box",
+   "name": "Card",
+   "box": {
+    "x": 280,
+    "y": 96,
+    "w": 400,
+    "h": 485
+   },
+   "ref": {
+    "figmaId": "1:2",
+    "name": "Card",
+    "path": "Sign in / Card"
+   },
+   "parent": "d:1:1",
+   "root": false
+  },
+  {
+   "id": "d:1:4",
+   "kind": "text",
+   "name": "Title",
+   "box": {
+    "x": 312,
+    "y": 128,
+    "w": 336,
+    "h": 32
+   },
+   "text": "Sign in to Atlas",
+   "ref": {
+    "figmaId": "1:4",
+    "name": "Title",
+    "path": "Sign in / Card / Header / Title"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:5",
+   "kind": "text",
+   "name": "Subtitle",
+   "box": {
+    "x": 312,
+    "y": 168,
+    "w": 336,
+    "h": 20
+   },
+   "text": "Use your work email to continue.",
+   "ref": {
+    "figmaId": "1:5",
+    "name": "Subtitle",
+    "path": "Sign in / Card / Header / Subtitle"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:7",
+   "kind": "text",
+   "name": "Email label",
+   "box": {
+    "x": 312,
+    "y": 212,
+    "w": 35.8818359375,
+    "h": 20
+   },
+   "text": "Email",
+   "ref": {
+    "figmaId": "1:7",
+    "name": "Email label",
+    "path": "Sign in / Card / Email field / Email label"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:8",
+   "kind": "box",
+   "name": "Email input",
+   "box": {
+    "x": 312,
+    "y": 240,
+    "w": 336,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:8",
+    "name": "Email input",
+    "path": "Sign in / Card / Email field / Email input"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:9",
+   "kind": "text",
+   "name": "Email input text",
+   "box": {
+    "x": 324,
+    "y": 250,
+    "w": 143.3154296875,
+    "h": 20
+   },
+   "text": "name@company.com",
+   "ref": {
+    "figmaId": "1:9",
+    "name": "Email input text",
+    "path": "Sign in / Card / Email field / Email input / Email input text"
+   },
+   "parent": "d:1:8",
+   "root": false
+  },
+  {
+   "id": "d:1:11",
+   "kind": "text",
+   "name": "Password label",
+   "box": {
+    "x": 312,
+    "y": 304,
+    "w": 65.583984375,
+    "h": 20
+   },
+   "text": "Password",
+   "ref": {
+    "figmaId": "1:11",
+    "name": "Password label",
+    "path": "Sign in / Card / Password field / Password label"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:12",
+   "kind": "box",
+   "name": "Password input",
+   "box": {
+    "x": 312,
+    "y": 332,
+    "w": 336,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:12",
+    "name": "Password input",
+    "path": "Sign in / Card / Password field / Password input"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:13",
+   "kind": "text",
+   "name": "Password input text",
+   "box": {
+    "x": 324,
+    "y": 342,
+    "w": 136.5341796875,
+    "h": 20
+   },
+   "text": "Enter your password",
+   "ref": {
+    "figmaId": "1:13",
+    "name": "Password input text",
+    "path": "Sign in / Card / Password field / Password input / Password input text"
+   },
+   "parent": "d:1:12",
+   "root": false
+  },
+  {
+   "id": "d:1:15",
+   "kind": "text",
+   "name": "Remember",
+   "box": {
+    "x": 312,
+    "y": 396,
+    "w": 122.021484375,
+    "h": 20
+   },
+   "text": "Keep me signed in",
+   "ref": {
+    "figmaId": "1:15",
+    "name": "Remember",
+    "path": "Sign in / Card / Options / Remember"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:16",
+   "kind": "text",
+   "name": "Forgot link",
+   "box": {
+    "x": 528.1865234375,
+    "y": 396,
+    "w": 119.8134765625,
+    "h": 20
+   },
+   "text": "Forgot password?",
+   "ref": {
+    "figmaId": "1:16",
+    "name": "Forgot link",
+    "path": "Sign in / Card / Options / Forgot link"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:17",
+   "kind": "box",
+   "name": "Continue button",
+   "box": {
+    "x": 312,
+    "y": 440,
+    "w": 336,
+    "h": 40
+   },
+   "ref": {
+    "figmaId": "1:17",
+    "name": "Continue button",
+    "path": "Sign in / Card / Continue button"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:18",
+   "kind": "text",
+   "name": "Continue button label",
+   "box": {
+    "x": 449.2861328125,
+    "y": 450,
+    "w": 61.427734375,
+    "h": 20
+   },
+   "text": "Continue",
+   "ref": {
+    "figmaId": "1:18",
+    "name": "Continue button label",
+    "path": "Sign in / Card / Continue button / Continue button label"
+   },
+   "parent": "d:1:17",
+   "root": false
+  },
+  {
+   "id": "d:1:19",
+   "kind": "box",
+   "name": "Divider",
+   "box": {
+    "x": 312,
+    "y": 504,
+    "w": 336,
+    "h": 1
+   },
+   "ref": {
+    "figmaId": "1:19",
+    "name": "Divider",
+    "path": "Sign in / Card / Divider"
+   },
+   "parent": "d:1:2",
+   "root": false
+  },
+  {
+   "id": "d:1:20",
+   "kind": "text",
+   "name": "Footer",
+   "box": {
+    "x": 312,
+    "y": 529,
+    "w": 336,
+    "h": 20
+   },
+   "text": "New to Atlas? Create an account",
+   "ref": {
+    "figmaId": "1:20",
+    "name": "Footer",
+    "path": "Sign in / Card / Footer"
+   },
+   "parent": "d:1:2",
+   "root": false
+  }
+ ],
+ "build": [
+  {
+   "id": "b:root",
+   "kind": "box",
+   "name": "page",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 720
+   },
+   "ref": {
+    "selector": "body"
+   },
+   "parent": null,
+   "root": true
+  },
+  {
+   "id": "b:2",
+   "kind": "box",
+   "name": "body > main.page > form.card",
+   "box": {
+    "x": 280,
+    "y": 96,
+    "w": 400,
+    "h": 485
+   },
+   "ref": {
+    "selector": "body > main.page > form.card",
+    "tag": "form"
+   },
+   "parent": "b:root",
+   "root": false
+  },
+  {
+   "id": "b:4",
+   "kind": "text",
+   "name": "Sign in to Atlas",
+   "box": {
+    "x": 312,
+    "y": 128,
+    "w": 172.1875,
+    "h": 32
+   },
+   "text": "Sign in to Atlas",
+   "ref": {
+    "selector": "body > main.page > form.card > h1.title",
+    "tag": "h1"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:6",
+   "kind": "text",
+   "name": "Use your work email to continue.",
+   "box": {
+    "x": 312,
+    "y": 168,
+    "w": 217.265625,
+    "h": 20
+   },
+   "text": "Use your work email to continue.",
+   "ref": {
+    "selector": "body > main.page > form.card > p.subtitle:nth-of-type(1)",
+    "tag": "p"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:9",
+   "kind": "text",
+   "name": "Email",
+   "box": {
+    "x": 312,
+    "y": 212,
+    "w": 35.890625,
+    "h": 20
+   },
+   "text": "Email",
+   "ref": {
+    "selector": "body > main.page > form.card > div.field:nth-of-type(1) > label",
+    "tag": "label"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:10",
+   "kind": "box",
+   "name": "#email",
+   "box": {
+    "x": 312,
+    "y": 240,
+    "w": 336,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#email",
+    "tag": "input"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:11",
+   "kind": "text",
+   "name": "name@company.com",
+   "box": {
+    "x": 324,
+    "y": 250,
+    "w": 143.3154296875,
+    "h": 20
+   },
+   "text": "name@company.com",
+   "ref": {
+    "selector": "#email",
+    "tag": "input"
+   },
+   "parent": "b:10",
+   "root": false
+  },
+  {
+   "id": "b:14",
+   "kind": "text",
+   "name": "Password",
+   "box": {
+    "x": 312,
+    "y": 304,
+    "w": 65.59375,
+    "h": 20
+   },
+   "text": "Password",
+   "ref": {
+    "selector": "body > main.page > form.card > div.field:nth-of-type(2) > label",
+    "tag": "label"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:15",
+   "kind": "box",
+   "name": "#password",
+   "box": {
+    "x": 312,
+    "y": 332,
+    "w": 336,
+    "h": 40
+   },
+   "ref": {
+    "selector": "#password",
+    "tag": "input"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:16",
+   "kind": "text",
+   "name": "Enter your password",
+   "box": {
+    "x": 324,
+    "y": 342,
+    "w": 136.5341796875,
+    "h": 20
+   },
+   "text": "Enter your password",
+   "ref": {
+    "selector": "#password",
+    "tag": "input"
+   },
+   "parent": "b:15",
+   "root": false
+  },
+  {
+   "id": "b:19",
+   "kind": "text",
+   "name": "Keep me signed in",
+   "box": {
+    "x": 312,
+    "y": 396,
+    "w": 122.03125,
+    "h": 20
+   },
+   "text": "Keep me signed in",
+   "ref": {
+    "selector": "body > main.page > form.card > div.options:nth-of-type(3) > span",
+    "tag": "span"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:21",
+   "kind": "text",
+   "name": "Forgot password?",
+   "box": {
+    "x": 528.171875,
+    "y": 396,
+    "w": 119.828125,
+    "h": 20
+   },
+   "text": "Forgot password?",
+   "ref": {
+    "selector": "body > main.page > form.card > div.options:nth-of-type(3) > a",
+    "tag": "a"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:22",
+   "kind": "box",
+   "name": "body > main.page > form.card > button.primary",
+   "box": {
+    "x": 312,
+    "y": 440,
+    "w": 336,
+    "h": 40
+   },
+   "ref": {
+    "selector": "body > main.page > form.card > button.primary",
+    "tag": "button"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:23",
+   "kind": "text",
+   "name": "Continue",
+   "box": {
+    "x": 449.28125,
+    "y": 450,
+    "w": 61.4375,
+    "h": 20
+   },
+   "text": "Continue",
+   "ref": {
+    "selector": "body > main.page > form.card > button.primary",
+    "tag": "button"
+   },
+   "parent": "b:22",
+   "root": false
+  },
+  {
+   "id": "b:24",
+   "kind": "box",
+   "name": "body > main.page > form.card > hr",
+   "box": {
+    "x": 312,
+    "y": 504,
+    "w": 336,
+    "h": 1
+   },
+   "ref": {
+    "selector": "body > main.page > form.card > hr",
+    "tag": "hr"
+   },
+   "parent": "b:2",
+   "root": false
+  },
+  {
+   "id": "b:26",
+   "kind": "text",
+   "name": "New to Atlas? Create an account",
+   "box": {
+    "x": 372.125,
+    "y": 529,
+    "w": 215.75,
+    "h": 20
+   },
+   "text": "New to Atlas? Create an account",
+   "ref": {
+    "selector": "body > main.page > form.card > p.footer:nth-of-type(2)",
+    "tag": "p"
+   },
+   "parent": "b:2",
+   "root": false
+  }
+ ],
+ "deviations": [],
+ "frame": {
+  "id": "1:1",
+  "name": "Sign in",
+  "width": 960,
+  "height": 720
+ }
+}
