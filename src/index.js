@@ -1,5 +1,5 @@
 // Forge entry points. Thin adapters around src/forge/service.js.
-import Resolver from '@forge/resolver';
+import resolverModule from '@forge/resolver';
 import api, { assumeTrustedRoute, webTrigger } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import { publishGlobal } from '@forge/realtime';
@@ -58,6 +58,8 @@ const safe = (fn) => async (req) => {
   }
 };
 
+// The CommonJS package exposes its constructor under .default to native ESM.
+const Resolver = resolverModule.default ?? resolverModule;
 const resolver = new Resolver();
 resolver.define(
   'panelState',

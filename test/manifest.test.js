@@ -25,13 +25,13 @@ test('manifest.yml validates against the @forge/manifest JSON schema', () => {
 
 test('every function handler exists, and every module references defined functions/resources', async () => {
   const manifest = loadYaml(path.join(ROOT, 'manifest.yml'));
-  const index = await import('../src/index.js').catch((e) => ({ __error: e }));
+  const index = await import('../src/index.js');
   const fnKeys = new Set(manifest.modules.function.map((f) => f.key));
   const resKeys = new Set(manifest.resources.map((r) => r.key));
   for (const f of manifest.modules.function) {
     const [file, name] = f.handler.split('.');
     assert.equal(file, 'index');
-    if (!index.__error) assert.equal(typeof index[name], name === 'handler' ? 'object' : 'function', `export ${name}`);
+    assert.equal(typeof index[name], 'function', `export ${name}`);
   }
   for (const m of [...manifest.modules['jira:issuePanel'], ...manifest.modules['jira:adminPage']]) {
     assert.ok(resKeys.has(m.resource), m.resource);
