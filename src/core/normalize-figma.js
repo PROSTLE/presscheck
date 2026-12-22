@@ -30,12 +30,38 @@ function firstVisible(paints, type) {
   return null;
 }
 
+/**
+ * CSS text-transform: capitalize as Chromium renders it (measured, test/regressions.test.js): the first letter
+ * of each word is upper-cased. Letters, digits, marks and "_" continue a word; an apostrophe, a curly quote or
+ * a middle dot continues it only between word characters (o'neil's, don’t); anything else (space, hyphen,
+ * slash, period, bracket, dash...) starts a new word: sign-in → Sign-In, (beta) → (Beta). The capture script
+ * has a copy of this function, because it runs inside the page. (v4.2)
+ */
+// Title case of one letter as Chromium applies it: digraphs like ǆ take their title-case form (ǅ), and letters
+// whose capital is two letters (ß, the ﬁ ligature) are left as they are.
+const TITLE_DIGRAPH = { 'ǆ': 'ǅ', 'Ǆ': 'ǅ', 'ǉ': 'ǈ', 'Ǉ': 'ǈ', 'ǌ': 'ǋ', 'Ǌ': 'ǋ', 'ǳ': 'ǲ', 'Ǳ': 'ǲ' };
+const titleLetter = (c) => TITLE_DIGRAPH[c] || (c.toUpperCase().length === c.length ? c.toUpperCase() : c);
+
+export function capitalizeLikeCss(text) {
+  const chars = [...String(text)];
+  const word = (c) => c != null && /[\p{L}\p{N}\p{M}_]/u.test(c);
+  const mid = (c) => c === "'" || c === '\u2019' || c === '\u2018' || c === '\u00b7';
+  return chars
+    .map((c, i) => {
+      if (!/\p{L}/u.test(c)) return c;
+      const p = chars[i - 1];
+      if (word(p) || (mid(p) && word(chars[i - 2]))) return c;
+      return titleLetter(c);
+    })
+    .join('');
+}
+
 function applyCase(text, textCase) {
   if (!textCase || textCase === 'ORIGINAL') return text;
   if (textCase === 'UPPER') return text.toUpperCase();
   if (textCase === 'LOWER') return text.toLowerCase();
-  // First letter after whitespace, like CSS capitalize (\b is ASCII-only, so it capitalised "Team'S" and "üBer"). (v4.2)
-  if (textCase === 'TITLE') return text.replace(/(^|\s)(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+  // Title Case compared as CSS capitalize renders it (\b is ASCII-only, so it capitalised "Team'S" and "üBer"). (v4.2)
+  if (textCase === 'TITLE') return capitalizeLikeCss(text);
   return text;
 }
 

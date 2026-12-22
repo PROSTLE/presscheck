@@ -44,6 +44,7 @@ export function normalizeCapture(capture, { frameWidth } = {}) {
           : null,
         gradient: !!raw.gradient || undefined,
         radius: raw.radius || [0, 0, 0, 0],
+        radiusY: Array.isArray(raw.radiusY) && raw.radiusY.length === 4 ? raw.radiusY : null, // elliptical corners (v4.2)
         divider: !!raw.divider,
         padding: raw.padding || null,
         gap: raw.gap || null,

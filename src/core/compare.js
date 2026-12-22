@@ -1,5 +1,5 @@
 // Compare a design element list with a build element list: align, match, diff, explain, score.
-import { colorDistance, toHex } from './color.js';
+import { colorDistance, over, toHex } from './color.js';
 import { matchWithThreshold } from './hungarian.js';
 import { area, bottom, centerX, centerY, designRelations, dropInvisible, edges, iou, measure, right } from './structure.js';
 import { treeRelations, measureTree, itemGeom, RELATION_LABEL, CSS_HINT } from './relations.js';
@@ -22,16 +22,27 @@ const SEVERITY_WEIGHT = { blocking: 1, noticeable: 0.5, cosmetic: 0.2 };
 const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
 /**
- * Corner radii as rendered. CSS (and Figma) shrink radii that don't fit the box: when two adjacent radii add
- * up to more than the side, all radii are scaled down by the same factor. So 9999px on a 40px-high pill and
- * 20px render the same, and are compared the same. (v4.2)
+ * Corner radii as rendered, per corner [top-left, top-right, bottom-right, bottom-left], horizontal (x) and
+ * vertical (y). CSS resolves a percentage against the width for x and the height for y, so 50% on a wide
+ * chip draws elliptical corners; Figma corners are circular (ry omitted: y = x). Radii that don't fit are
+ * scaled down by one factor for every corner, as browsers and Figma do, so 9999px on a 40px-high pill
+ * renders like 20px and is compared like 20px. (v4.2)
  */
-export function usedRadii(r, box) {
-  if (!Array.isArray(r) || !box) return r;
-  const [tl, tr, br, bl] = r.map((v) => Math.max(0, Number(v) || 0));
+export function usedRadii(r, box, ry) {
+  if (!Array.isArray(r) || !box) return null;
+  const X = r.map((v) => Math.max(0, Number(v) || 0));
+  const Y = Array.isArray(ry) && ry.length === 4 ? ry.map((v) => Math.max(0, Number(v) || 0)) : X;
   const fit = (side, a, b) => (a + b > 0 ? side / (a + b) : Infinity);
-  const f = Math.min(1, fit(box.w, tl, tr), fit(box.w, bl, br), fit(box.h, tl, bl), fit(box.h, tr, br));
-  return [tl, tr, br, bl].map((v) => Math.round(v * f * 100) / 100);
+  const f = Math.min(1, fit(box.w, X[0], X[1]), fit(box.w, X[3], X[2]), fit(box.h, Y[0], Y[3]), fit(box.h, Y[1], Y[2]));
+  const scale = (v) => Math.round(v * f * 100) / 100;
+  return { x: X.map(scale), y: Y.map(scale) };
+}
+
+/** Every corner as round as the box allows (a pill or a circle): the same shape at any size. */
+export function fullyRounded(u, box) {
+  if (!u || !box) return false;
+  const half = Math.min(box.w, box.h) / 2;
+  return u.x.every((v, i) => Math.abs(v - u.y[i]) <= 0.5 && v >= half - 0.5);
 }
 const lower = (s) => norm(s).toLowerCase();
 
@@ -199,10 +210,28 @@ const RELATION_TEXT = {
  * Compare design and build element documents.
  * @returns result with deviations, matches, fidelity score.
  */
+/**
+ * A full-page wrapper painted with the page colour (the "#root { background }" pattern) is the page
+ * background, not an element: its colour becomes the page colour and it is not matched, unless the design
+ * itself has a full-frame layer. (v4.2: before, it was reported as an extra element, and the page colour was
+ * read from body and html only.)
+ */
+function absorbPageWrappers(design, build, designFrame, buildFrame) {
+  const full = (e, f) => f && e.kind === 'box' && !e.root && !e.stroke && !e.gradient && e.fill && e.box.x <= 1 && e.box.y <= 1 && e.box.x + e.box.w >= f.width - 1 && e.box.y + e.box.h >= f.height - 1;
+  if (design.some((e) => full(e, designFrame))) return build;
+  const root = build.find((e) => e.root);
+  if (!root) return build;
+  const wrappers = build.filter((e) => full(e, buildFrame));
+  for (const w of wrappers) root.fill = over(w.fill, root.fill || { r: 255, g: 255, b: 255, a: 1 });
+  return wrappers.length ? build.filter((e) => !wrappers.includes(e)) : build;
+}
+
 export function compare(designDoc, buildDoc, options = {}) {
   const tol = { ...DEFAULT_TOLERANCES, ...(options.tolerances || {}) };
-  const design = dropInvisible(designDoc.elements.map((e) => ({ ...e })));
-  const build = dropInvisible(buildDoc.elements.map((e) => ({ ...e })));
+  const designEls = designDoc.elements.map((e) => ({ ...e }));
+  const buildEls = absorbPageWrappers(designEls, buildDoc.elements.map((e) => ({ ...e })), designDoc.frame, buildDoc.frame);
+  const design = dropInvisible(designEls);
+  const build = dropInvisible(buildEls);
   const tokens = buildDoc.tokens || {};
   const al = estimateAlignment(design, build);
 
@@ -234,9 +263,10 @@ export function compare(designDoc, buildDoc, options = {}) {
   const add = (dev) => {
     const d = dev.designId ? dById.get(dev.designId) : null;
     const xb = !d && dev.kind === 'extra' && dev.buildId ? build.find((x) => x.id === dev.buildId) : null;
-    const ref = d?.ref?.figmaId || dev.designId || (xb ? stableBuildRef(xb) : dev.buildId);
+    const ref = d?.ref?.figmaId || dev.designId || (xb ? dev.extraRef || stableBuildRef(xb) : dev.buildId);
+    const { extraRef, ...rest } = dev;
     deviations.push({
-      ...dev,
+      ...rest,
       signature: `${dev.property}|${ref}|${dev.relatedRef || ''}|${dev.expectedKey ?? dev.expected}`,
       designRef: d?.ref || null,
       selector: dev.buildId ? build.find((x) => x.id === dev.buildId)?.ref?.selector || null : null,
@@ -334,14 +364,26 @@ export function compare(designDoc, buildDoc, options = {}) {
       }
       if (!d.divider && d.radius && b.radius) {
         const names = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
-        const dr = usedRadii(d.radius, d.box);
-        const br = usedRadii(b.radius, b.box);
-        const deltas = dr.map((r, i) => (br[i] ?? 0) - r);
-        const worst = deltas.reduce((m, v, i) => (Math.abs(v) > Math.abs(m.v) ? { v, i } : m), { v: 0, i: 0 });
-        if (Math.abs(worst.v) > tol.radius) {
-          const uniform = new Set(dr).size === 1;
-          const prop = uniform ? 'border-radius' : `border-${names[worst.i]}-radius`;
-          add({ ...base, kind: 'radius', property: 'radius', severity: sev('radius', Math.abs(worst.v)), expected: dr[worst.i], actual: br[worst.i], delta: Math.round(worst.v * 10) / 10, unit: 'px', message: `${label(d)} corner radius ${fmtPx(br[worst.i])}, design ${fmtPx(dr[worst.i])}`, fix: `${prop}: ${fmtPx(dr[worst.i])}` });
+        const dr = usedRadii(d.radius, d.box, d.radiusY);
+        const br = usedRadii(b.radius, b.box, b.radiusY);
+        // Two pills (or circles) have the same corners whatever their size; a size change is reported once, as
+        // a size finding, not again as a radius change. (v4.2)
+        if (!(fullyRounded(dr, d.box) && fullyRounded(br, b.box))) {
+          // Per corner, the larger of the horizontal and vertical differences (Figma corners are circular).
+          const deltas = dr.x.map((r, i) => {
+            const dx = (br.x[i] ?? 0) - r;
+            const dy = (br.y[i] ?? 0) - dr.y[i];
+            return Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+          });
+          const worst = deltas.reduce((m, v, i) => (Math.abs(v) > Math.abs(m.v) ? { v, i } : m), { v: 0, i: 0 });
+          if (Math.abs(worst.v) > tol.radius) {
+            const i = worst.i;
+            const uniform = new Set(dr.x).size === 1;
+            const prop = uniform ? 'border-radius' : `border-${names[i]}-radius`;
+            const elliptical = Math.abs(br.x[i] - br.y[i]) > 0.5;
+            const shown = elliptical ? `${fmtPx(br.x[i])} × ${fmtPx(br.y[i])}` : fmtPx(br.x[i]);
+            add({ ...base, kind: 'radius', property: 'radius', severity: sev('radius', Math.abs(worst.v)), expected: dr.x[i], actual: elliptical ? `${Math.round(br.x[i] * 10) / 10} × ${Math.round(br.y[i] * 10) / 10}` : br.x[i], delta: Math.round(worst.v * 10) / 10, unit: 'px', message: `${label(d)} corner radius ${shown}${elliptical ? ' (elliptical)' : ''}, design ${fmtPx(dr.x[i])}`, fix: `${prop}: ${fmtPx(dr.x[i])}` });
+          }
         }
       }
       if (!d.divider) {
@@ -464,8 +506,16 @@ export function compare(designDoc, buildDoc, options = {}) {
   for (const d of unmatchedDesign) {
     add({ designId: d.id, buildId: null, kind: 'missing', property: 'presence', severity: 'blocking', expected: label(d), actual: 'not found', boxes: { design: d.box, build: null }, message: `${label(d)} is in the design but not in the build`, fix: `Add ${d.kind === 'text' ? `the text “${d.text}”` : `the ${d.kind}`} shown in the design.` });
   }
+  // Extras are identified by what they are, not by their selector (which uses :nth-of-type and shifts when
+  // something is inserted earlier): their text, or tag and size. Identical extras are numbered in page order,
+  // so accepting one doesn't accept its duplicates. (v4.2)
+  const seenExtra = new Map();
   for (const b of unmatchedBuild) {
-    add({ designId: null, buildId: b.id, kind: 'extra', property: 'presence', severity: 'noticeable', expected: 'not in design', actual: label(b), boxes: { design: null, build: shift(b.box, al.dx, al.dy) }, message: `${label(b)} is in the build but not in the design`, fix: 'Remove it, or add it to the design if it is intended.' });
+    const ref = stableBuildRef(b);
+    const n = (seenExtra.get(ref) || 0) + 1;
+    seenExtra.set(ref, n);
+    const what = b.kind === 'text' ? label(b) : `${b.ref?.tag || b.kind} ${Math.round(b.box.w)}×${Math.round(b.box.h)}`;
+    add({ designId: null, buildId: b.id, kind: 'extra', property: 'presence', severity: 'noticeable', expected: 'not in design', actual: n > 1 ? `${what} (#${n})` : what, extraRef: n > 1 ? `${ref}#${n}` : ref, boxes: { design: null, build: shift(b.box, al.dx, al.dy) }, message: `${label(b)} is in the build but not in the design`, fix: 'Remove it, or add it to the design if it is intended.' });
   }
 
   // ---- Positions for elements that no relation covers ----
@@ -567,14 +617,22 @@ function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
   const ONLY_V = new Set(['height', 'line-height', 'line-count']);
   const ONLY_H = new Set(['width', 'letter-spacing']);
   const sameAxisChange = (relType, prop) => (H_REL.has(relType) ? !ONLY_V.has(prop) : !ONLY_H.has(prop));
-  // How much an element's box changed on one axis (design box vs matched build box). null = not measurable.
+  // How much an element's box grew (+) or shrank (-) on one axis (design box vs matched build box).
+  // null = not measurable.
   const grewBy = (x, horizontal) => {
     const bd = x.boxes?.design;
     const bb = x.boxes?.build;
     if (!bd || !bb || Array.isArray(bd) || Array.isArray(bb)) return null;
-    return Math.abs(horizontal ? bb.w - bd.w : bb.h - bd.h);
+    return horizontal ? bb.w - bd.w : bb.h - bd.h;
   };
   const slack = Math.max(1, tol.spacing ?? 1);
+  // Can a change of size (or of a gap inside a group) of `cause` px explain a spacing change of `delta` px?
+  // Distances to an edge or a neighbour (insets, alignments to an edge, gaps) can only shrink when things grow,
+  // and by no more than they grew; a centre offset moves by at most half. (v4.2: before, the direction was
+  // ignored, so a 30px taller line "explained" 30px more padding below it.)
+  const CENTRE = new Set(['align-cx', 'align-cy', 'center-x']);
+  const explainsBy = (relType, delta, cause) =>
+    CENTRE.has(relType) ? Math.abs(delta) <= Math.abs(cause) / 2 + slack : delta * cause < 0 && Math.abs(delta) <= Math.abs(cause) + slack;
   // 1. Relations whose measured edge moved because an element changed size or went missing are consequences.
   for (const d of devs) {
     if (d.kind !== 'spacing' || !d.relation) continue;
@@ -614,7 +672,7 @@ function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
       if (g == null) measurable = false;
       else growth += g;
     }
-    if (cause && measurable && Math.abs(d.delta) <= growth + slack) d.consequenceOf = cause.signature;
+    if (cause && measurable && typeof d.delta === 'number' && explainsBy(d.relation.type, d.delta, growth)) d.consequenceOf = cause.signature;
   }
   // 2. A relation about a whole group is explained by a relation inside that group (e.g. a right-aligned
   //    button group moves because the gap between its buttons changed).
@@ -622,6 +680,9 @@ function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
   spacing.sort((a, b) => a.relation.involved.length - b.relation.involved.length);
   for (const d of spacing) {
     if (d.consequenceOf) continue;
+    // As in step 1: in a flow layout a group growing pushes its neighbour along, so the gap between them is
+    // its own cause (except where the frame spreads free space). (22 Dec review: step 2 ignored this.)
+    if ((d.relation.type === 'gap-v' || d.relation.type === 'gap-h') && d.relation.justify !== 'space-between') continue;
     const set = new Set(d.relation.involved);
     const horizontal = H_REL.has(d.relation.type);
     // Only spacing *between* members can move a group (v4: an item-to-edge alignment inside the group is not a cause).
@@ -636,8 +697,9 @@ function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
         x.relation.involved.length < set.size &&
         x.relation.involved.every((id) => set.has(id)),
     );
-    const moved = causes.reduce((a, x) => a + Math.abs(x.delta || 0), 0);
-    if (causes.length && Math.abs(d.delta) <= moved + slack) d.consequenceOf = causes[0].signature;
+    // Wider gaps inside a group make the group bigger, exactly like a size change. (v4.2: signed, see above.)
+    const grown = causes.reduce((a, x) => a + (x.delta || 0), 0);
+    if (causes.length && typeof d.delta === 'number' && explainsBy(d.relation.type, d.delta, grown)) d.consequenceOf = causes[0].signature;
   }
   // 2b. The same offset on several items of one frame (e.g. every child 4px off the card's left edge) has one
   //     cause, the frame's padding: the first such relation is reported, the rest point to it. (v4)
@@ -667,8 +729,8 @@ function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
     if (d.kind !== 'size' || !d.designId || d.consequenceOf) continue;
     const inside = descendants(d.designId);
     const axisV = d.axis === 'y';
-    const explains = (x) => {
-      if (x === d || x.consequenceOf) return false;
+    const insideChange = (x) => {
+      if (x === d) return false;
       if (x.kind === 'spacing' && x.relation) {
         const t = x.relation.type;
         const sameAxis = axisV ? ['gap-v', 'inset-top', 'inset-bottom'].includes(t) : ['gap-h', 'inset-left', 'inset-right'].includes(t);
@@ -681,9 +743,25 @@ function markConsequences(devs, design, tol = DEFAULT_TOLERANCES) {
       if (x.designId && inside.has(x.designId)) return ['missing', 'size', 'wrap', 'font'].includes(x.kind);
       return false;
     };
+    const explains = (x) => !x.consequenceOf && insideChange(x);
     // Prefer the most direct cause: a missing element, then spacing, then a child's size, wrapping, type. (v4)
     const rank = (x) => ['missing', 'spacing', 'size', 'wrap', 'font'].indexOf(x.kind);
-    const cause = devs.filter(explains).sort((a, b) => rank(a) - rank(b))[0];
-    if (cause) d.consequenceOf = cause.signature;
+    const found = devs.filter(explains);
+    const cause = found.slice().sort((a, b) => rank(a) - rank(b))[0];
+    // v4.2: the container can't have changed by much more than everything inside it changed on that axis (a
+    // missing element counts as any amount). Before, any small change inside covered the container's own size
+    // mistake, say a button made 20px taller behind a 2px line-height change of its label. Side effects inside
+    // count too (several equal gaps are filed under the first one), except the ones that follow from this
+    // container's own size (insets of centred content). Up to twice the measured total is allowed, because
+    // not every change inside is measured (sub-tolerance gaps, line boxes): the benchmark's inbox list grows
+    // 2px more than its two measured gaps.
+    const budget = devs.filter((x) => insideChange(x) && x.consequenceOf !== d.signature).reduce((a, x) => {
+      if (x.kind === 'missing') return Infinity;
+      if (x.kind === 'spacing') return a + Math.abs(x.delta || 0);
+      const g = grewBy(x, !axisV);
+      return g == null ? Infinity : a + Math.abs(g);
+    }, 0);
+    const own = typeof d.delta === 'number' ? Math.abs(d.delta) : grewBy(d, !axisV) == null ? 0 : Math.abs(grewBy(d, !axisV));
+    if (cause && own <= 2 * budget + slack) d.consequenceOf = cause.signature;
   }
 }

@@ -66,14 +66,25 @@ export function captureInPage(opts = {}) {
   function applyTransform(text, t) {
     if (t === 'uppercase') return text.toUpperCase();
     if (t === 'lowercase') return text.toLowerCase();
-    if (t === 'capitalize') return text.replace(/(^|\s)(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+    if (t === 'capitalize') {
+      // Same rule as capitalizeLikeCss in src/core/normalize-figma.js (this script runs in the page, so it
+      // can't import it); test/regressions.test.js checks both against Chromium's own rendering.
+      const chars = [...text];
+      const word = (c) => c != null && /[\p{L}\p{N}\p{M}_]/u.test(c);
+      const mid = (c) => c === "'" || c === '\u2019' || c === '\u2018' || c === '\u00b7';
+      const digraph = { 'ǆ': 'ǅ', 'Ǆ': 'ǅ', 'ǉ': 'ǈ', 'Ǉ': 'ǈ', 'ǌ': 'ǋ', 'Ǌ': 'ǋ', 'ǳ': 'ǲ', 'Ǳ': 'ǲ' };
+      const title = (c) => digraph[c] || (c.toUpperCase().length === c.length ? c.toUpperCase() : c);
+      return chars.map((c, i) => (!/\p{L}/u.test(c) || word(chars[i - 1]) || (mid(chars[i - 1]) && word(chars[i - 2])) ? c : title(c))).join('');
+    }
     return text;
   }
-  // A corner radius as a length: percentages resolve against the box (CSS radius % of width/height; the
-  // smaller one is used for a circular corner). Oversized radii are scaled down in the comparison. (v4.2)
-  function radiusPx(v, w, h) {
-    const t = String(v || '0').trim().split(/\s+/)[0];
-    return t.endsWith('%') ? (parseFloat(t) / 100) * Math.min(w, h) : px(t);
+  // A corner's horizontal and vertical radius in px. CSS resolves a percentage against the width for the
+  // horizontal radius and the height for the vertical one, so 50% on a wide box draws elliptical corners.
+  // Oversized radii are scaled down in the comparison, as browsers do. (v4.2)
+  function radiusXY(v, w, h) {
+    const [hx, vy = hx] = String(v || '0').trim().split(/\s+/);
+    const len = (t, size) => (t.endsWith('%') ? (parseFloat(t) / 100) * size : px(t));
+    return [len(hx, w), len(vy, h)];
   }
 
   function rectOf(r) {
@@ -174,11 +185,14 @@ export function captureInPage(opts = {}) {
     }
     const r = el.getBoundingClientRect();
     // Visually hidden on purpose (screen-reader-only text, skip links parked off the page): not part of what
-    // people see, so not part of the comparison. (v4.2)
-    const clipsContent = cs.overflow !== 'visible' || (cs.clip && cs.clip !== 'auto') || (cs.clipPath && cs.clipPath !== 'none');
-    if (r.width <= 1 && r.height <= 1 && clipsContent) return;
-    if (cs.clip === 'rect(0px, 0px, 0px, 0px)' || /^inset\(50%/.test(cs.clipPath || '')) return;
-    if (r.right + sx <= 0 || r.bottom + sy <= 0) return;
+    // people see, so not part of the comparison. Only for elements that make a box: a display:contents
+    // wrapper has an empty rect but its children are on the page. (v4.2)
+    if (cs.display !== 'contents' && (r.width > 0 || r.height > 0)) {
+      const clipsContent = cs.overflow !== 'visible' || (cs.clip && cs.clip !== 'auto') || (cs.clipPath && cs.clipPath !== 'none');
+      if (r.width <= 1 && r.height <= 1 && clipsContent) return;
+      if (cs.clip === 'rect(0px, 0px, 0px, 0px)' || /^inset\(50%/.test(cs.clipPath || '')) return;
+      if (r.right + sx <= 0 || r.bottom + sy <= 0) return;
+    }
     const tag = el.tagName;
     const selector = selectorOf(el);
     const base = { id: `b:${nextId++}`, tag: tag.toLowerCase(), selector };
@@ -198,12 +212,14 @@ export function captureInPage(opts = {}) {
       color: color(cs[`border${s}Color`]),
     }));
     const visibleSides = sides.filter((s) => s.width > 0 && s.color);
-    const radius = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((k) => radiusPx(cs[`border${k}Radius`], r.width, r.height));
+    const corners = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((k) => radiusXY(cs[`border${k}Radius`], r.width, r.height));
+    const radius = corners.map((c) => c[0]);
+    const radiusY = corners.some((c) => Math.abs(c[0] - c[1]) > 0.01) ? corners.map((c) => c[1]) : null;
 
     if (r.width > 0 && r.height > 0) {
       if (bgImage && !bg && !gradient) {
         out.push({ ...base, kind: 'graphic', box });
-      } else if (!bg && visibleSides.length === 1) {
+      } else if (!bg && !gradient && visibleSides.length === 1) {
         const s = visibleSides[0];
         const b = { ...box };
         if (s.side === 'top') b.h = s.width;
@@ -227,6 +243,7 @@ export function captureInPage(opts = {}) {
           stroke: visibleSides.length ? { color: { ...visibleSides[0].color, a: visibleSides[0].color.a * op }, width: Math.max(...visibleSides.map((s) => s.width)), uniform, sides: visibleSides.map((s) => s.side) } : null,
           ...(gradient ? { gradient: true } : {}),
           radius,
+          ...(radiusY ? { radiusY } : {}),
           padding: { t: px(cs.paddingTop), r: px(cs.paddingRight), b: px(cs.paddingBottom), l: px(cs.paddingLeft) },
           gap: cs.display.includes('flex') || cs.display.includes('grid') ? { row: px(cs.rowGap), column: px(cs.columnGap) } : null,
         });
