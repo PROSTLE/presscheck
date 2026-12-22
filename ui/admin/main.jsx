@@ -24,7 +24,7 @@ const TOLERANCE_LABELS = {
 const SECTIONS = [
   ['setup', 'Setup', 'terminal'],
   ['rules', 'Rules', 'lock'],
-  ['lab', 'Tamper lab', 'wand'],
+  ['lab', 'Tamper lab', 'target'],
   ['evidence', 'Evidence', 'shield'],
 ];
 

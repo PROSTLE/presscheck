@@ -32,13 +32,13 @@ People used to catch this by squinting at two windows side by side. That doesn't
 
 ```mermaid
 flowchart LR
-    A["🎨 Figma frame<br/>linked on the work item"] --> E
-    B["🤖 Agent or developer<br/>builds the screen"] --> C["📸 presscheck capture<br/>real Chromium render"]
-    C -->|signed push| E["📏 Press Check engine<br/>measures every element"]
+    A["Figma frame<br/>linked on the work item"] --> E
+    B["Agent or developer<br/>builds the screen"] --> C["presscheck capture<br/>real Chromium render"]
+    C -->|signed push| E["Press Check engine<br/>measures every element"]
     E --> P["Jira issue panel<br/>score + findings"]
     E --> G{"Anything blocking?"}
-    G -->|yes| L["🔒 Done is locked"]
-    G -->|no| D["✅ Ready for Done"]
+    G -->|yes| L["Done is locked"]
+    G -->|no| D["Ready for Done"]
     L --> R["Agent reads the fix list<br/>via Rovo / MCP"]
     R --> B
     L --> H["…or a person accepts it<br/>with a written reason"]

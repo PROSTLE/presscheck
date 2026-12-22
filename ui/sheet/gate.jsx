@@ -91,9 +91,9 @@ export function Gate({ data, reload, activity }) {
           <ol className="col gap10 small" style={{ margin: 0, padding: 0, listStyle: 'none', gap: 10 }}>
             <Step done={!!lastAgent} text="Reads the findings" />
             <Step done={false} text="Fixes the CSS and pushes" />
-            <Step done={false} text="Done unlocks by itself" />
+            <Step done={false} text={data.gateActive ? 'Done unlocks by itself' : 'Turns ready by itself'} />
           </ol>
-          <span className="grow" />
+          <pre className="prompt-peek grow" aria-label="Agent prompt">{agentPrompt(data.issueKey)}</pre>
           <CopyButton text={agentPrompt(data.issueKey)} label="Copy agent prompt" done="Prompt copied" className="btn primary" />
         </section>
         <section className="soft col gap12 grow" style={{ padding: 20, flexBasis: 300 }}>

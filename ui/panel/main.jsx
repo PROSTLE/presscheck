@@ -141,7 +141,7 @@ function Panel() {
             </button>
             {state.sample && (
               <button type="button" className="btn subtle" onClick={() => open({ view: 'lab', screen: state.sample.name }, 'max', reload)}>
-                <Icon name="wand" size={15} /> Try to break it
+                <Icon name="target" size={15} /> Try to break it
               </button>
             )}
             <span className="grow" />
@@ -185,7 +185,7 @@ function EmptyState({ issueKey, sample }) {
       <div className="row gap8 wrap">
         <CopyButton text={cmd} label="Copy" />
         <button type="button" className="btn sm subtle" onClick={() => open({ view: 'lab', screen: sample?.name || 'sign-in' }, 'max')}>
-          <Icon name="wand" size={14} /> Try it on a sample
+          <Icon name="target" size={14} /> Try it on a sample
         </button>
       </div>
     </div>
