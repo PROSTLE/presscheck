@@ -106,7 +106,7 @@ resolver.define(
   safe(async ({ context, payload }) => {
     const key = issueFrom(context, payload);
     await assertCanEdit(key);
-    return service().unaccept({ issueKey: key, signature: payload.signature, accountId: context.accountId });
+    return service().unaccept({ issueKey: key, signature: payload.signature, accountId: context.accountId, checkId: typeof payload.checkId === 'string' ? payload.checkId : undefined });
   }),
 );
 resolver.define(

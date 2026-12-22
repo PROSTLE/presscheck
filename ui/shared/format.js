@@ -9,6 +9,8 @@ const PROP = {
   'letter-spacing': 'letter spacing',
   'font-family': 'typeface',
   'font-style': 'font style',
+  'page-background': 'page background',
+  'border-sides': 'border sides',
   color: 'text colour',
   background: 'fill colour',
   'divider-color': 'divider colour',
@@ -51,8 +53,11 @@ export function aspectOf(d) {
 
 export const titleOf = (d) => `${subjectOf(d)} · ${aspectOf(d).toLowerCase()}`;
 
-/** True when a finding's values are colours. */
-export const isColour = (d) => typeof d.expected === 'string' && /^#[0-9a-f]{6}/i.test(d.expected);
+const HEX = /^#[0-9a-f]{6}/i;
+/** True when a finding's values are colours. One side may be a gradient or have no paint ("transparent"). */
+export const isColour = (d) => [d.expected, d.actual].every((v) => typeof v === 'string' && (HEX.test(v) || v === 'gradient' || v === 'transparent')) && [d.expected, d.actual].some((v) => HEX.test(v));
+/** CSS for a colour swatch; a gradient is shown as a generic gradient. */
+export const swatch = (v) => (v === 'gradient' ? 'linear-gradient(135deg, #85b8ff, #6e5dc6)' : v);
 
 export const kindLabel = (k) => ({ spacing: 'Spacing', font: 'Type', color: 'Colour', size: 'Size', radius: 'Radius', stroke: 'Border', text: 'Text', wrap: 'Wrapping', missing: 'Missing', extra: 'Extra', position: 'Position' })[k] || cap(k);
 
@@ -73,6 +78,7 @@ export function deltaOf(d) {
 export function valueOf(v, unit) {
   if (v == null) return '—';
   if (typeof v === 'number') return `${num(v)}${unit === 'px' ? 'px' : ''}`;
+  if (unit === 'px' && /^\d[\d.]* × \d/.test(String(v))) return `${v}px`; // an elliptical corner, "46.5 × 12"
   return String(v);
 }
 

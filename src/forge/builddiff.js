@@ -45,11 +45,16 @@ function sides(p) {
   if (v[0] === v[2] && v[1] === v[3]) return `${v[0]}px ${v[1]}px`;
   return v.map((x) => `${x}px`).join(' ');
 }
-function radius(r) {
+function radius(r, ry) {
   if (!r) return null;
-  const v = r.map(round);
-  return v.every((x) => x === v[0]) ? `${v[0]}px` : v.map((x) => `${x}px`).join(' ');
+  const one = (a) => {
+    const v = a.map(round);
+    return v.every((x) => x === v[0]) ? `${v[0]}px` : v.map((x) => `${x}px`).join(' ');
+  };
+  // Elliptical corners in CSS shorthand: horizontal radii / vertical radii.
+  return ry && ry.some((y, i) => Math.abs(y - r[i]) > 0.01) ? `${one(r)} / ${one(ry)}` : one(r);
 }
+const SIDES = ['top', 'right', 'bottom', 'left'];
 
 /** CSS-like property values of one captured element. */
 export function describe(e) {
@@ -57,10 +62,13 @@ export function describe(e) {
   p.width = pxs(e.box.w);
   p.height = pxs(e.box.h);
   if (e.kind === 'box') {
-    p.background = colour(e.fill);
-    if (e.stroke) p.border = `${round(e.stroke.width)}px ${colour(e.stroke.color)}`;
-    else p.border = 'none';
-    if (e.radius) p['border-radius'] = radius(e.radius);
+    p.background = e.gradient ? 'gradient' : colour(e.fill);
+    if (e.stroke) {
+      p.border = `${round(e.stroke.width)}px ${colour(e.stroke.color)}`;
+      const sides = Array.isArray(e.stroke.sides) ? e.stroke.sides : e.stroke.uniform === false ? null : SIDES;
+      if (sides) p['border-sides'] = sides.length >= 4 ? 'all' : SIDES.filter((s) => sides.includes(s)).join(' ');
+    } else p.border = 'none';
+    if (e.radius) p['border-radius'] = radius(e.radius, e.radiusY);
     if (e.padding) p.padding = sides(e.padding);
     if (e.gap) p.gap = e.gap.row === e.gap.column ? pxs(e.gap.row) : `${pxs(e.gap.row)} ${pxs(e.gap.column)}`;
   }

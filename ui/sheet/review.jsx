@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { call, copyText, useImage } from '../shared/api.js';
 import { Icon, Glyph, Values, FindingRow, Kbd, useToast, Spinner } from '../shared/components.jsx';
-import { subjectOf, aspectOf, valueOf, isColour, ago, fixParts } from '../shared/format.js';
+import { subjectOf, aspectOf, valueOf, isColour, swatch, ago, fixParts } from '../shared/format.js';
 import { redlines, arithmetic, focusRect, toNative, list, splitBoxes, fitAspect } from '../shared/measure.js';
 import { Stage, FrameImage, Boxes, Redline, Swipe, useSize } from '../shared/stage.jsx';
 
@@ -274,7 +274,7 @@ function Inspector({ d, n, total, data, devs, accepting, setAccepting, onMove, o
   const undo = async () => {
     setBusy(true);
     try {
-      await call('unaccept', { issueKey: data.issueKey, signature: d.signature });
+      await call('unaccept', { issueKey: data.issueKey, signature: d.signature, checkId: data.check.id });
       toast('Acceptance removed', 'undo');
       await reload();
     } finally {
@@ -289,8 +289,8 @@ function Inspector({ d, n, total, data, devs, accepting, setAccepting, onMove, o
   const value = (v, side) => {
     if (isColour(d)) return (
       <>
-        <span className="swatch" style={{ background: v, width: 22, height: 22, borderRadius: 6 }} />
-        <span style={{ fontSize: 16 }}>{v}</span>
+        <span className="swatch" style={{ background: swatch(v), width: 22, height: 22, borderRadius: 6 }} />
+        <span style={{ fontSize: 16 }}>{v === 'gradient' ? 'Gradient' : v}</span>
       </>
     );
     if (d.kind === 'missing') return side === 'design' ? 'Present' : 'Missing';

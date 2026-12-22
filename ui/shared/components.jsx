@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 import { Icon, Logo } from './icons.jsx';
 import { copyText } from './api.js';
-import { subjectOf, aspectOf, isColour, fidelityTone, ago } from './format.js';
+import { subjectOf, aspectOf, isColour, swatch, fidelityTone, ago } from './format.js';
 
 export { Icon, Logo };
 
@@ -33,8 +33,8 @@ export function Glyph({ d, sm }) {
     return (
       <span className={`glyph${sm ? ' sm' : ''}`} style={{ overflow: 'visible', background: 'none', padding: 0 }}>
         <span style={{ width: '100%', height: '100%', borderRadius: 'inherit', overflow: 'hidden', display: 'flex', boxShadow: 'inset 0 0 0 1px #091e4226' }} title={`Figma ${d.expected} · Build ${d.actual}`}>
-          <i style={{ flex: 1, background: d.expected }} />
-          <i style={{ flex: 1, background: d.actual }} />
+          <i style={{ flex: 1, background: swatch(d.expected) }} />
+          <i style={{ flex: 1, background: swatch(d.actual) }} />
         </span>
         <span className={`sev ${sev}`} />
       </span>
@@ -59,9 +59,9 @@ export function Values({ d, big }) {
   if (isColour(d))
     return (
       <span className="vals" title={`Figma ${d.expected} · Build ${d.actual}`}>
-        <span className="swatch" style={{ background: d.expected }} />
+        <span className="swatch" style={{ background: swatch(d.expected) }} />
         <span className="arrow">→</span>
-        <span className="swatch" style={{ background: d.actual }} />
+        <span className="swatch" style={{ background: swatch(d.actual) }} />
       </span>
     );
   if (typeof d.expected === 'number' && typeof d.actual === 'number') {
@@ -72,6 +72,21 @@ export function Values({ d, big }) {
         <span className="arrow">→</span>
         <span className={`to${warn ? ' warn' : ''}`}>
           {short1(d.actual)}
+          {unit && <span className="unit">{unit}</span>}
+        </span>
+      </span>
+    );
+  }
+  // Short word values (font style, border sides, typeface, an elliptical radius): show them as they are.
+  const word = (v) => (typeof v === 'number' ? short1(v) : typeof v === 'string' && v.length <= 18 ? v : null);
+  if (word(d.expected) != null && word(d.actual) != null) {
+    const unit = d.unit === 'px' ? 'px' : '';
+    return (
+      <span className="vals" style={big ? { fontSize: 15 } : undefined}>
+        <span>{word(d.expected)}</span>
+        <span className="arrow">→</span>
+        <span className={`to${warn ? ' warn' : ''}`}>
+          {word(d.actual)}
           {unit && <span className="unit">{unit}</span>}
         </span>
       </span>

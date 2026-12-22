@@ -588,23 +588,28 @@ export function createService(deps) {
       if (checkId && !rec) throw new UserError('That build is no longer in this work item’s history.');
       const dev = rec?.result.deviations.find((d) => d.signature === signature);
       if (!dev) throw new UserError(checkId ? 'That deviation is not on that build.' : 'That deviation is not on the latest check.');
+      // The gate is decided on the latest build, so compare against that, not the build that was reviewed.
+      const wasBlocked = checkId ? (await latest(issueKey))?.gate.blocked : rec.gate.blocked;
       const entry = { signature, reason: reason.trim().slice(0, 500), scope, issueKey, accountId: accountId || null, at: iso() };
       await store.set(`accept:${scope === 'issue' ? issueKey : 'global'}:${approvalId(rec, dev)}`, entry);
       await logActivity(issueKey, { type: 'accept', checkId: rec.id, property: dev.property, message: dev.message, reason: entry.reason, scope, accountId: entry.accountId, via: via || 'panel' });
-      await noteGateChange(issueKey, rec.gate.blocked);
+      await noteGateChange(issueKey, wasBlocked);
       return entry;
     },
 
-    async unaccept({ issueKey, signature, accountId }) {
-      const rec = await latest(issueKey);
+    async unaccept({ issueKey, signature, accountId, checkId }) {
+      // Like accept: the approval for the values on the build the person is looking at.
+      const rec = await latest(issueKey, checkId || undefined);
+      if (checkId && !rec) throw new UserError('That build is no longer in this work item’s history.');
       const dev = rec?.result.deviations.find((d) => d.signature === signature);
-      if (!dev?.acceptance) throw new UserError('That approval is not on the latest check.');
+      if (!dev?.acceptance) throw new UserError(checkId ? 'That approval is not on that build.' : 'That approval is not on the latest check.');
+      const wasBlocked = checkId ? (await latest(issueKey))?.gate.blocked : rec.gate.blocked;
       // A shared ("always") approval can be removed from any work item it applies to: removing it only makes
       // the gate stricter, and otherwise it could get stuck once the original work item was fixed.
       const shared = dev.acceptance.scope === 'always';
       await store.del(`accept:${shared ? 'global' : issueKey}:${approvalId(rec, dev)}`);
       await logActivity(issueKey, { type: 'unaccept', checkId: rec?.id || null, property: dev?.property || null, message: dev?.message || null, accountId: accountId || null, shared, madeOn: dev.acceptance.issueKey || null });
-      if (rec) await noteGateChange(issueKey, rec.gate.blocked);
+      await noteGateChange(issueKey, wasBlocked);
       return true;
     },
 
@@ -687,7 +692,7 @@ export function createService(deps) {
         figmaPath: e.ref?.path,
         box: e.box,
         ...(e.kind === 'text' ? { text: e.text, font: e.font, color: e.color ? toHex(e.color) : null, align: e.align } : {}),
-        ...(e.kind === 'box' ? { fill: e.fill ? toHex(e.fill) : null, radius: e.radius, stroke: e.stroke ? { width: e.stroke.width, color: toHex(e.stroke.color) } : null, padding: e.padding } : {}),
+        ...(e.kind === 'box' ? { fill: e.fill ? toHex(e.fill) : null, ...(e.gradient ? { gradient: true } : {}), radius: e.radius, stroke: e.stroke ? { width: e.stroke.width, color: toHex(e.stroke.color), sides: e.stroke.sides || ['top', 'right', 'bottom', 'left'] } : null, padding: e.padding } : {}),
       });
       if (deviationId) {
         const d = rec.result.deviations.find((x) => x.id === deviationId);
