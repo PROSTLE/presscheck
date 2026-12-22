@@ -113,6 +113,6 @@ The code map, all results and the design choices are in [`docs/DETAILS.md`](docs
 
 ## Licence
 
-MIT. The Inter font is under the SIL Open Font Licence. Press Check is an independent project and isn't affiliated with Figma or Atlassian.
+MIT. See also the [privacy page](PRIVACY.md). The Inter font is under the SIL Open Font Licence. Press Check is an independent project and isn't affiliated with Figma or Atlassian.
 
 <sub>Built for Codegeist 2026 by Harshit Aryan (<a href="https://github.com/PROSTLE">@PROSTLE</a>), with Claude Code as a coding assistant and reviewer.</sub>
