@@ -263,6 +263,7 @@ test('Figma links: design/file/proto/branch URLs, node ids in every spelling, du
     'https://www.figma.com/proto/ZyXwVuTsRqPoNmLk/Flow',
     'https://www.figma.com/design/AbCdEfGhIjKlMnOp/branch/BrAnChKeY12345/Sign-in?node-id=5-6',
     'https://example.com/figma.com/design/NotAFigmaLink99',
+    'https://www.figma.com/board/BoArDkEy123456/Brainstorm https://www.figma.com/slides/SlIdEkEy123456/Deck',
   ].join(' ');
   const links = figmaLinksIn(text);
   assert.deepEqual(links.map((l) => [l.fileKey, l.mainKey, l.nodeId]), [

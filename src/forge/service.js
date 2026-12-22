@@ -25,9 +25,10 @@ function approvalId(rec, d) {
   return createHash('sha256').update(JSON.stringify([design, d.signature, d.expected, d.actual, d.severity])).digest('hex');
 }
 
-// Figma links on a work item (description, environment, remote links). Branch URLs use the branch key,
+// Figma design links on a work item (description, environment, remote links); FigJam boards, Slides and
+// Make links are not designs and are ignored. Branch URLs use the branch key,
 // which is also what the Figma API (and so the CLI) uses as the file key for a branch.
-const FIGMA_URL_RE = /https?:\/\/(?:www\.)?figma\.com\/(?:file|design|proto|board)\/([0-9A-Za-z]{10,128})(?:\/[^\s"'<>\\?#]*)?(?:\?[^\s"'<>\\#]*)?/g;
+const FIGMA_URL_RE = /https?:\/\/(?:www\.)?figma\.com\/(?:file|design|proto)\/([0-9A-Za-z]{10,128})(?:\/[^\s"'<>\\?#]*)?(?:\?[^\s"'<>\\#]*)?/g;
 export const normNodeId = (v) => (v ? String(v).replace(/%3A/gi, ':').replace(/^(\d+)-(\d+)$/, '$1:$2') : null);
 export function figmaLinksIn(text) {
   const out = [];
