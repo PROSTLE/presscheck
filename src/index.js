@@ -3,7 +3,7 @@ import resolverModule from '@forge/resolver';
 import api, { assumeTrustedRoute, webTrigger } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import { publishGlobal } from '@forge/realtime';
-import { createService, UserError } from './forge/service.js';
+import { createService, UserError, actionIssueKey } from './forge/service.js';
 import { loadSamples, applyFixedBuild, labData, labScreens } from './forge/samples.js';
 
 const WEBTRIGGER_KEY = 'presscheck-ingest';
@@ -98,7 +98,7 @@ resolver.define(
   safe(async ({ context, payload }) => {
     const key = issueFrom(context, payload);
     await assertCanEdit(key);
-    return service().accept({ issueKey: key, signature: payload.signature, reason: payload.reason, scope: payload.scope, accountId: context.accountId });
+    return service().accept({ issueKey: key, signature: payload.signature, reason: payload.reason, scope: payload.scope, accountId: context.accountId, checkId: typeof payload.checkId === 'string' ? payload.checkId : undefined });
   }),
 );
 resolver.define(
@@ -171,9 +171,12 @@ export async function validate(payload) {
   return service().validate(payload);
 }
 
-// Rovo actions and MCP tools. Identity comes from context, never from model-provided inputs.
+// Rovo actions and MCP tools. Who is asking comes from the platform context, never from model-written input.
+// Which work item: the one named in the action's required issueKey input wins over the work item the chat
+// happens to be open on (before, "accept dev-1 on PC-2" asked from PC-1 changed PC-1). Access is checked as
+// the user either way.
 async function actionIssue(payload) {
-  const key = payload?.context?.jira?.issueKey || payload?.issueKey;
+  const key = actionIssueKey(payload);
   await assertCanView(key);
   return key;
 }

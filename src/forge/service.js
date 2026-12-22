@@ -14,6 +14,16 @@ const MAX_ACTIVITY = 60;
 const SECRET_KEY = 'webtrigger-secret';
 const ISSUE_KEY_RE = /^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,8}$/;
 
+/**
+ * Which work item a Rovo action or MCP tool call is about: the issueKey input when it is a valid key (a
+ * required input, so it is the work item the request is about), otherwise the work item the chat is open on.
+ * Who is asking always comes from the platform context; the caller checks access as that person.
+ */
+export function actionIssueKey(payload) {
+  const input = typeof payload?.issueKey === 'string' ? payload.issueKey.trim().toUpperCase() : '';
+  return ISSUE_KEY_RE.test(input) ? input : payload?.context?.jira?.issueKey;
+}
+
 export class UserError extends Error {}
 export { LockBusyError };
 
@@ -119,7 +129,7 @@ export function createService(deps) {
     return withIssueLock(issueKey, async () => {
       const idx = await issueIndex(issueKey);
       const next = mutate(idx) || idx;
-      await store.set(`issue:${issueKey}`, next);
+      await writeIndex(issueKey, next);
       return next;
     });
   }
@@ -130,24 +140,37 @@ export function createService(deps) {
     return { tolerances: { ...DEFAULT_TOLERANCES }, gate: 'blocking', noCheck: 'figma', ...(await store.get('config')) };
   }
 
+  // The index holds a summary of each of the last 20 checks, which can outgrow one KVS value (240 KiB) on
+  // pages with hundreds of findings, so it is stored chunked like results. A plain value from before is
+  // still read. (Before, pushes failed for good once the index passed the limit.)
+  async function readIndexValue(issueKey) {
+    const v = await store.get(`issue:${issueKey}`);
+    if (v && typeof v.chunks === 'number' && !Array.isArray(v.checks)) return store.getBig(`issue:${issueKey}`);
+    return v || null;
+  }
+  const writeIndex = (issueKey, idx) => store.putBig(`issue:${issueKey}`, idx);
+
   async function issueIndex(issueKey) {
-    const idx = (await store.get(`issue:${issueKey}`)) || { issueKey, checks: [], sample: null };
+    const idx = (await readIndexValue(issueKey)) || { issueKey, checks: [], sample: null };
     idx.summaries = idx.summaries || {};
     idx.seq = idx.seq || idx.checks.length;
     return idx;
   }
 
-  async function acceptancesFor(issueKey, signatures, cache) {
-    const out = new Map();
-    for (const sig of signatures) {
-      if (cache?.has(sig)) {
-        if (cache.get(sig)) out.set(sig, cache.get(sig));
-        continue;
-      }
-      const a = (await store.get(`accept:${issueKey}:${sig}`)) || (await store.get(`accept:global:${sig}`));
-      cache?.set(sig, a || null);
-      if (a) out.set(sig, a);
+  async function acceptancesFor(issueKey, signatures, cache = new Map()) {
+    // Read in parallel groups instead of one KVS call after another: a page with hundreds of findings used
+    // to need thousands of sequential reads for one panel load.
+    const todo = [...new Set(signatures)].filter((sig) => !cache.has(sig));
+    for (let i = 0; i < todo.length; i += 16) {
+      await Promise.all(
+        todo.slice(i, i + 16).map(async (sig) => {
+          const [own, shared] = await Promise.all([store.get(`accept:${issueKey}:${sig}`), store.get(`accept:global:${sig}`)]);
+          cache.set(sig, own || shared || null);
+        }),
+      );
     }
+    const out = new Map();
+    for (const sig of signatures) if (cache.get(sig)) out.set(sig, cache.get(sig));
     return out;
   }
 
@@ -290,10 +313,11 @@ export function createService(deps) {
           delete idx.summaries[old];
           for (const k of [`check:${old}`, `inputs:${old}`, `img:${old}:build`, `img:${old}:design`]) await store.delBig(k);
         }
-        await store.set(`issue:${issueKey}`, idx);
+        await writeIndex(issueKey, idx);
       });
     } catch (e) {
-      for (const k of own) await store.delBig(k).catch(() => {});
+      // Nothing points at this check's values unless the index was written, so remove them all.
+      for (const k of [...own, `check:${id}`]) await store.delBig(k).catch(() => {});
       throw e;
     }
     const roots = result.deviations.filter((d) => !d.consequenceOf);
@@ -396,6 +420,7 @@ export function createService(deps) {
     runCheck,
     latest,
     updateIndex,
+    getIndex: issueIndex,
 
     // ---------- Web trigger ----------
     async ingest(event) {
@@ -554,12 +579,15 @@ export function createService(deps) {
       return ((await store.get(`activity:${issueKey}`)) || []).slice().reverse();
     },
 
-    async accept({ issueKey, signature, reason, scope, accountId, via }) {
+    async accept({ issueKey, signature, reason, scope, accountId, via, checkId }) {
       if (!reason || reason.trim().length < 3) throw new UserError('Give a reason for accepting this difference.');
       if (!['issue', 'always'].includes(scope)) throw new UserError('Scope must be "issue" or "always".');
-      const rec = await latest(issueKey);
+      // The approval is for the values the person looked at: when the UI says which check that was, use it,
+      // so a newer build with a different value for the same finding isn't approved by accident.
+      const rec = await latest(issueKey, checkId || undefined);
+      if (checkId && !rec) throw new UserError('That build is no longer in this work item’s history.');
       const dev = rec?.result.deviations.find((d) => d.signature === signature);
-      if (!dev) throw new UserError('That deviation is not on the latest check.');
+      if (!dev) throw new UserError(checkId ? 'That deviation is not on that build.' : 'That deviation is not on the latest check.');
       const entry = { signature, reason: reason.trim().slice(0, 500), scope, issueKey, accountId: accountId || null, at: iso() };
       await store.set(`accept:${scope === 'issue' ? issueKey : 'global'}:${approvalId(rec, dev)}`, entry);
       await logActivity(issueKey, { type: 'accept', checkId: rec.id, property: dev.property, message: dev.message, reason: entry.reason, scope, accountId: entry.accountId, via: via || 'panel' });
@@ -571,10 +599,11 @@ export function createService(deps) {
       const rec = await latest(issueKey);
       const dev = rec?.result.deviations.find((d) => d.signature === signature);
       if (!dev?.acceptance) throw new UserError('That approval is not on the latest check.');
-      if (dev.acceptance.issueKey !== issueKey) throw new UserError('Undo this shared approval on the work item where it was made.');
-      const scope = dev.acceptance.scope === 'always' ? 'global' : issueKey;
-      await store.del(`accept:${scope}:${approvalId(rec, dev)}`);
-      await logActivity(issueKey, { type: 'unaccept', checkId: rec?.id || null, property: dev?.property || null, message: dev?.message || null, accountId: accountId || null });
+      // A shared ("always") approval can be removed from any work item it applies to: removing it only makes
+      // the gate stricter, and otherwise it could get stuck once the original work item was fixed.
+      const shared = dev.acceptance.scope === 'always';
+      await store.del(`accept:${shared ? 'global' : issueKey}:${approvalId(rec, dev)}`);
+      await logActivity(issueKey, { type: 'unaccept', checkId: rec?.id || null, property: dev?.property || null, message: dev?.message || null, accountId: accountId || null, shared, madeOn: dev.acceptance.issueKey || null });
       if (rec) await noteGateChange(issueKey, rec.gate.blocked);
       return true;
     },

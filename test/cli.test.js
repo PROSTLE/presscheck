@@ -87,3 +87,10 @@ test('commands handed to users and agents use a runnable CLI source, not an unpu
     assert.doesNotMatch(s, /npx presscheck\b|npm i(nstall)? (-D )?presscheck\b/, f);
   }
 });
+
+test('flag values that start with "--" can be passed as --flag=value', () => {
+  const { flags } = parseArgs(['push', '--issue', 'PC-1', '--note=--fix card padding', '--agent', 'bot']);
+  assert.equal(flags.note, '--fix card padding');
+  assert.equal(flags.agent, 'bot');
+  assert.equal(flags.issue, 'PC-1');
+});

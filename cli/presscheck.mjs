@@ -20,7 +20,11 @@ export function parseArgs(argv) {
   const flags = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith('--')) {
+    if (a.startsWith('--') && a.includes('=')) {
+      // --note=--fix-card-padding: a value that itself starts with "--" (or contains spaces) needs "=".
+      const eq = a.indexOf('=');
+      flags[a.slice(2, eq)] = a.slice(eq + 1);
+    } else if (a.startsWith('--')) {
       const k = a.slice(2);
       const next = argv[i + 1];
       if (next === undefined || next.startsWith('--')) flags[k] = true;

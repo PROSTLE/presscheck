@@ -46,7 +46,7 @@ export async function loadSamples(svc, jira, projectKey) {
 
 /** Stands in for the coding agent's fix: attach the corrected build to a sample work item. */
 export async function applyFixedBuild(svc, issueKey) {
-  const idx = await svc.store.get(`issue:${issueKey}`);
+  const idx = await svc.getIndex(issueKey);
   if (!idx?.sample) throw new UserError('This work item is not a Press Check sample.');
   const s = SAMPLES[idx.sample.name];
   const rec = await svc.runCheck(issueKey, {

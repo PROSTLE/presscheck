@@ -261,7 +261,7 @@ function Inspector({ d, n, total, data, devs, accepting, setAccepting, onMove, o
     setBusy(true);
     setErr(null);
     try {
-      await call('accept', { issueKey: data.issueKey, signature: d.signature, reason, scope });
+      await call('accept', { issueKey: data.issueKey, signature: d.signature, reason, scope, checkId: data.check.id });
       toast('Accepted');
       setAccepting(false);
       await reload();

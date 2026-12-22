@@ -1,16 +1,35 @@
 // What changed between two builds, measured from their captures (not taken from anyone's description of
-// the change). Elements are paired by kind + CSS selector; style properties are compared at the precision
-// the capture records. The Workspace view shows this as a CSS-style diff.
+// the change). Text elements whose tag and text are unique on both sides are paired by that, everything else
+// by kind + CSS selector: selectors use :nth-of-type, so an element inserted earlier would otherwise shift
+// the pairing and report unchanged elements as removed and added. Style properties are compared at the
+// precision the capture records. The Workspace view shows this as a CSS-style diff.
 import { toHex } from '../core/index.js';
 
 const round = (v) => Math.round(v * 2) / 2; // capture boxes are sub-pixel; half-pixel steps are enough
 const pxs = (v) => `${round(v)}px`;
 const colour = (c) => (c ? (c.a < 0.995 ? `${toHex(c)} ${Math.round(c.a * 100)}%` : toHex(c)) : 'none');
 
-function keyed(capture) {
+const textKey = (e) => `${e.tag || ''}|${String(e.text || '').replace(/\s+/g, ' ').trim().toLowerCase()}${e.placeholder ? '|placeholder' : ''}`;
+
+/** Pairs of [before, after] text elements that are unique by tag + text on both sides. */
+function pairTexts(aEls, bEls) {
+  const count = (els) => {
+    const m = new Map();
+    for (const e of els) if (e.kind === 'text' && e.text) m.set(textKey(e), (m.get(textKey(e)) || 0) + 1);
+    return m;
+  };
+  const ca = count(aEls);
+  const cb = count(bEls);
+  const byKey = new Map(bEls.filter((e) => e.kind === 'text' && e.text && cb.get(textKey(e)) === 1).map((e) => [textKey(e), e]));
+  const pairs = [];
+  for (const e of aEls) if (e.kind === 'text' && e.text && ca.get(textKey(e)) === 1 && byKey.has(textKey(e))) pairs.push([e, byKey.get(textKey(e))]);
+  return pairs;
+}
+
+function keyed(elements) {
   const seen = new Map();
   const out = new Map();
-  for (const e of capture?.elements || []) {
+  for (const e of elements) {
     const base = `${e.kind}|${e.selector || e.tag || '?'}${e.placeholder ? '|placeholder' : ''}`;
     const n = seen.get(base) || 0;
     seen.set(base, n + 1);
@@ -48,6 +67,7 @@ export function describe(e) {
   if (e.kind === 'text') {
     p['font-size'] = pxs(e.font.size);
     p['font-weight'] = String(e.font.weight);
+    if (e.font.italic) p['font-style'] = 'italic';
     p['line-height'] = pxs(e.font.lineHeight);
     if (e.font.letterSpacing) p['letter-spacing'] = `${Math.round(e.font.letterSpacing * 100) / 100}px`;
     p.color = colour(e.color);
@@ -69,14 +89,19 @@ function labelOf(e) {
  * Position-only changes are counted in `moved` (they usually follow from a change elsewhere).
  */
 export function buildDiff(beforeCapture, afterCapture) {
-  const a = keyed(beforeCapture);
-  const b = keyed(afterCapture);
+  const aEls = beforeCapture?.elements || [];
+  const bEls = afterCapture?.elements || [];
+  const textPairs = pairTexts(aEls, bEls);
+  const pairedA = new Set(textPairs.map(([x]) => x));
+  const pairedB = new Set(textPairs.map(([, y]) => y));
+  const a = keyed(aEls.filter((e) => !pairedA.has(e)));
+  const b = keyed(bEls.filter((e) => !pairedB.has(e)));
+  const pairs = [...textPairs.map(([x, y]) => [x, y]), ...[...a].map(([k, ea]) => [ea, b.get(k)])];
   const changes = [];
   const moves = [];
   let moved = 0;
   let compared = 0;
-  for (const [k, ea] of a) {
-    const eb = b.get(k);
+  for (const [ea, eb] of pairs) {
     if (!eb) {
       changes.push({ selector: ea.selector, label: labelOf(ea), kind: ea.kind, status: 'removed', props: [] });
       continue;
@@ -98,6 +123,9 @@ export function buildDiff(beforeCapture, afterCapture) {
     }
   }
   for (const [k, eb] of b) if (!a.has(k)) changes.push({ selector: eb.selector, label: labelOf(eb), kind: eb.kind, status: 'added', props: [] });
+  // Keep the capture order of the newer build, so the list reads top to bottom.
+  const order = new Map(bEls.map((e, i) => [e.selector, i]));
+  changes.sort((x, y) => (order.get(x.selector) ?? 1e9) - (order.get(y.selector) ?? 1e9));
     moves.sort((m, n) => Math.abs(n.dy) + Math.abs(n.dx) - (Math.abs(m.dy) + Math.abs(m.dx)));
   return { changes, moved, moves: moves.slice(0, 8), compared };
 }

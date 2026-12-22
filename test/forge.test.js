@@ -142,7 +142,6 @@ test('approvals respect Forge keys, design identity, changed values and the orig
   await svc.accept({issueKey: 'PC-1', signature, scope: 'always', reason: 'Approved 700'});
   const shared = await svc.runCheck('PC-2', input);
   assert.equal(shared.counts.accepted, 1);
-  await assert.rejects(svc.unaccept({issueKey: 'PC-2', signature}), /shared approval/);
   await assert.rejects(svc.unaccept({issueKey: 'PC-3', signature}), /latest check/);
   const other = await svc.runCheck('PC-2', {...input, design: {...design, source: {fileKey: 'two'}}});
   assert.equal(other.counts.accepted, 0);
@@ -150,6 +149,38 @@ test('approvals respect Forge keys, design identity, changed values and the orig
   changed.elements.find(e => e.text === 'Sign in to Atlas').font.weight = 300;
   assert.equal((await svc.runCheck('PC-1', {...input, capture: changed})).counts.accepted, 0);
   assert.deepEqual((await svc.history('PC-1')).map(r => r.accepted), [0, 1]);
+  // A shared approval can be removed from any work item it applies to (it used to get stuck).
+  await svc.runCheck('PC-2', input);
+  await svc.unaccept({ issueKey: 'PC-2', signature });
+  assert.equal((await svc.runCheck('PC-2', input)).counts.accepted, 0);
+  assert.deepEqual((await svc.history('PC-1')).map(r => r.accepted), [0, 0], 'gone for the original work item too');
+});
+
+test('accepting uses the build the person reviewed, not a newer one with another value', async () => {
+  const { svc } = await setup();
+  const first = await svc.runCheck('PC-1', { design, capture: broken() });
+  const reviewed = first.result.deviations.find((d) => d.property === 'font-weight');
+  const newer = broken();
+  newer.elements.find((e) => e.text === 'Sign in to Atlas').font.weight = 800;
+  const second = await svc.runCheck('PC-1', { design, capture: newer });
+  assert.equal(second.result.deviations.find((d) => d.property === 'font-weight').signature, reviewed.signature, 'same finding, new value');
+  await svc.accept({ issueKey: 'PC-1', signature: reviewed.signature, checkId: first.id, scope: 'issue', reason: 'Approved 700 in review' });
+  const now = await svc.latest('PC-1');
+  assert.equal(now.result.deviations.find((d) => d.property === 'font-weight').status, 'open', '800 was never approved');
+});
+
+test('an index with hundreds of findings per build is stored in chunks and pushes keep working', async () => {
+  const kv = memoryKv();
+  const svc = createService({ kv, jira: fakeJira(), now: () => 1_800_000_000_000 });
+  const many = JSON.parse(JSON.stringify(clean));
+  for (const e of many.elements) if (e.kind === 'text') e.font.family = 'Comic Sans MS';
+  for (let i = 0; i < 25; i++) {
+    const c = JSON.parse(JSON.stringify(many));
+    c.elements.find((e) => e.text === 'Sign in to Atlas').font.size = 20 + i;
+    await svc.runCheck('PC-1', { design, capture: c });
+  }
+  assert.equal((await svc.history('PC-1')).length, 20);
+  assert.equal(typeof (await kv.get('issue:PC-1')).chunks, 'number');
 });
 
 test('Rovo/MCP tools: deviation list with fixes, design spec, re-check command', async () => {
@@ -193,7 +224,7 @@ test('admin: config validation and re-check with new tolerances', async () => {
 test('history keeps the last 20 checks and deletes older stored data', async () => {
   const { svc, kv } = await setup();
   for (let i = 0; i < 22; i++) await svc.runCheck('PC-1', { design, capture: clean });
-  const idx = await kv.get('issue:PC-1');
+  const idx = await svc.getIndex('PC-1');
   assert.equal(idx.checks.length, 20);
   const keys = [...kv._map.keys()].filter((k) => k.startsWith('check:') && !k.includes('#'));
   assert.equal(keys.length, 20);
