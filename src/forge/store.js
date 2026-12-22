@@ -12,28 +12,38 @@ export class LockBusyError extends Error {
 } // <= 200 KB even if every character took 4 bytes; KVS allows 240 KiB per value
 
 export function createStore(kv) {
+  // Values bigger than one KVS entry are split into chunks. Each write uses new chunk keys (a version id) and
+  // only then switches the head entry to them, so a write that fails halfway, or a read that runs during a
+  // write, sees the previous value whole instead of a mix. (22 Dec: chunks were overwritten in place.)
+  const chunkKey = (key, meta, i) => (meta.v ? `${key}#${meta.v}.${i}` : `${key}#${i}`);
   async function putBig(key, value) {
     const json = JSON.stringify(value);
     const old = await kv.get(key);
     const n = Math.max(1, Math.ceil(json.length / CHUNK_CHARS));
-    for (let i = 0; i < n; i++) await kv.set(`${key}#${i}`, json.slice(i * CHUNK_CHARS, (i + 1) * CHUNK_CHARS));
-    await kv.set(key, { chunks: n, bytes: json.length });
-    if (old && old.chunks > n) for (let i = n; i < old.chunks; i++) await kv.delete(`${key}#${i}`);
+    const meta = { chunks: n, bytes: json.length, v: [...globalThis.crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, '0')).join('') };
+    for (let i = 0; i < n; i++) await kv.set(chunkKey(key, meta, i), json.slice(i * CHUNK_CHARS, (i + 1) * CHUNK_CHARS));
+    await kv.set(key, meta);
+    if (old?.chunks) for (let i = 0; i < old.chunks; i++) await kv.delete(chunkKey(key, old, i)).catch(() => {});
   }
   async function getBig(key) {
-    const meta = await kv.get(key);
-    if (!meta || !meta.chunks) return null;
-    let json = '';
-    for (let i = 0; i < meta.chunks; i++) {
-      const part = await kv.get(`${key}#${i}`);
-      if (typeof part !== 'string') throw new Error(`Missing chunk ${i} of ${key}`);
-      json += part;
+    for (let attempt = 0; ; attempt++) {
+      const meta = await kv.get(key);
+      if (!meta || !meta.chunks) return null;
+      let json = '';
+      let whole = true;
+      for (let i = 0; i < meta.chunks && whole; i++) {
+        const part = await kv.get(chunkKey(key, meta, i));
+        if (typeof part === 'string') json += part;
+        else whole = false;
+      }
+      if (whole) return JSON.parse(json);
+      // A newer write replaced these chunks while we read them: read the new head.
+      if (attempt >= 2) throw new Error(`Missing chunk of ${key}`);
     }
-    return JSON.parse(json);
   }
   async function delBig(key) {
     const meta = await kv.get(key);
-    if (meta?.chunks) for (let i = 0; i < meta.chunks; i++) await kv.delete(`${key}#${i}`);
+    if (meta?.chunks) for (let i = 0; i < meta.chunks; i++) await kv.delete(chunkKey(key, meta, i));
     await kv.delete(key);
   }
   return {
@@ -63,12 +73,29 @@ export function createStore(kv) {
           await kv.set(key, { token, at: now() }, { keyPolicy: 'FAIL_IF_EXISTS' });
           break;
         } catch {
+          // Held by someone else, or the write failed for another reason (say rate limiting).
           const held = await kv.get(key).catch(() => null);
-          if (!held) continue; // released between our write and our read
-          if (typeof held.at !== 'number' || now() - held.at > staleMs) {
-            await kv.delete(key).catch(() => {});
-            continue;
+          if (held && (typeof held.at !== 'number' || now() - held.at > staleMs)) {
+            // A stale lock: only the caller that wins this lock's takeover marker removes it, and only if it is
+            // still the same lock, so two callers can't both take over and then both hold it. The marker is
+            // per time window, so a caller that wins it and then dies blocks nobody for longer than staleMs.
+            const marker = `${key}#takeover-${String(held.token || 'none').replace(/[^a-zA-Z0-9-]/g, '')}-${Math.floor(now() / staleMs)}`;
+            const won = await kv.set(marker, { token, at: now() }, { keyPolicy: 'FAIL_IF_EXISTS', ttl: { value: 10, unit: 'MINUTES' } }).then(
+              () => true,
+              () => false,
+            );
+            if (won) {
+              const again = await kv.get(key).catch(() => null);
+              if (again && again.token === held.token) {
+                let gone = false;
+                for (let i = 0; i < 3 && !gone; i++) gone = await kv.delete(key).then(() => true, () => false);
+                // Couldn't remove it: give the marker back so the next try can (22 Dec review).
+                if (!gone) await kv.delete(marker).catch(() => {});
+              }
+              continue;
+            }
           }
+          // Every other retry waits and counts against waitMs, so a failing store can't spin. (22 Dec.)
           if (now() - start > waitMs) throw new LockBusyError(name);
           await sleep(Math.min(400, 40 * 2 ** Math.min(attempt, 4)) + (rnd() % 40));
         }
