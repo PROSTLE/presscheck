@@ -2,7 +2,7 @@
 export const ENGINE = {
  "label": "v4.2",
  "prereg": "docs/CHANGE-v4.2.md",
- "hash": "300329320d98a9e3da00ba67fb5013605caf3ce6ecd5d6a97e3120cff7ce5efe",
+ "hash": "d53edd06e372a25067824798a5c50e6dd5d0a5927bcb27581e24ae7b7530e6c5",
  "files": [
   {
    "file": "src/core/color.js",
@@ -10,7 +10,7 @@ export const ENGINE = {
   },
   {
    "file": "src/core/compare.js",
-   "sha256": "45bac9a9fc5923176dde1708051865110a36839277f17a441fd2f53afc004287"
+   "sha256": "988f70d8e79b35f710c889bf97795824bb18fb3fc2f34d774b3988b338c2b348"
   },
   {
    "file": "src/core/hungarian.js",
@@ -26,11 +26,11 @@ export const ENGINE = {
   },
   {
    "file": "src/core/normalize-figma.js",
-   "sha256": "4ac4a43aad6982ab2e8916f550f10e953c50c7a12e7e21f68e5e35ddb2abe3a8"
+   "sha256": "e587912962c4ce51d0f6acbb2227a1d65acb380b4266994b3f828831c804ec7b"
   },
   {
    "file": "src/core/relations.js",
-   "sha256": "665630da6f27df087ba782a202c481d1913bb3ec55e0dea6f0adcead2e39d4e9"
+   "sha256": "68cbee287d16e93ce69ff444b4ad299079ca396e8cd2f453141fbdbb59934ab0"
   },
   {
    "file": "src/core/structure.js",
@@ -38,7 +38,7 @@ export const ENGINE = {
   },
   {
    "file": "cli/capture-script.js",
-   "sha256": "8d5733d6f9092dcad1ef54764aa5a3725dd4d26e8133dbbb867ab752e9426cf3"
+   "sha256": "b12143dc5bc90ef4807256d545297d0822e339873583a856c59a4baf6ed4b5b5"
   }
  ]
 };

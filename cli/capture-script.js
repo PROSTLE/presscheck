@@ -191,7 +191,13 @@ export function captureInPage(opts = {}) {
       const clipsContent = cs.overflow !== 'visible' || (cs.clip && cs.clip !== 'auto') || (cs.clipPath && cs.clipPath !== 'none');
       if (r.width <= 1 && r.height <= 1 && clipsContent) return;
       if (cs.clip === 'rect(0px, 0px, 0px, 0px)' || /^inset\(50%/.test(cs.clipPath || '')) return;
-      if (r.right + sx <= 0 || r.bottom + sy <= 0) return;
+      // Off the page: skip this element, but still look at its children, which can be placed on the page. An
+      // element with no area is not "off the page": the body of an app shell is 0px high when everything in it
+      // is position:fixed or absolute, and the whole screen sits inside it.
+      if (r.width > 0 && r.height > 0 && (r.right + sx <= 0 || r.bottom + sy <= 0)) {
+        for (const child of el.children) walk(child, op, insideText);
+        return;
+      }
     }
     const tag = el.tagName;
     const selector = selectorOf(el);

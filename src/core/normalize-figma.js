@@ -94,6 +94,9 @@ export function normalizeFigma(input, { nodeId } = {}) {
       justify: node.primaryAxisAlignItems === 'SPACE_BETWEEN' ? 'space-between' : AXIS[node.primaryAxisAlignItems] || 'start',
       // AUTO = the frame hugs its children along the main axis, so its far-end padding is a designed value.
       hugsMain: node.primaryAxisSizingMode ? node.primaryAxisSizingMode === 'AUTO' : undefined,
+      // Does the frame's width follow its content? (Sizing modes omitted by the REST API mean AUTO = hug.) (v4.2)
+      hugsWidth: node.layoutSizingHorizontal ? node.layoutSizingHorizontal === 'HUG' : node.layoutMode === 'HORIZONTAL' ? node.primaryAxisSizingMode !== 'FIXED' : node.layoutMode === 'VERTICAL' ? node.counterAxisSizingMode !== 'FIXED' : false,
+      width: node.absoluteBoundingBox?.width ?? null,
       padding: { t: node.paddingTop ?? 0, r: node.paddingRight ?? 0, b: node.paddingBottom ?? 0, l: node.paddingLeft ?? 0 },
       elementId: elementId || null,
       children: isLeaf ? [] : (node.children || []).filter((c) => c.visible !== false && (c.opacity ?? 1) > 0.001).map((c) => c.id),
@@ -152,7 +155,7 @@ export function normalizeFigma(input, { nodeId } = {}) {
       const imageFill = firstVisible(node.fills, 'IMAGE');
       const solid = firstVisible(node.fills, 'SOLID');
       const strokePaint = firstVisible(node.strokes, 'SOLID');
-      const strokeWeight = node.strokeWeight ?? 0;
+      const strokeWeight = node.strokeWeight ?? 1; // Figma's REST schema: omitted means the default, 1. (v4.2)
       const box = rel(bb);
       if (node.type === 'LINE' && strokePaint) {
         const w = strokeWeight || 1;
@@ -183,11 +186,12 @@ export function normalizeFigma(input, { nodeId } = {}) {
         const isw = node.individualStrokeWeights;
         let stroke = null;
         let dividerSide = null;
-        if (strokePaint && strokeWeight > 0) {
+        if (strokePaint && (isw || strokeWeight > 0)) {
           const color = fromFigma(strokePaint.color, (strokePaint.opacity ?? 1) * op);
           if (isw) {
             const sides = ['top', 'right', 'bottom', 'left'].filter((s) => (isw[s] ?? 0) > 0);
-            if (sides.length === 4) stroke = { color, width: isw.top, sides };
+            if (sides.length === 4) stroke = { color, width: Math.max(...sides.map((s) => isw[s])), sides }; // like the build side: the widest
+            else if (sides.length === 0) stroke = null;
             else if (sides.length === 1 && !fill && !gradient) dividerSide = { side: sides[0], width: isw[sides[0]], color };
             else stroke = { color, width: Math.max(...sides.map((s) => isw[s])), sides };
           } else stroke = { color, width: strokeWeight, sides: ['top', 'right', 'bottom', 'left'] };

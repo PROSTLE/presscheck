@@ -169,6 +169,57 @@ function frameGeom(rel, get) {
   };
 }
 
+/** The most a row may shift by text rendering alone. The largest difference measured on real Figma text is 2.3px. */
+export const TEXT_RENDERING_LIMIT = 3;
+/** Below half a pixel in total the text was drawn at the same width; what is left is number rounding. */
+const TEXT_RENDERING_MIN = 0.5;
+
+/**
+ * How far a horizontal measurement moves only because Figma and the browser draw the same text at slightly
+ * different widths (Figma rounds hugging text to whole pixels, and the font engines differ by 1-2px). It
+ * matters where a fixed-width row shares out its leftover space: that space is the row minus its content, so
+ * it changes by exactly what the text did.
+ *
+ * textDrift(id) -> build width minus design width for a text with the same words and font on both sides, else
+ * null. The result is worked out from those differences and the frames' declared sizing only, never from
+ * measured box sizes, so a box built too wide is not mistaken for text. Returns 0 when the rule does not
+ * apply, or the row's total is under half a pixel or over TEXT_RENDERING_LIMIT. (v4.2)
+ */
+export function textRenderingShift(rel, design, textDrift) {
+  const { tree } = design;
+  const limit = (v) => (Math.abs(v) >= TEXT_RENDERING_MIN && Math.abs(v) <= TEXT_RENDERING_LIMIT ? v : 0);
+  // Signed change of a layer's width caused by the text inside it.
+  const growth = (figmaId) => {
+    const t = tree[figmaId];
+    if (!t) return 0;
+    if (t.elementId) {
+      const own = textDrift(t.elementId);
+      if (own != null) return own;
+    }
+    if (!t.hugsWidth || !t.children?.length) return 0; // a fixed or filling frame keeps its width
+    if (t.layout === 'H') return t.children.reduce((a, c) => a + growth(c), 0);
+    if (t.layout !== 'V') return 0;
+    const widths = t.children.map((c) => ({ w: tree[c]?.width ?? 0, g: growth(c) }));
+    return Math.max(...widths.map((x) => x.w + x.g)) - Math.max(...widths.map((x) => x.w));
+  };
+  // An unpainted fixed-width row that packs its content to the end (or centre): its left edge moves.
+  if (rel.type === 'pos-x' || rel.type === 'align-left') {
+    const t = rel.a.type === 'group' ? tree[rel.a.figmaId] : null;
+    if (!t || t.layout !== 'H' || t.hugsWidth || !['end', 'center'].includes(t.justify)) return 0;
+    const free = -t.children.reduce((a, c) => a + growth(c), 0);
+    return t.justify === 'end' ? limit(free) : limit(free) / 2;
+  }
+  const F = tree[rel.frame.figmaId];
+  if (!F || F.layout !== 'H' || F.hugsWidth) return 0;
+  const free = -F.children.reduce((a, c) => a + growth(c), 0);
+  const j = F.justify;
+  let shift = 0;
+  if (rel.type === 'gap-h' && j === 'space-between' && rel.items.length > 1) shift = free / (rel.items.length - 1);
+  if (rel.type === 'inset-left') shift = j === 'end' ? free : j === 'center' ? free / 2 : 0;
+  if (rel.type === 'inset-right') shift = j === 'center' ? free / 2 : 0;
+  return limit(free) === 0 ? 0 : shift;
+}
+
 /** Measure a relation on one side; null when it cannot be measured. */
 export function measureTree(rel, get) {
   const A = itemGeom(rel.a, get);

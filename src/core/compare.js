@@ -2,7 +2,7 @@
 import { colorDistance, over, toHex } from './color.js';
 import { matchWithThreshold } from './hungarian.js';
 import { area, bottom, centerX, centerY, designRelations, dropInvisible, edges, iou, measure, right } from './structure.js';
-import { treeRelations, measureTree, itemGeom, RELATION_LABEL, CSS_HINT } from './relations.js';
+import { treeRelations, measureTree, itemGeom, textRenderingShift, TEXT_RENDERING_LIMIT, RELATION_LABEL, CSS_HINT } from './relations.js';
 
 export const DEFAULT_TOLERANCES = {
   spacing: 1, // px, a relation must differ by more than this
@@ -420,6 +420,25 @@ export function compare(designDoc, buildDoc, options = {}) {
   const getB = (id) => map.get(id);
   const firstId = (item) => (!item ? null : item.type === 'el' ? item.id : item.members[0]);
   const membersOf = (item) => (!item ? [] : item.type === 'el' ? [item.id] : item.members);
+  // Width difference of a one-line text drawn with the same words and font on both sides: font rendering, not
+  // a mistake. Limited to 1px of rounding plus 5% of the width, at most TEXT_RENDERING_LIMIT; beyond that something
+  // else is going on (word-spacing, a fallback font). (v4.2)
+  const textDrift = (id) => {
+    const d = getD(id);
+    const b = getB(id);
+    if (!d || !b || d.kind !== 'text' || b.kind !== 'text' || !d.hug || norm(d.text) !== norm(b.text)) return null;
+    const f = d.font || {};
+    const g = b.font || {};
+    const same =
+      String(f.family || '').toLowerCase() === String(g.family || '').toLowerCase() &&
+      Math.abs((f.size ?? 0) - (g.size ?? 0)) < 0.01 &&
+      f.weight === g.weight &&
+      !!f.italic === !!g.italic &&
+      Math.abs((f.letterSpacing || 0) - (g.letterSpacing || 0)) < 0.05;
+    if (!same || (b.lines ?? 1) > 1) return null;
+    const dw = b.box.w - d.box.w;
+    return Math.abs(dw) <= Math.min(TEXT_RENDERING_LIMIT, 1 + 0.05 * d.box.w) ? dw : null;
+  };
   const measuredRelations = [];
   for (const rel of rels) {
     const dv = measureFn(rel, getD);
@@ -428,6 +447,7 @@ export function compare(designDoc, buildDoc, options = {}) {
     measuredRelations.push(rel);
     const delta = bv - dv;
     if (Math.abs(delta) <= tol.spacing) continue;
+    if (useTree && Math.abs(delta - textRenderingShift(rel, designDoc, textDrift)) <= tol.spacing) continue;
     let involved;
     let ownerId;
     let containerId;

@@ -325,3 +325,91 @@ test('Rovo actions act on the work item named in the request, else the one the c
   assert.equal(actionIssueKey({ context: ctx }), 'PC-1');
   assert.equal(actionIssueKey({ issueKey: 'PC-0', context: ctx }), 'PC-1');
 });
+
+// ---- Layouts measured by Figma itself (bench/figma-real, 22 Dec): six samples and one screen with a component
+// instance, a group, a one-sided border, a gradient, opacity, Title Case and percentage letter spacing. ----
+const REAL = ['sign-in', 'pricing', 'settings', 'checkout', 'inbox', 'profile', 'overview'];
+const real = (name) => readJson(`bench/figma-real/${name}.figma.json`);
+async function runReal(name, css = '') {
+  const figma = real(name);
+  const { width, height } = Object.values(figma.nodes)[0].document.absoluteBoundingBox;
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  try {
+    await page.goto(`${srv.origin}/screens/${name}.html`, { waitUntil: 'networkidle' });
+    return check(figma, (await capturePage(page, { width, height, css, screenshot: false })).capture);
+  } finally {
+    await page.close();
+  }
+}
+
+test('real Figma layouts: matching builds have no findings, although Figma draws text at other widths', async (t) => {
+  if (skip) return t.skip(skip);
+  for (const name of REAL) {
+    const r = await runReal(name);
+    assert.deepEqual(r.deviations.map((d) => d.message), [], name);
+    assert.equal(r.fidelity, 100, name);
+  }
+});
+
+test('real Figma layouts: a real spacing mistake in the same rows is still reported', async (t) => {
+  if (skip) return t.skip(skip);
+  // Each row shares out leftover space, so each is a place where text rendering is allowed for.
+  const cases = [
+    ['settings', '.actions{padding-right:4px !important}', 'pos-x'],
+    ['profile', '.stats{padding-left:32px !important}', 'gap-h'],
+    ['overview', '.head span:first-child{margin-left:4px}', 'gap-h'],
+  ];
+  for (const [name, css, property] of cases) {
+    const r = await runReal(name, css);
+    assert.ok(r.deviations.some((d) => d.property === property), `${name}: ${r.deviations.map((d) => d.message).join('; ') || 'nothing reported'}`);
+  }
+});
+
+test('text rendering is not an excuse when the words or the font differ', async (t) => {
+  if (skip) return t.skip(skip);
+  const r = await runReal('checkout', '.row span:last-child, .line span:last-child{font-weight:700 !important}');
+  assert.ok(roots(r).some((d) => d.property === 'font-weight'), 'the weight is the finding');
+});
+
+test('a stroke with no strokeWeight uses the REST default of 1', () => {
+  const doc = (extra) => ({ id: '1:1', type: 'FRAME', name: 'R', absoluteBoundingBox: { x: 0, y: 0, width: 300, height: 200 }, fills: [], children: [{ id: '1:2', type: 'FRAME', name: 'Box', absoluteBoundingBox: { x: 10, y: 10, width: 100, height: 40 }, fills: [], strokes: [{ type: 'SOLID', color: { r: 0, g: 0, b: 0, a: 1 } }], children: [], ...extra }] });
+  const box = (extra) => normalizeFigma(doc(extra)).elements.find((e) => e.id === 'd:1:2');
+  assert.equal(box({}).stroke.width, 1);
+  assert.equal(box({ strokeWeight: 0 })?.stroke ?? null, null);
+  const line = normalizeFigma(doc({ individualStrokeWeights: { top: 0, right: 0, bottom: 2, left: 0 } })).elements.find((e) => e.divider);
+  assert.equal(line.box.h, 2);
+});
+
+test('an app shell whose body is 0px high is captured in full', async (t) => {
+  if (skip) return t.skip(skip);
+  const r = await run('sign-in', { css: 'body{margin:0}.page{position:fixed;inset:0;overflow:auto}' });
+  assert.deepEqual(r.deviations.map((d) => d.message), []);
+  // Children of an off-page parent can still be on the page.
+  const c = await capture('sign-in', { html: () => document.body.insertAdjacentHTML('beforeend', '<div style="position:absolute;left:-500px;top:0;width:100px;height:20px"><p style="position:fixed;left:20px;top:20px">On the page</p></div>') });
+  assert.ok(c.elements.some((e) => e.text === 'On the page'));
+});
+
+test('text rendering never excuses a box, a font or word spacing that is really different', async (t) => {
+  if (skip) return t.skip(skip);
+  // Two hugging buttons each built 2px too wide: not text.
+  const wide = await runReal('settings', '.actions button{padding-left:18px !important;padding-right:18px !important}');
+  assert.ok(roots(wide).length > 0, 'wider buttons are reported');
+  // Word spacing makes the same words 9px wider.
+  const spaced = await runReal('settings', '.row-desc{word-spacing:1.5px}');
+  assert.ok(spaced.deviations.some((d) => d.property === 'gap-h'), 'the gap it eats is reported');
+});
+
+test('rounding dust is not text rendering: a gap just over the tolerance is still reported', async (t) => {
+  if (skip) return t.skip(skip);
+  // The text widths agree to 0.02px here; the two gaps really shrink by 1.009px each.
+  const r = await run('profile', { css: '.stats{padding-left:26px !important}' });
+  assert.ok(r.deviations.some((d) => d.property === 'gap-h' && d.actual === 72 && d.expected === 73));
+});
+
+test('borders with four unequal sides are compared by their widest side on both sides', async (t) => {
+  if (skip) return t.skip(skip);
+  const css = '.card{border-bottom-width:3px !important;padding-bottom:29px !important}';
+  const patch = (doc) => walk(doc, (n) => { if (n.name === 'Card') n.individualStrokeWeights = { top: 1, right: 1, bottom: 3, left: 1 }; });
+  assert.equal((await run('sign-in', { css, patch })).deviations.length, 0);
+  assert.ok((await run('sign-in', { patch })).deviations.some((d) => /border/i.test(d.message)), 'a missing thick side is reported');
+});
