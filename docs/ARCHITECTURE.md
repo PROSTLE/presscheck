@@ -8,7 +8,7 @@
  presscheck push  (signed)                  │
                                             ├─ jira:issuePanel   fidelity, gate, top 4, actions
  coding agent ◄── rovo:mcp tools ◄──────────┤─ press sheet modal side-by-side / overlay / boxes
- (Claude Code, Cursor, …)                   ├─ jira:workflowValidator  blocks Done while blocking diffs are open
+ (Claude Code, Cursor, …)                   ├─ jira:workflowValidator  blocks Done: open blocking diffs, wrong design, or no check
                                             ├─ rovo:agent + 4 actions  "what's off on PC-12?"
                                             └─ jira:adminPage    secret, tolerances, sample project
 ```
@@ -31,7 +31,7 @@
    - Texts: text similarity + anchor distance.
    - Boxes and graphics: IoU on slightly grown boxes, centre distance, area ratio and fill colour.
    - Pairs above a cost threshold stay unmatched, and are reported as missing or extra.
-6. **Diff properties.** Text content, font family/size/weight, line-height, letter-spacing, colour (CIEDE2000, checked against colour-science), size, background, radius, border, line count.
+6. **Diff properties.** Text content, font family/size/weight/style (italic, since v4.2), line-height, letter-spacing, colour (CIEDE2000, checked against colour-science), size, background, radius, border, line count.
 7. **Measure spacing as relations** (`relations.js`), derived from the Figma layout tree:
    - gaps between consecutive items;
    - insets from painted frames;
@@ -53,13 +53,16 @@
 
 - `service.js` holds all app logic and takes its storage and Jira client as arguments, so `test/forge.test.js` runs it for real against an in-memory KVS and a fake Jira.
 - **Storage:** KVS, with values over 200 KB split into chunks (results, inputs, images). It keeps the last 20 checks per work item; older data is deleted.
+- **Locks:** a work item's index and activity list are read-modify-write values, so updates run under a lock: a KVS key written with `keyPolicy: FAIL_IF_EXISTS` that records when it was taken (no TTL, because Forge removes expired keys lazily). Waiters back off; after 20 s a push answers 503 `busy` and the CLI retries with a fresh signature. A lock older than 60 s (longer than a Forge function runs) is taken over.
+- **Design link:** on every push the service reads Figma links from the work item's description, environment and remote links (`figmaLinksIn`), and compares them with the pushed design's file key and node (`designLinkStatus`): `matches`, `other-frame` (same file, another node: reported only), `mismatch` or `unverified` (both block Done), `unlinked`, `no-source`, `sample`. A sample counts only when the app itself attached it.
+- **Gate:** blocked when blocking findings are open or the design link blocks. For a work item with no result the validator follows the admin rule `noCheck` (`figma` by default: block only if the item links a Figma design). Each validator run records `gate-seen:<project>`, and the UI says "Done locked" only when that is recent; otherwise "Not ready for Done".
 - **Web trigger:**
   - HMAC-SHA256 over `timestamp.nonce.body`;
   - a 5-minute clock window;
   - the nonce claimed atomically with `keyPolicy: FAIL_IF_EXISTS` and a 15-minute TTL;
   - static responses only (needed for Runs on Atlassian).
 - **Permissions:** every resolver checks the signed-in user's access to the work item (`asUser`) before reading app storage. Editing actions need `EDIT_ISSUES`; admin actions need `ADMINISTER` and the admin module.
-- **Rovo actions** take the work item from `context` when present, never from model-written identity. Accepting a deviation is an `UPDATE` action, so Rovo asks the person to confirm.
+- **Rovo actions** act on the work item named in their required `issueKey` input when it is a valid key, otherwise on the work item the chat is open on (`actionIssueKey` in `src/forge/service.js`); before 22 Dec the chat's own work item won, so "accept dev-1 on PC-2" asked from PC-1 changed PC-1. Who is asking always comes from the platform context, never from model-written input, and access is checked as that person. Accepting a deviation is an `UPDATE` action, so Rovo asks the person to confirm.
 
 ## Live views and proof (added with the UI)
 - **Realtime:** every stored check, agent tool call, acceptance and gate change appends to `activity:<KEY>` and publishes `{type, checkId, at}` on `presscheck-<KEY>` (`publishGlobal`; a web trigger has no UI context). The UI re-reads through permission-checked resolvers and falls back to polling (`ui/shared/api.js`).

@@ -1,4 +1,4 @@
-# Verified vs not verified (12 Dec 2026, after the UI build)
+# Verified vs not verified (updated 22 Dec 2026)
 
 ## Verified, with evidence
 | Claim | Evidence |
@@ -24,6 +24,20 @@
 | The measured build diff names the real CSS changes of the sample's first build | `test/live.test.js` |
 | Realtime events carry no work-item data (only type, check id, time) | `test/live.test.js` |
 | Proof view numbers equal the evidence files | `test/benchmark-summary.test.js` |
+| The Forge backend bundles with the Forge CLI's own webpack config and every handler loads (an earlier version crashed on startup there while the Node tests passed) | `npm run check:forge-bundle` (Forge CLI 16.2.0, run on Linux and on Windows) |
+| Two pushes for the same work item at the same moment get different build numbers and both stay in history; a push that can't get the lock answers 503 and leaves nothing behind; a stale lock is taken over | `test/forge.test.js` (the first test fails on the code before the fix) |
+| Approvals use valid Forge storage keys and apply only to the same design and values, and to the build the person reviewed; a shared approval can be undone from any work item it applies to (removing it only makes the gate stricter), and the activity log records where it was made | `test/forge.test.js` |
+| Spacing fix suggestions fix the finding in the real page: 7 of 8 on the samples (the old suggestion: 0 of 8) | `docs/evidence/fix-suggestions.txt`, `bench/fix-suggestions.mjs` |
+| Italic is compared (engine v4.2): 110 of 110 text elements on the six screens | `test/engine.test.js`; `docs/evidence/italic-check.txt` (real pages) |
+| Engine v4.2 lost no detections and adds no false findings (post-hoc, 375 counted cases, 6 planted radius changes that render identically listed separately) | `docs/evidence/benchmark-v4.2.txt` (same misses, false findings and wrong values as v4) |
+| Every problem reproduced in the 22 Dec bug hunt is fixed: side effects can't be bigger than their cause, gaps explain spacing only on their own axis, container sizes are explained only by spacing inside them, page background, rendered radii, border sides, gradients, text-transform, hidden text, Title Case, negative padding, empty designs, stable approvals for extra elements, the build diff, and Rovo acting on the named work item | `test/regressions.test.js` (15 tests, real Chromium where the problem is in the page; each fails on the v4.1 code), `docs/CHANGE-v4.2.md` |
+| Three simultaneous mistakes: 180 of 180 with engine v4.2 (post-hoc: the v4 miss was fixed after it was found) | `docs/evidence/lab-mystery-v4.2.txt` |
+| The pushed design must be the Figma file linked on the work item; another file, or no Figma source while the item links one, blocks Done; a "sample" flag in a pushed design is ignored | `test/forge.test.js` (link parsing, all statuses, validator message) |
+| Work items with no result follow the admin rule (block if the item links Figma, always, never) | `test/forge.test.js` |
+| The panel says "Done locked" only after the validator has run in the project | `test/forge.test.js`, `test/ui.test.js` (the local Jira page's "Move to Done" runs the real validator) |
+| Filled password fields are not stored; tall pages are captured in full | `test/ui.test.js` |
+| The CLI runs from GitHub with `npx github:PROSTLE/presscheck` and through npm's bin link | `test/cli.test.js`; run from GitHub on 22 Dec |
+| The tests pass on Windows as well as Linux (LF line endings are forced so the engine fingerprint matches) | `npm run verify` on Windows 11, Node 24.22.3 |
 
 ## Not verified yet
 | Item | Why / how to close it |
@@ -33,7 +47,7 @@
 | Tamper lab inside Forge's CSP | The lab uses a same-origin `srcdoc` frame with the sample's `<style>` blocks (manifest adds `content.styles: unsafe-inline`) and loads `capture-runner.js` from the app's own origin. Confirm on first deploy. |
 | Agent "via" label (Rovo vs MCP) | Guessed from the payload shape (`context.jira` present = Rovo). Stored, not shown in the UI. |
 | Dark theme on a real site | Uses Atlassian tokens via `view.theme.enable()`; checked locally with built-in dark fallbacks only. |
-| `"type": "module"` in package.json with the Forge bundler | Expected to work; confirm on the first `forge deploy`. |
+| `"type": "module"` in package.json with the Forge bundler | The local bundle check passes; the real deploy is still the final test. |
 | Real Figma files | Sample designs come from our own auto-layout model in Figma REST format. Export 2–3 real frames (`presscheck figma`, needs FIGMA_TOKEN) and run `presscheck check` against real builds. |
 | Rovo agent answer quality | Run the conversation starters by hand on a site and record transcripts. |
 | A coding agent fixing over MCP (the video climax) | Needs the deployed app with MCP enabled, plus Claude Code or Cursor connected. |
@@ -41,3 +55,7 @@
 | Marketplace listing (bonus prize) | Needs a partner account; not started. |
 | Name "Press Check" free on the Marketplace | Not checked. |
 | Capture of mixed inline styles in one text block | Known limitation: compared as one text. |
+| Figma links added by other apps | Press Check reads the description, environment and remote links. Whether a given Figma integration stores its link there (rather than only in its own panel) is not verified. |
+| Locks on real Forge storage | Written to the documented `keyPolicy: 'FAIL_IF_EXISTS'`; tested only on the in-memory store. |
+| `api.asUser()` inside Rovo actions and MCP tool calls | The docs don't say either way; confirm on the deployed app (accept-deviation checks edit permission with it). |
+| `app.rovo` metadata (required for `rovo:mcp` from 5 Jan 2027) | The current `@forge/manifest` schema (13.11.0, and 13.11.1-next.2) rejects it, so it can't be added yet. |

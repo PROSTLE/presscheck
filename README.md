@@ -69,6 +69,8 @@ Each push slides in as it happens (Forge Realtime), so you can watch a build go 
 
 A Jira workflow validator stops the move to Done while blocking differences are open. That leaves two honest ways forward: let the agent fix it, or have a person accept the difference with a reason. The reason is kept with who wrote it and when.
 
+The gate also checks that the build was measured against the right design. The pushed Figma file has to be the one linked on the work item (in its description or a remote link); another file blocks Done, and accepting differences doesn't clear that. A work item that links a Figma design but has no Press Check result can't go to Done either (admins can change that rule). The panel only says "Done locked" once the validator has actually run in that project; before that it says "Not ready for Done", because without the workflow rule nothing is locked.
+
 ### 5. Try to break it
 <img src="docs/screenshots/08-tamper-lab.png" width="860" alt="Lab: the sample pricing page rendered live, with three planted mistakes revealed and all three caught">
 
@@ -77,7 +79,7 @@ The Lab renders a sample page live in your own browser. Click anything and chang
 ### 6. Layers and Proof
 <p>
   <img src="docs/screenshots/06-design-tree.png" width="425" alt="Layers view: the Figma layer tree with status dots and auto layout padding and gaps drawn on the frame">
-  <img src="docs/screenshots/07-proof.png" width="425" alt="Proof view: 96.8% caught on unseen screens, 57.1% for pixel diff, 179 of 180 caught three at a time, and an identical result when re-run in the browser">
+  <img src="docs/screenshots/07-proof.png" width="425" alt="Proof view: 96.8% caught on unseen screens, 57.1% for pixel diff, 180 of 180 caught three at a time, and an identical result when re-run in the browser">
 </p>
 
 **Layers** shows the Figma tree the way Press Check read it, with auto layout drawn on the frame. **Proof** shows the headline numbers, and **Run it here** re-runs the check in your browser on the exact same inputs. You get an identical result, down to the fingerprint.
@@ -112,19 +114,25 @@ Some of the choices that make it trustworthy:
 
 ## Does it actually work? The numbers
 
-We tried to make this hard to fool ourselves about. Before the main test, the engine's file hashes were written into [`docs/PREREG.md`](docs/PREREG.md) and the test screens were written after that, so the engine never saw them. Then we planted mistakes into real Chromium renders and counted. (The git history was created later in one batch, so git timestamps don't prove that order; the hashes in the file are the record, and the latest capture changes are recorded in [`docs/CAPTURE-v4.1.md`](docs/CAPTURE-v4.1.md).)
+We tried to make this hard to fool ourselves about. Before the main test, the engine's file hashes were written into [`docs/PREREG.md`](docs/PREREG.md) and the test screens were written after that, so the engine never saw them. Then we planted mistakes into real Chromium renders and counted. (The git history was created later in one batch, so git timestamps don't prove that order; the hashes in the file are the record. Later changes are recorded the same way in [`docs/CAPTURE-v4.1.md`](docs/CAPTURE-v4.1.md) and [`docs/CHANGE-v4.2.md`](docs/CHANGE-v4.2.md).)
 
 | Test | Planted mistakes | Press Check caught | Pixel diff vs the design image |
 |---|---|---|---|
 | **Pre-registered, unseen screens** | 126 | **96.8%** (95% CI 92–99%) | 57.1% |
 | Fresh screen, written after the next freeze | 71 | **100%** (95–100%) | 23.9% |
-| Three mistakes at once, live in the browser (development screens, after the fix in engine v4) | 180 | **179** (99.4%) | n/a |
+| Current engine (v4.2), all six screens, one mistake at a time (post-hoc: every screen had been seen) | 375 | **100%** | 38.4% |
+| Three mistakes at once, live in the browser (development screens, post-hoc: v4.2 fixed the one miss of the earlier run) | 180 | **180** (v4: 179) | n/a |
+
+Six of the 381 planted changes turned out to be invisible: a corner radius bigger than half the element draws exactly like half of it, so an 8px dot with a 6, 8 or 12px radius looks like the design. Three of them are in the pre-registered set. Engine v1 compared the written value and counted them as caught; the current engine compares what's drawn and doesn't report them, so they're listed and not counted. Without them, v1's result is 119 of 123 (96.7%) and the fresh screen is 68 of 68.
 
 Pixel diff against an approved earlier build does better (83.3% and 78.9%), but it needs a build that already matches and still can't say what changed or by how much. Every miss is listed with the exact planted change in [`docs/evidence/`](docs/evidence). The maths is cross-checked against independent libraries: CIEDE2000 against colour-science, and the element matching against SciPy.
+
+Before submitting we ran a bug hunt over the whole codebase. Every problem it reproduced is fixed and has a test in [`test/regressions.test.js`](test/regressions.test.js) that fails on the earlier code; [`docs/CHANGE-v4.2.md`](docs/CHANGE-v4.2.md) lists the engine changes.
 
 What we haven't proven yet, said plainly:
 - The sample designs are Figma-format files made by our own generator, not exports from a designer's real file.
 - Everything was measured in Chromium.
+- Figma links are read from the work item's description, environment and remote links. A design attached only through another app's own panel isn't seen, and the check compares the Figma file and frame IDs, not the design's content.
 - The automated tests run the Forge parts against local stand-ins (storage, realtime, Jira calls). MCP access for outside agents is a Forge Preview feature, off until a site admin turns it on.
 - Text with mixed inline styles in one block is compared as one text.
 
@@ -187,6 +195,7 @@ Then go to **Jira settings → Apps → Press Check → Load sample project**, o
 npm run verify       # builds the UI, runs the test suite, scans for faked results
 npm run bench        # the full benchmark, about 6–7 minutes
 npm run crosscheck   # the maths against Python libraries (needs python with colour-science and scipy)
+npm run check:forge-bundle   # bundles the backend with the Forge CLI's webpack and loads every handler
 ```
 
 ## Licence
