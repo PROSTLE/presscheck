@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { check, normalizeFigma, toHex, DEFAULT_TOLERANCES } from '../core/index.js';
 import { verify } from '../shared/signing.js';
 import { sha256Hex, resultFingerprint } from '../shared/digest.js';
+import { spacingFixTarget, spacingFixCss } from '../shared/fixtarget.js';
 import { ENGINE } from '../generated/engine.js';
 import { createStore } from './store.js';
 import { buildDiff } from './builddiff.js';
@@ -107,7 +108,9 @@ export function createService(deps) {
       if (status === 'open') counts[d.severity]++;
       if (status === 'accepted') counts.accepted++;
       if (status === 'consequence') counts.consequences++;
-      return { ...d, status, acceptance: acc.get(sigs[i]) || null };
+      const fixTarget = spacingFixTarget(d, rec.result.matches);
+      const fixCss = spacingFixCss(d, fixTarget);
+      return { ...d, status, acceptance: acc.get(sigs[i]) || null, ...(fixCss ? { fixCss, fixTarget } : {}) };
     });
     const gateSeverities = cfg.gate === 'noticeable' ? ['blocking', 'noticeable'] : ['blocking'];
     const openGate = deviations.filter((d) => d.status === 'open' && gateSeverities.includes(d.severity));
@@ -229,6 +232,8 @@ export function createService(deps) {
       delta: d.delta ?? null,
       unit: d.unit ?? null,
       fix: d.fix,
+      fixCss: d.fixCss || null,
+      fixTarget: d.fixTarget || null,
       token: d.token ?? null,
       selector: d.selector,
       figmaNode: d.designRef?.figmaId || null,
@@ -496,7 +501,7 @@ export function createService(deps) {
       const open = rec.result.deviations.filter((d) => d.status === 'open').map(summarise);
       const text = [
         `Press Check on ${issueKey}: fidelity ${rec.result.fidelity}%, ${rec.counts.blocking} blocking, ${rec.counts.noticeable} noticeable, ${rec.counts.cosmetic} cosmetic open (${rec.counts.accepted} accepted).`,
-        ...open.map((d) => `- [${d.severity}] ${d.message}. Fix: ${d.fix}${d.selector ? ` (selector: ${d.selector})` : ''} [id ${d.id}]`),
+        ...open.map((d) => `- [${d.severity}] ${d.message}. Fix: ${d.fixTarget ? `set ${d.fixTarget.prop}: ${d.fixTarget.value} on ${d.fixTarget.child}${d.fixTarget.parent ? `, or ${d.property === 'gap-v' ? 'row-gap' : 'column-gap'}: ${d.fixTarget.value} on ${d.fixTarget.parent} if it is flex/grid` : ''} (whichever sets this space today)` : `${d.fix}${d.selector ? ` (selector: ${d.selector})` : ''}`} [id ${d.id}]`),
       ].join('\n');
       return { issueKey, found: true, fidelity: rec.result.fidelity, gate: rec.gate, deviations: open.map(({ boxes, ...d }) => d), text };
     },

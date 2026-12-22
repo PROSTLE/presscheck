@@ -59,7 +59,7 @@ export function Review({ data, initialId, reload }) {
         setAccepting(true);
       } else if (k === 'c' && d) {
         const fx = fixParts(d);
-        copyText(fx.decl ? (d.selector ? `${d.selector.split(' > ').slice(-2).join(' > ')} {\n  ${fx.decl}\n}` : fx.decl) : fx.text).then(() => toast('Fix copied'));
+        copyText(d.fixCss || (fx.decl ? (d.selector ? `${d.selector.split(' > ').slice(-2).join(' > ')} {\n  ${fx.decl}\n}` : fx.decl) : fx.text)).then(() => toast('Fix copied'));
       }
       else if (k === 'f') setFocus((v) => !v);
       else if (['1', '2', '3'].includes(k)) setMode(MODES[Number(k) - 1][0]);
@@ -283,7 +283,8 @@ function Inspector({ d, n, total, data, devs, accepting, setAccepting, onMove, o
   };
   const status = d.status === 'accepted' ? ['ok', 'Accepted'] : d.status === 'consequence' ? ['', 'Side effect'] : warn ? ['warn', 'Blocks Done'] : ['', d.severity === 'noticeable' ? 'Noticeable' : 'Minor'];
   const fx = fixParts(d);
-  const code = fx.decl ? (d.selector ? `${shortSel(d.selector)} {\n  ${fx.decl}\n}` : fx.decl) : null;
+  // Spacing: the service names the element that holds the space (or its parent), not the first child of B.
+  const code = d.fixCss || (fx.decl ? (d.selector ? `${shortSel(d.selector)} {\n  ${fx.decl}\n}` : fx.decl) : null);
   const copyFix = () => copyText(code || fx.text).then(() => toast('Fix copied'));
   const value = (v, side) => {
     if (isColour(d)) return (

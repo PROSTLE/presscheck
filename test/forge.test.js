@@ -217,3 +217,16 @@ test('sample project: creates three work items with real deviations; "apply fixe
   }
   await assert.rejects(() => applyFixedBuild(svc, 'PC-1'), /not a Press Check sample/);
 });
+
+test('spacing fixes name the element that holds the space, not the first child of the second item', async () => {
+  const { svc } = await setup();
+  const { SAMPLES } = await import('../src/forge/samples.js');
+  const s = SAMPLES['sign-in'];
+  await svc.runCheck('PC-9', { design: s.design, capture: s.first.capture });
+  const d = (await svc.sheet('PC-9')).deviations.find((x) => x.property === 'gap-v');
+  assert.equal(d.fixTarget.child, 'body > main.page > form.card > div.field:nth-of-type(2)');
+  assert.equal(d.fixTarget.prop, 'margin-top');
+  assert.match(d.fixCss, /form\.card > div\.field:nth-of-type\(2\) \{\n  margin-top: var\(--ds-space-300\);\n\}/);
+  const list = await svc.listDeviations({ issueKey: 'PC-9' });
+  assert.match(list.text, /set margin-top: var\(--ds-space-300\) on body > main\.page > form\.card > div\.field:nth-of-type\(2\)/);
+});
