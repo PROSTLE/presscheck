@@ -18,6 +18,10 @@ The work item's title, description, environment and remote links, to find the li
 
 A captured page is stored as it looks. Don't capture pages that show real customer data.
 
+**Logs**
+
+Forge keeps logs of errors, and I can read them to fix problems. A site admin can turn that access off in Atlassian Administration.
+
 **Removing it**
 
 Uninstalling the app removes its access. Atlassian then handles the stored data under its Forge data policy.
