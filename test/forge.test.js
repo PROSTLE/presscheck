@@ -127,6 +127,31 @@ test('accepting needs a reason; "always" scope carries to other work items with 
   assert.equal((await svc.sheet('PC-2')).deviations.find((x) => x.property === 'font-weight').status, 'open');
 });
 
+test('approvals respect Forge keys, design identity, changed values and the originating issue', async () => {
+  const { svc, kv } = await setup();
+  for (const op of ['get', 'set', 'delete']) {
+    const original = kv[op];
+    kv[op] = async (key, ...args) => {
+      assert.ok(key.length <= 500 && /^(?!\s+$)[a-zA-Z0-9:._\s-#]+$/.test(key), key);
+      return original(key, ...args);
+    };
+  }
+  const input = {design: {...design, source: {fileKey: 'one'}}, capture: broken()};
+  const first = await svc.runCheck('PC-1', input);
+  const { signature } = first.result.deviations.find(d => d.property === 'font-weight');
+  await svc.accept({issueKey: 'PC-1', signature, scope: 'always', reason: 'Approved 700'});
+  const shared = await svc.runCheck('PC-2', input);
+  assert.equal(shared.counts.accepted, 1);
+  await assert.rejects(svc.unaccept({issueKey: 'PC-2', signature}), /shared approval/);
+  await assert.rejects(svc.unaccept({issueKey: 'PC-3', signature}), /latest check/);
+  const other = await svc.runCheck('PC-2', {...input, design: {...design, source: {fileKey: 'two'}}});
+  assert.equal(other.counts.accepted, 0);
+  const changed = broken();
+  changed.elements.find(e => e.text === 'Sign in to Atlas').font.weight = 300;
+  assert.equal((await svc.runCheck('PC-1', {...input, capture: changed})).counts.accepted, 0);
+  assert.deepEqual((await svc.history('PC-1')).map(r => r.accepted), [0, 1]);
+});
+
 test('Rovo/MCP tools: deviation list with fixes, design spec, re-check command', async () => {
   const { svc } = await setup();
   const none = await svc.listDeviations({ issueKey: 'PC-1' });

@@ -1,5 +1,6 @@
 // Press Check app logic, independent of Forge so it can be tested with fakes.
 // deps: { kv, jira(method, path, body?) -> { status, json }, now(), webTriggerUrl() }
+import { createHash } from 'node:crypto';
 import { check, normalizeFigma, toHex, DEFAULT_TOLERANCES } from '../core/index.js';
 import { verify } from '../shared/signing.js';
 import { sha256Hex, resultFingerprint } from '../shared/digest.js';
@@ -13,6 +14,14 @@ const SECRET_KEY = 'webtrigger-secret';
 const ISSUE_KEY_RE = /^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,8}$/;
 
 export class UserError extends Error {}
+
+// The engine signature groups related findings across builds. An approval is
+// narrower and applies only to the same design, expected and observed values.
+// Use a fixed-length identifier since Forge keys cannot contain arbitrary text.
+function approvalId(rec, d) {
+  const design = rec.design.fileKey ? ['file', rec.design.fileKey] : ['snapshot', rec.fingerprints.design];
+  return createHash('sha256').update(JSON.stringify([design, d.signature, d.expected, d.actual, d.severity])).digest('hex');
+}
 
 /** Realtime channel for one work item. The event only says "something changed"; data is always re-read through a permission-checked resolver. */
 export const channelFor = (issueKey) => `presscheck-${issueKey}`;
@@ -78,7 +87,7 @@ export function createService(deps) {
         if (cache.get(sig)) out.set(sig, cache.get(sig));
         continue;
       }
-      const a = (await store.get(`accept:${issueKey}:${sig}`)) || (await store.get(`accept:*:${sig}`));
+      const a = (await store.get(`accept:${issueKey}:${sig}`)) || (await store.get(`accept:global:${sig}`));
       cache?.set(sig, a || null);
       if (a) out.set(sig, a);
     }
@@ -87,18 +96,18 @@ export function createService(deps) {
 
   /** Attach status (open / accepted / consequence) and the gate decision to a stored check. */
   async function withStatus(rec) {
-    const sigs = rec.result.deviations.map((d) => d.signature);
+    const sigs = rec.result.deviations.map((d) => approvalId(rec, d));
     const acc = await acceptancesFor(rec.issueKey, sigs);
     const cfg = await config();
     const counts = { blocking: 0, noticeable: 0, cosmetic: 0, accepted: 0, consequences: 0 };
-    const deviations = rec.result.deviations.map((d) => {
+    const deviations = rec.result.deviations.map((d, i) => {
       let status = 'open';
       if (d.consequenceOf) status = 'consequence';
-      else if (acc.has(d.signature)) status = 'accepted';
+      else if (acc.has(sigs[i])) status = 'accepted';
       if (status === 'open') counts[d.severity]++;
       if (status === 'accepted') counts.accepted++;
       if (status === 'consequence') counts.consequences++;
-      return { ...d, status, acceptance: acc.get(d.signature) || null };
+      return { ...d, status, acceptance: acc.get(sigs[i]) || null };
     });
     const gateSeverities = cfg.gate === 'noticeable' ? ['blocking', 'noticeable'] : ['blocking'];
     const openGate = deviations.filter((d) => d.status === 'open' && gateSeverities.includes(d.severity));
@@ -110,7 +119,7 @@ export function createService(deps) {
     return res.status === 200;
   }
 
-  /** Gate decision for a list of root deviations ([signature, severity]) under the current acceptances. */
+  /** Gate decision for a list of root deviations ([approvalId, severity]) under the current acceptances. */
   async function gateFor(issueKey, sigs, cache) {
     const cfg = await config();
     const gateSeverities = cfg.gate === 'noticeable' ? ['blocking', 'noticeable'] : ['blocking'];
@@ -168,7 +177,7 @@ export function createService(deps) {
       signed: !!rec.provenance.signed,
       meta: rec.meta,
       hasImages: rec.hasImages,
-      sigs: roots.map((d) => [d.signature, d.severity]),
+      sigs: roots.map((d) => [approvalId(rec, d), d.severity]),
     };
     while (idx.checks.length > MAX_HISTORY) {
       const old = idx.checks.shift();
@@ -433,7 +442,7 @@ export function createService(deps) {
       const dev = rec?.result.deviations.find((d) => d.signature === signature);
       if (!dev) throw new UserError('That deviation is not on the latest check.');
       const entry = { signature, reason: reason.trim().slice(0, 500), scope, issueKey, accountId: accountId || null, at: iso() };
-      await store.set(`accept:${scope === 'issue' ? issueKey : '*'}:${signature}`, entry);
+      await store.set(`accept:${scope === 'issue' ? issueKey : 'global'}:${approvalId(rec, dev)}`, entry);
       await logActivity(issueKey, { type: 'accept', checkId: rec.id, property: dev.property, message: dev.message, reason: entry.reason, scope, accountId: entry.accountId, via: via || 'panel' });
       await noteGateChange(issueKey, rec.gate.blocked);
       return entry;
@@ -441,9 +450,11 @@ export function createService(deps) {
 
     async unaccept({ issueKey, signature, accountId }) {
       const rec = await latest(issueKey);
-      await store.del(`accept:${issueKey}:${signature}`);
-      await store.del(`accept:*:${signature}`);
       const dev = rec?.result.deviations.find((d) => d.signature === signature);
+      if (!dev?.acceptance) throw new UserError('That approval is not on the latest check.');
+      if (dev.acceptance.issueKey !== issueKey) throw new UserError('Undo this shared approval on the work item where it was made.');
+      const scope = dev.acceptance.scope === 'always' ? 'global' : issueKey;
+      await store.del(`accept:${scope}:${approvalId(rec, dev)}`);
       await logActivity(issueKey, { type: 'unaccept', checkId: rec?.id || null, property: dev?.property || null, message: dev?.message || null, accountId: accountId || null });
       if (rec) await noteGateChange(issueKey, rec.gate.blocked);
       return true;
