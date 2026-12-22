@@ -121,6 +121,7 @@ We tried to make this hard to fool ourselves about. Before the main test, the en
 | **Pre-registered, unseen screens** | 126 | **96.8%** (95% CI 92–99%) | 57.1% |
 | Fresh screen, written after the next freeze | 71 | **100%** (95–100%) | 23.9% |
 | Current engine (v4.2), all six screens, one mistake at a time (post-hoc: every screen had been seen) | 375 | **100%** | 38.4% |
+| Current engine, the same six screens laid out by Figma itself (post-hoc, our own samples) | 375 | **99.7%** (374) | 38.4% (same images) |
 | Three mistakes at once, live in the browser (development screens, post-hoc: v4.2 fixed the one miss of the earlier run) | 180 | **180** (v4: 179) | n/a |
 
 Six of the 381 planted changes turned out to be invisible: a corner radius bigger than half the element draws exactly like half of it, so an 8px dot with a 6, 8 or 12px radius looks like the design. Three of them are in the pre-registered set. Engine v1 compared the written value and counted them as caught; the current engine compares what's drawn and doesn't report them, so they're listed and not counted. Without them, v1's result is 119 of 123 (96.7%) and the fresh screen is 68 of 68.
@@ -130,7 +131,7 @@ Pixel diff against an approved earlier build does better (83.3% and 78.9%), but 
 Before submitting we ran a bug hunt over the whole codebase, then had the fixes reviewed again by a pass that hadn't written them, which found more. Every problem either round reproduced is fixed and has a test in [`test/regressions.test.js`](test/regressions.test.js) or [`test/forge.test.js`](test/forge.test.js); [`docs/CHANGE-v4.2.md`](docs/CHANGE-v4.2.md) lists the engine changes.
 
 What we haven't proven yet, said plainly:
-- The sample designs are Figma-format files made by our own generator, not exports from a designer's real file.
+- No test yet on another designer's file. The six screens were also rebuilt as native frames in Figma and tested against the layout Figma measured ([`bench/figma-real/`](bench/figma-real)), but they are still our samples, and that data was read through Figma's Plugin API, not downloaded from the REST API the CLI uses.
 - Everything was measured in Chromium.
 - Figma links are read from the work item's description, environment and remote links. A design attached only through another app's own panel isn't seen, and the check compares the Figma file and frame IDs, not the design's content.
 - The automated tests run the Forge parts against local stand-ins (storage, realtime, Jira calls). MCP access for outside agents is a Forge Preview feature, off until a site admin turns it on.
