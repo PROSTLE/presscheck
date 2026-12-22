@@ -230,3 +230,122 @@ test('spacing fixes name the element that holds the space, not the first child o
   const list = await svc.listDeviations({ issueKey: 'PC-9' });
   assert.match(list.text, /set margin-top: var\(--ds-space-300\) on body > main\.page > form\.card > div\.field:nth-of-type\(2\)/);
 });
+
+test('two pushes at the same moment get different build numbers and both stay in history', async () => {
+  const { svc } = await setup();
+  const [a, b] = await Promise.all([svc.runCheck('PC-1', { design, capture: broken() }), svc.runCheck('PC-1', { design, capture: clean })]);
+  assert.deepEqual([a.seq, b.seq].sort(), [1, 2]);
+  const h = await svc.history('PC-1');
+  assert.deepEqual(h.map((x) => x.seq).sort(), [1, 2]);
+  assert.equal((await svc.activity('PC-1')).filter((x) => x.type === 'check').length, 2);
+});
+
+test('a push that cannot get the work item lock answers busy (503) and leaves nothing behind', async () => {
+  const kv = memoryKv();
+  const svc = createService({ kv, jira: fakeJira(), now: () => Date.now(), lockWaitMs: 50, sleep: (ms) => new Promise((r) => setTimeout(r, Math.min(ms, 5))) });
+  const { secret } = await svc.rotateSecret();
+  const body = buildPushBody({ issue: 'PC-1', design, capture: broken() });
+  let release;
+  const held = svc.store.withLock('issue-PC-1', () => new Promise((r) => (release = r)));
+  await new Promise((r) => setTimeout(r, 5));
+  const r = await svc.ingest({ body, headers: Object.fromEntries(Object.entries(signedHeaders(secret, body)).map(([k, v]) => [k.toLowerCase(), [v]])) });
+  release();
+  await held;
+  assert.equal(r.outputKey, 'busy');
+  assert.equal([...kv._map.keys()].filter((k) => k.startsWith('inputs:') || k.startsWith('check:')).length, 0);
+});
+
+test('Figma links: design/file/proto/branch URLs, node ids in every spelling, duplicates', async () => {
+  const { figmaLinksIn } = await import('../src/forge/service.js');
+  const text = [
+    'See https://www.figma.com/design/AbCdEfGhIjKlMnOp/Sign-in?node-id=12-34&t=x and',
+    '"https://figma.com/file/AbCdEfGhIjKlMnOp/Sign-in?node-id=12%3A34"',
+    'https://www.figma.com/proto/ZyXwVuTsRqPoNmLk/Flow',
+    'https://www.figma.com/design/AbCdEfGhIjKlMnOp/branch/BrAnChKeY12345/Sign-in?node-id=5-6',
+    'https://example.com/figma.com/design/NotAFigmaLink99',
+  ].join(' ');
+  const links = figmaLinksIn(text);
+  assert.deepEqual(links.map((l) => [l.fileKey, l.mainKey, l.nodeId]), [
+    ['AbCdEfGhIjKlMnOp', 'AbCdEfGhIjKlMnOp', '12:34'],
+    ['ZyXwVuTsRqPoNmLk', 'ZyXwVuTsRqPoNmLk', null],
+    ['BrAnChKeY12345', 'AbCdEfGhIjKlMnOp', '5:6'],
+  ]);
+});
+
+test('design check: matches, other frame, wrong file, no source, no link, sample', async () => {
+  const { designLinkStatus } = await import('../src/forge/service.js');
+  const links = [{ fileKey: 'FILEKEY12345', mainKey: 'FILEKEY12345', nodeId: '1:2' }];
+  assert.equal(designLinkStatus({ fileKey: 'FILEKEY12345', nodeId: '1-2' }, links).status, 'matches');
+  assert.equal(designLinkStatus({ fileKey: 'FILEKEY12345', nodeId: '9:9' }, links).status, 'other-frame');
+  assert.equal(designLinkStatus({ fileKey: 'OTHERFILE999', nodeId: '1:2' }, links).status, 'mismatch');
+  assert.equal(designLinkStatus({}, links).status, 'unverified');
+  assert.equal(designLinkStatus({ fileKey: 'FILEKEY12345', nodeId: '1:2' }, []).status, 'unlinked');
+  assert.equal(designLinkStatus({}, []).status, 'no-source');
+  assert.equal(designLinkStatus({ fileKey: 'x' }, links, { sample: true }).status, 'sample');
+  assert.equal(designLinkStatus({ fileKey: 'FILEKEY12345', nodeId: '7:7' }, [{ fileKey: 'FILEKEY12345', mainKey: 'FILEKEY12345', nodeId: null }]).status, 'matches');
+});
+
+function jiraWithLinks(byIssue) {
+  const base = fakeJira(Object.keys(byIssue));
+  return async (method, path, body) => {
+    const d = path.match(/^\/rest\/api\/3\/issue\/([A-Z0-9-]+)\?fields=description,environment$/);
+    if (method === 'GET' && d) {
+      const desc = byIssue[d[1]]?.description;
+      return desc === undefined ? { status: 404, json: null } : { status: 200, json: { fields: { description: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: desc }] }] }, environment: null } } };
+    }
+    const r = path.match(/^\/rest\/api\/3\/issue\/([A-Z0-9-]+)\/remotelink$/);
+    if (method === 'GET' && r) return { status: 200, json: (byIssue[r[1]]?.remote || []).map((url) => ({ object: { url, title: 'Design' } })) };
+    return base(method, path, body);
+  };
+}
+
+test('validator: work items with no result follow the admin rule (figma by default, allow, block)', async () => {
+  const kv = memoryKv();
+  const jira = jiraWithLinks({ 'PC-1': { description: 'Build https://www.figma.com/design/FILEKEY12345/X?node-id=1-2' }, 'PC-2': { description: 'No design here' }, 'PC-3': { description: '', remote: ['https://www.figma.com/file/FILEKEY12345/X'] } });
+  const svc = createService({ kv, jira, now: () => 1_800_000_000_000 });
+  assert.equal((await svc.validate({ issue: { key: 'PC-1' } })).result, false);
+  assert.match((await svc.validate({ issue: { key: 'PC-1' } })).errorMessage, /links a Figma design but has no Press Check result yet/);
+  assert.equal((await svc.validate({ issue: { key: 'PC-2' } })).result, true);
+  assert.equal((await svc.validate({ issue: { key: 'PC-3' } })).result, false, 'remote link counts');
+  await svc.saveConfig({ noCheck: 'allow' });
+  assert.equal((await svc.validate({ issue: { key: 'PC-1' } })).result, true);
+  await svc.saveConfig({ noCheck: 'block' });
+  assert.equal((await svc.validate({ issue: { key: 'PC-2' } })).result, false);
+  await assert.rejects(svc.saveConfig({ noCheck: 'sometimes' }), /noCheck/);
+});
+
+test('a pushed design from another Figma file blocks Done; the linked one does not', async () => {
+  const kv = memoryKv();
+  const jira = jiraWithLinks({ 'PC-1': { description: 'Design: https://www.figma.com/design/FILEKEY12345/Sign-in' }, 'PC-2': { description: 'Design: https://www.figma.com/design/FILEKEY12345/Sign-in' } });
+  const svc = createService({ kv, jira, now: () => 1_800_000_000_000 });
+  const wrong = await svc.runCheck('PC-1', { design: { ...design, source: { fileKey: 'SOMEOTHERFILE1', nodeId: '1:1' } }, capture: clean });
+  assert.equal(wrong.result.fidelity, 100);
+  assert.equal(wrong.gate.design, 'mismatch');
+  assert.equal(wrong.gate.blocked, true);
+  const v = await svc.validate({ issue: { key: 'PC-1' } });
+  assert.equal(v.result, false);
+  assert.match(v.errorMessage, /not the Figma file linked on this work item/);
+  assert.equal((await svc.history('PC-1'))[0].blocked, true);
+  const right = await svc.runCheck('PC-2', { design: { ...design, source: { fileKey: 'FILEKEY12345', nodeId: '1:1' } }, capture: clean });
+  assert.equal(right.gate.design, 'matches');
+  assert.equal(right.gate.blocked, false);
+  assert.equal((await svc.validate({ issue: { key: 'PC-2' } })).result, true);
+});
+
+test('"Done locked" only once the validator has run for the project', async () => {
+  const { svc } = await setup();
+  await svc.runCheck('PC-1', { design, capture: broken() });
+  assert.equal((await svc.panelState('PC-1')).gateActive, false);
+  await svc.validate({ issue: { key: 'PC-1' } });
+  assert.equal((await svc.panelState('PC-1')).gateActive, true);
+  assert.equal((await svc.sheet('PC-1')).gateActive, true);
+});
+
+test('a "sample" flag in a pushed design does not skip the design check', async () => {
+  const kv = memoryKv();
+  const jira = jiraWithLinks({ 'PC-1': { description: 'https://www.figma.com/design/FILEKEY12345/X' } });
+  const svc = createService({ kv, jira, now: () => 1_800_000_000_000 });
+  const rec = await svc.runCheck('PC-1', { design: { ...design, source: { fileKey: 'SAMPLE', nodeId: '1:1', sample: 'sign-in' } }, capture: clean, source: 'cli' });
+  assert.equal(rec.gate.design, 'mismatch');
+  assert.equal(rec.gate.blocked, true);
+});

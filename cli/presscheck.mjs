@@ -132,8 +132,15 @@ async function main() {
       png: flags.png ? fs.readFileSync(flags.png) : null,
       meta: pushMeta(flags),
     });
-    const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...signedHeaders(secret, body) }, body });
-    const text = await res.text();
+    // 503 = another build for the same work item is being stored; sign again (fresh nonce) and retry.
+    let res;
+    let text;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (attempt) await new Promise((r) => setTimeout(r, 1500 * attempt));
+      res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...signedHeaders(secret, body) }, body });
+      text = await res.text();
+      if (res.status !== 503) break;
+    }
     if (!res.ok) throw new Error(`Press Check rejected the push (${res.status}): ${text}`);
     console.log(text);
   } else {

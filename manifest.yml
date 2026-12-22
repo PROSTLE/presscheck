@@ -47,6 +47,10 @@ modules:
             statusCode: 413
             contentType: application/json
             body: '{"status":"too-large","message":"Payload over 5 MB. Lower --quality or crop with --height."}'
+          - key: busy
+            statusCode: 503
+            contentType: application/json
+            body: '{"status":"busy","message":"Another build for this work item is being stored. The CLI retries by itself; otherwise try again in a few seconds."}'
           - key: error
             statusCode: 500
             contentType: application/json

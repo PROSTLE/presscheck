@@ -34,11 +34,11 @@ export async function loadSamples(svc, jira, projectKey) {
       screenshot: s.first.screenshot,
       designImage: s.designImage,
       source: 'sample-first-build',
+      trustedSample: true,
       provenance: { signed: false, method: 'sample', note: 'Created inside the app by “Load sample project” (no CLI push, so nothing to sign).' },
       meta: { note: 'Sample first build: the coding agent’s first attempt' },
     });
-    const idx = await svc.store.get(`issue:${key}`);
-    await svc.store.set(`issue:${key}`, { ...idx, sample: { name: s.name, fixed: false } });
+    await svc.updateIndex(key, (idx) => ({ ...idx, sample: { name: s.name, fixed: false } }));
     created.push({ key, summary: s.summary });
   }
   return created;
@@ -55,11 +55,11 @@ export async function applyFixedBuild(svc, issueKey) {
     screenshot: s.fixed.screenshot,
     designImage: s.designImage,
     source: 'sample-fixed-build',
+    trustedSample: true,
     provenance: { signed: false, method: 'sample', note: 'Sample fixed build attached by “Apply fixed build”, standing in for the coding agent’s fix.' },
     meta: { note: 'Sample fixed build: stands in for the agent’s corrected build' },
   });
-  const after = await svc.store.get(`issue:${issueKey}`);
-  await svc.store.set(`issue:${issueKey}`, { ...after, sample: { name: s.name, fixed: true } });
+  await svc.updateIndex(issueKey, (idx) => ({ ...idx, sample: { name: s.name, fixed: true } }));
   return rec;
 }
 

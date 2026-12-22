@@ -6,7 +6,7 @@ import { verify } from '../shared/signing.js';
 import { sha256Hex, resultFingerprint } from '../shared/digest.js';
 import { spacingFixTarget, spacingFixCss } from '../shared/fixtarget.js';
 import { ENGINE } from '../generated/engine.js';
-import { createStore } from './store.js';
+import { createStore, LockBusyError } from './store.js';
 import { buildDiff } from './builddiff.js';
 
 const MAX_HISTORY = 20;
@@ -15,6 +15,7 @@ const SECRET_KEY = 'webtrigger-secret';
 const ISSUE_KEY_RE = /^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,8}$/;
 
 export class UserError extends Error {}
+export { LockBusyError };
 
 // The engine signature groups related findings across builds. An approval is
 // narrower and applies only to the same design, expected and observed values.
@@ -23,6 +24,42 @@ function approvalId(rec, d) {
   const design = rec.design.fileKey ? ['file', rec.design.fileKey] : ['snapshot', rec.fingerprints.design];
   return createHash('sha256').update(JSON.stringify([design, d.signature, d.expected, d.actual, d.severity])).digest('hex');
 }
+
+// Figma links on a work item (description, environment, remote links). Branch URLs use the branch key,
+// which is also what the Figma API (and so the CLI) uses as the file key for a branch.
+const FIGMA_URL_RE = /https?:\/\/(?:www\.)?figma\.com\/(?:file|design|proto|board)\/([0-9A-Za-z]{10,128})(?:\/[^\s"'<>\\?#]*)?(?:\?[^\s"'<>\\#]*)?/g;
+export const normNodeId = (v) => (v ? String(v).replace(/%3A/gi, ':').replace(/^(\d+)-(\d+)$/, '$1:$2') : null);
+export function figmaLinksIn(text) {
+  const out = [];
+  const seen = new Set();
+  for (const m of String(text || '').matchAll(FIGMA_URL_RE)) {
+    const url = m[0];
+    const branch = (url.match(/\/branch\/([0-9A-Za-z]{10,128})/) || [])[1] || null;
+    const node = (url.match(/[?&]node-id=([0-9]+(?:-|:|%3A)[0-9]+)/i) || [])[1] || null;
+    const link = { fileKey: branch || m[1], mainKey: m[1], nodeId: normNodeId(node), url: url.slice(0, 300) };
+    const k = `${link.fileKey}|${link.nodeId}`;
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(link);
+    }
+  }
+  return out;
+}
+
+/** Whether the pushed design is the Figma frame the work item links to. mismatch/unverified block Done. */
+export function designLinkStatus(pushed, links, { sample = false } = {}) {
+  if (sample) return { status: 'sample', pushed: null, linked: [] };
+  const p = pushed?.fileKey ? { fileKey: pushed.fileKey, nodeId: normNodeId(pushed.nodeId) } : null;
+  if (!links.length) return { status: p ? 'unlinked' : 'no-source', pushed: p, linked: [] };
+  if (!p) return { status: 'unverified', pushed: null, linked: links };
+  const sameFile = links.filter((l) => l.fileKey === p.fileKey || l.mainKey === p.fileKey);
+  if (!sameFile.length) return { status: 'mismatch', pushed: p, linked: links };
+  // A link to the whole file, or to the same node, confirms the frame. A link to another node of the same
+  // file may be a page or section that contains it, so that is reported but does not block.
+  const frame = sameFile.some((l) => !l.nodeId || l.nodeId === p.nodeId);
+  return { status: frame ? 'matches' : 'other-frame', pushed: p, linked: links };
+}
+export const DESIGN_BLOCKS = new Set(['mismatch', 'unverified']);
 
 /** Realtime channel for one work item. The event only says "something changed"; data is always re-read through a permission-checked resolver. */
 export const channelFor = (issueKey) => `presscheck-${issueKey}`;
@@ -51,6 +88,9 @@ export function createService(deps) {
   const now = deps.now || (() => Date.now());
   const jira = deps.jira;
   const iso = () => new Date(now()).toISOString();
+  const lockOpts = { now, ...(deps.sleep ? { sleep: deps.sleep } : {}), ...(deps.lockWaitMs ? { waitMs: deps.lockWaitMs } : {}) };
+  /** Serialises read-modify-write updates of one work item's index (two pushes can arrive together). */
+  const withIssueLock = (issueKey, fn) => store.withLock(`issue-${issueKey}`, fn, lockOpts);
 
   async function publish(issueKey, event) {
     if (!deps.publish) return;
@@ -63,15 +103,30 @@ export function createService(deps) {
 
   async function logActivity(issueKey, entry) {
     const key = `activity:${issueKey}`;
-    const list = (await store.get(key)) || [];
-    list.push({ at: iso(), ...entry });
-    while (list.length > MAX_ACTIVITY) list.shift();
-    await store.set(key, list);
-    await publish(issueKey, { type: entry.type, checkId: entry.checkId || null, at: list[list.length - 1].at });
+    const at = iso();
+    await store.withLock(`activity-${issueKey}`, async () => {
+      const list = (await store.get(key)) || [];
+      list.push({ at, ...entry });
+      while (list.length > MAX_ACTIVITY) list.shift();
+      await store.set(key, list);
+    }, lockOpts);
+    await publish(issueKey, { type: entry.type, checkId: entry.checkId || null, at });
+  }
+
+  /** Change one work item's index under its lock (used by the sample project). */
+  async function updateIndex(issueKey, mutate) {
+    return withIssueLock(issueKey, async () => {
+      const idx = await issueIndex(issueKey);
+      const next = mutate(idx) || idx;
+      await store.set(`issue:${issueKey}`, next);
+      return next;
+    });
   }
 
   async function config() {
-    return { tolerances: { ...DEFAULT_TOLERANCES }, gate: 'blocking', ...(await store.get('config')) };
+    // noCheck: what the validator does with a work item that has no Press Check result yet.
+    //   'figma' (default) blocks it only when the work item links a Figma design; 'allow'; 'block'.
+    return { tolerances: { ...DEFAULT_TOLERANCES }, gate: 'blocking', noCheck: 'figma', ...(await store.get('config')) };
   }
 
   async function issueIndex(issueKey) {
@@ -114,12 +169,36 @@ export function createService(deps) {
     });
     const gateSeverities = cfg.gate === 'noticeable' ? ['blocking', 'noticeable'] : ['blocking'];
     const openGate = deviations.filter((d) => d.status === 'open' && gateSeverities.includes(d.severity));
-    return { ...rec, result: { ...rec.result, deviations }, counts, gate: { blocked: openGate.length > 0, open: openGate.length, severities: gateSeverities } };
+    const design = rec.designLink?.status || null;
+    const designBlocked = DESIGN_BLOCKS.has(design);
+    return { ...rec, result: { ...rec.result, deviations }, counts, gate: { blocked: openGate.length > 0 || designBlocked, open: openGate.length, severities: gateSeverities, design, designBlocked } };
   }
 
   async function issueExists(issueKey) {
     const res = await jira('GET', `/rest/api/3/issue/${encodeURIComponent(issueKey)}?fields=summary`);
     return res.status === 200;
+  }
+
+  /** Figma links in the work item's description, environment and remote links (read as the app). */
+  async function figmaLinksFor(issueKey) {
+    const k = encodeURIComponent(issueKey);
+    const [issue, remote] = await Promise.all([jira('GET', `/rest/api/3/issue/${k}?fields=description,environment`), jira('GET', `/rest/api/3/issue/${k}/remotelink`)]);
+    if (issue.status !== 200) throw new Error(`Could not read ${issueKey} (${issue.status})`);
+    const remoteText = remote.status === 200 && Array.isArray(remote.json) ? JSON.stringify(remote.json.map((l) => [l?.object?.url, l?.object?.title])) : '';
+    return figmaLinksIn(`${JSON.stringify(issue.json?.fields || {})} ${remoteText}`);
+  }
+
+  const projectOf = (issueKey) => String(issueKey).split('-')[0];
+  const GATE_FRESH_MS = 30 * 24 * 3600 * 1000;
+  /** The validator ran for this project, so it is on a workflow there and really blocks Done. */
+  async function markGateActive(projectKey) {
+    const key = `gate-seen:${projectKey}`;
+    const seen = await store.get(key);
+    if (!seen || now() - seen > 3600 * 1000) await store.set(key, now());
+  }
+  async function gateActive(issueKey) {
+    const seen = await store.get(`gate-seen:${projectOf(issueKey)}`);
+    return typeof seen === 'number' && now() - seen < GATE_FRESH_MS;
   }
 
   /** Gate decision for a list of root deviations ([approvalId, severity]) under the current acceptances. */
@@ -132,62 +211,91 @@ export function createService(deps) {
   }
 
   /** Compare a design with a capture and store the result on the work item. */
-  async function runCheck(issueKey, { design, capture, screenshot, designImage, source, provenance, meta }) {
+  async function runCheck(issueKey, { design, capture, screenshot, designImage, source, provenance, meta, trustedSample = false }) {
     if (!ISSUE_KEY_RE.test(issueKey)) throw new UserError(`"${issueKey}" is not a Jira work item key`);
     const cfg = await config();
     const result = check(design, capture, { tolerances: cfg.tolerances });
     const id = `${now().toString(36)}-${randomId()}`;
     const dmeta = design.source || {};
-    const before = await latest(issueKey);
-    const idx = await issueIndex(issueKey);
-    idx.seq += 1;
     const [designHash, captureHash, resultHash] = await Promise.all([sha256Hex(JSON.stringify(design)), sha256Hex(JSON.stringify(capture)), resultFingerprint(result)]);
-    const rec = {
-      id,
-      seq: idx.seq,
-      issueKey,
-      createdAt: iso(),
-      source: source || 'cli',
-      provenance: provenance || { signed: false, method: source || 'unknown' },
-      meta: cleanMeta(meta),
-      design: {
-        name: result.frame?.name || design.name || 'Design',
-        file: design.name || null,
-        fileKey: dmeta.fileKey || null,
-        nodeId: dmeta.nodeId || null,
-        version: design.version || null,
-        lastModified: design.lastModified || null,
-        fetchedAt: dmeta.fetchedAt || null,
-        sample: dmeta.sample || null,
-      },
-      build: { url: capture.url || null, capturedAt: capture.capturedAt || null, viewport: capture.viewport || null, elements: capture.elements?.length || 0 },
-      hasImages: { build: !!screenshot, design: !!designImage },
-      fingerprints: { design: designHash, capture: captureHash, result: resultHash },
-      engine: { label: ENGINE.label, hash: ENGINE.hash },
-      result,
-    };
-    await store.putBig(`check:${id}`, rec);
+    // A design counts as a sample only when the app itself attached it (trustedSample, from samples.js), or
+    // when a push for one of the app's own sample work items carries that sample's design. A "sample" flag in
+    // an arbitrary pushed design is ignored, so it can't skip the check against the work item's Figma link.
+    const idx0 = await issueIndex(issueKey);
+    const isSample = !!dmeta.sample && (trustedSample || (idx0.sample?.name === dmeta.sample && dmeta.fileKey === 'SAMPLE'));
+    let links = [];
+    let linkError = null;
+    if (!isSample) {
+      try {
+        links = await figmaLinksFor(issueKey);
+      } catch (e) {
+        linkError = e.message;
+      }
+    }
+    const designLink = linkError ? { status: 'unknown', pushed: null, linked: [], error: linkError } : designLinkStatus({ fileKey: dmeta.fileKey, nodeId: dmeta.nodeId }, links, { sample: isSample });
+    // Values keyed by this check's own id first: nothing points at them until the index does.
+    const own = [`inputs:${id}`, ...(screenshot ? [`img:${id}:build`] : []), ...(designImage ? [`img:${id}:design`] : [])];
     await store.putBig(`inputs:${id}`, { design, capture });
     if (screenshot) await store.putBig(`img:${id}:build`, screenshot);
     if (designImage) await store.putBig(`img:${id}:design`, designImage);
-    idx.checks.push(id);
-    const roots = result.deviations.filter((d) => !d.consequenceOf);
-    idx.summaries[id] = {
-      seq: rec.seq,
-      createdAt: rec.createdAt,
-      fidelity: result.fidelity,
-      source: rec.source,
-      signed: !!rec.provenance.signed,
-      meta: rec.meta,
-      hasImages: rec.hasImages,
-      sigs: roots.map((d) => [approvalId(rec, d), d.severity]),
-    };
-    while (idx.checks.length > MAX_HISTORY) {
-      const old = idx.checks.shift();
-      delete idx.summaries[old];
-      for (const k of [`check:${old}`, `inputs:${old}`, `img:${old}:build`, `img:${old}:design`]) await store.delBig(k);
+    let rec;
+    let before;
+    try {
+      await withIssueLock(issueKey, async () => {
+        before = await latest(issueKey);
+        const idx = await issueIndex(issueKey);
+        idx.seq += 1;
+        rec = {
+          id,
+          seq: idx.seq,
+          issueKey,
+          createdAt: iso(),
+          source: source || 'cli',
+          provenance: provenance || { signed: false, method: source || 'unknown' },
+          meta: cleanMeta(meta),
+          design: {
+            name: result.frame?.name || design.name || 'Design',
+            file: design.name || null,
+            fileKey: dmeta.fileKey || null,
+            nodeId: dmeta.nodeId || null,
+            version: design.version || null,
+            lastModified: design.lastModified || null,
+            fetchedAt: dmeta.fetchedAt || null,
+            sample: dmeta.sample || null,
+          },
+          build: { url: capture.url || null, capturedAt: capture.capturedAt || null, viewport: capture.viewport || null, elements: capture.elements?.length || 0 },
+          hasImages: { build: !!screenshot, design: !!designImage },
+          fingerprints: { design: designHash, capture: captureHash, result: resultHash },
+          engine: { label: ENGINE.label, hash: ENGINE.hash },
+          designLink,
+          result,
+        };
+        await store.putBig(`check:${id}`, rec);
+        idx.checks.push(id);
+        const roots = result.deviations.filter((d) => !d.consequenceOf);
+        idx.summaries[id] = {
+          seq: rec.seq,
+          createdAt: rec.createdAt,
+          fidelity: result.fidelity,
+          source: rec.source,
+          signed: !!rec.provenance.signed,
+          meta: rec.meta,
+          hasImages: rec.hasImages,
+          sigs: roots.map((d) => [approvalId(rec, d), d.severity]),
+          designBlocked: DESIGN_BLOCKS.has(designLink.status),
+        };
+        while (idx.checks.length > MAX_HISTORY) {
+          const old = idx.checks.shift();
+          delete idx.summaries[old];
+          for (const k of [`check:${old}`, `inputs:${old}`, `img:${old}:build`, `img:${old}:design`]) await store.delBig(k);
+        }
+        await store.set(`issue:${issueKey}`, idx);
+      });
+    } catch (e) {
+      for (const k of own) await store.delBig(k).catch(() => {});
+      throw e;
     }
-    await store.set(`issue:${issueKey}`, idx);
+    const roots = result.deviations.filter((d) => !d.consequenceOf);
     const now_ = await withStatus(rec);
     await logActivity(issueKey, {
       type: 'check',
@@ -264,6 +372,7 @@ export function createService(deps) {
       hasImages: rec.hasImages,
       fingerprints: rec.fingerprints || null,
       engine: rec.engine || null,
+      designLink: rec.designLink || null,
       tolerances: rec.result.tolerances,
     };
   }
@@ -276,7 +385,7 @@ export function createService(deps) {
       const sm = idx.summaries[id];
       if (!sm) continue;
       const g = await gateFor(issueKey, sm.sigs || [], cache);
-      out.push({ id, seq: sm.seq, createdAt: sm.createdAt, fidelity: sm.fidelity, source: sm.source, signed: sm.signed, meta: sm.meta, hasImages: sm.hasImages, findings: (sm.sigs || []).length, open: g.open, accepted: g.accepted, blocked: g.blocking > 0 });
+      out.push({ id, seq: sm.seq, createdAt: sm.createdAt, fidelity: sm.fidelity, source: sm.source, signed: sm.signed, meta: sm.meta, hasImages: sm.hasImages, findings: (sm.sigs || []).length, open: g.open, accepted: g.accepted, blocked: g.blocking > 0 || !!sm.designBlocked });
     }
     return out;
   }
@@ -285,6 +394,7 @@ export function createService(deps) {
     store,
     runCheck,
     latest,
+    updateIndex,
 
     // ---------- Web trigger ----------
     async ingest(event) {
@@ -315,6 +425,7 @@ export function createService(deps) {
           meta: payload.meta,
         });
       } catch (e) {
+        if (e instanceof LockBusyError) return { outputKey: 'busy', reason: e.message };
         return { outputKey: e instanceof UserError ? 'bad-request' : 'error', reason: e.message };
       }
       return { outputKey: 'accepted' };
@@ -325,7 +436,7 @@ export function createService(deps) {
     async panelState(issueKey) {
       const idx = await issueIndex(issueKey);
       const rec = await latest(issueKey);
-      if (!rec) return { issueKey, hasCheck: false, sample: idx.sample || null, channel: channelFor(issueKey) };
+      if (!rec) return { issueKey, hasCheck: false, sample: idx.sample || null, channel: channelFor(issueKey), gateActive: await gateActive(issueKey) };
       const open = rec.result.deviations.filter((d) => d.status === 'open');
       const hist = await history(issueKey);
       return {
@@ -333,6 +444,7 @@ export function createService(deps) {
         hasCheck: true,
         sample: idx.sample || null,
         channel: channelFor(issueKey),
+        gateActive: await gateActive(issueKey),
         check: { ...checkHeader(rec), top: open.slice(0, 5).map(({ boxes, ...d }) => summarise({ ...d, boxes: null })), openTotal: open.length },
         history: hist.slice(0, 12).reverse().map(({ id, seq, createdAt, fidelity, source, blocked }) => ({ id, seq, createdAt, fidelity, source, blocked })),
       };
@@ -346,6 +458,7 @@ export function createService(deps) {
         issueKey,
         sample: idx.sample || null,
         channel: channelFor(issueKey),
+        gateActive: await gateActive(issueKey),
         check: { ...checkHeader(rec), frame: rec.result.frame, alignment: rec.result.alignment, stats: rec.result.stats },
         deviations: rec.result.deviations.map(summarise),
         elements: { design: rec.result.design, build: rec.result.build },
@@ -478,20 +591,45 @@ export function createService(deps) {
     // ---------- Workflow validator ----------
     async validate(payload) {
       const key = payload?.issue?.key;
-      if (!key) return { result: true };
+      if (!key || !ISSUE_KEY_RE.test(key)) return { result: true };
+      await markGateActive(projectOf(key)).catch(() => {});
       const rec = await latest(key);
-      if (!rec) return { result: true };
+      if (!rec) {
+        const { noCheck } = await config();
+        if (noCheck === 'allow') return { result: true };
+        if (noCheck === 'figma') {
+          let links = [];
+          try {
+            links = await figmaLinksFor(key);
+          } catch {
+            return { result: true }; // can't read the work item: don't block on a guess
+          }
+          if (!links.length) return { result: true };
+        }
+        return {
+          result: false,
+          errorMessage: `Press Check: ${key} ${noCheck === 'figma' ? 'links a Figma design but ' : ''}has no Press Check result yet. Push a build of the screen (the Press Check panel shows the commands), then try again.`,
+        };
+      }
       if (!rec.gate.blocked) return { result: true };
-      const names = rec.result.deviations
-        .filter((d) => d.status === 'open' && rec.gate.severities.includes(d.severity))
-        .slice(0, 3)
-        .map((d) => d.property)
-        .join(', ');
+      const parts = [];
+      if (rec.gate.designBlocked) {
+        parts.push(rec.gate.design === 'mismatch' ? 'the pushed design is not the Figma file linked on this work item' : 'the pushed design has no Figma file to check against the link on this work item');
+      }
+      if (rec.gate.open) {
+        const names = rec.result.deviations
+          .filter((d) => d.status === 'open' && rec.gate.severities.includes(d.severity))
+          .slice(0, 3)
+          .map((d) => d.property)
+          .join(', ');
+        parts.push(`${rec.gate.open} blocking design difference${rec.gate.open === 1 ? '' : 's'} still open (${names})`);
+      }
       return {
         result: false,
-        errorMessage: `Press Check: ${rec.gate.open} blocking design difference${rec.gate.open === 1 ? '' : 's'} still open on ${key} (${names}). Fix them, or accept each with a reason in the Press Check panel.`,
+        errorMessage: `Press Check on ${key}: ${parts.join('; ')}. ${rec.gate.designBlocked ? 'Push the linked design, or fix the link.' : 'Fix them, or accept each with a reason in the Press Check panel.'}`,
       };
     },
+    markGateActive,
 
     // ---------- Rovo actions / MCP tools ----------
     async listDeviations({ issueKey, via }) {
@@ -539,7 +677,10 @@ export function createService(deps) {
         `npx github:PROSTLE/presscheck capture ${url} --width ${width} --out capture.json --shot build.jpg`,
         `npx github:PROSTLE/presscheck push --issue ${issueKey} --design design.json --build capture.json --shot build.jpg`,
       ];
-      return { issueKey, commands: cmd, text: `After fixing, re-capture the page and push it so Press Check re-measures ${issueKey}:\n${cmd.join('\n')}` };
+      // design.json is the Figma frame of the last check; fetch it again if the agent doesn't have it.
+      const fileKey = rec?.design?.fileKey && rec.design.fileKey !== 'SAMPLE' ? rec.design.fileKey : null;
+      const designCommand = fileKey && rec.design.nodeId ? `FIGMA_TOKEN=<your token> npx github:PROSTLE/presscheck figma ${fileKey} ${rec.design.nodeId} --out design.json --png design.png` : null;
+      return { issueKey, commands: cmd, designCommand, text: `After fixing, re-capture the page and push it so Press Check re-measures ${issueKey}:\n${cmd.join('\n')}${designCommand ? `\nNo design.json? Fetch the same Figma frame first:\n${designCommand}` : ''}` };
     },
 
     // ---------- Admin ----------
@@ -564,7 +705,9 @@ export function createService(deps) {
       }
       const gate = partial.gate ?? cur.gate;
       if (!['blocking', 'noticeable'].includes(gate)) throw new UserError('Gate must be "blocking" or "noticeable"');
-      const next = { tolerances: tol, gate };
+      const noCheck = partial.noCheck ?? cur.noCheck;
+      if (!['allow', 'figma', 'block'].includes(noCheck)) throw new UserError('noCheck must be "allow", "figma" or "block"');
+      const next = { tolerances: tol, gate, noCheck };
       await store.set('config', next);
       return next;
     },
