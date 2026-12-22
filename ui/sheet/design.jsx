@@ -86,7 +86,7 @@ export function Design({ data, onOpenFinding }) {
           >
             <Icon name={isCollapsed ? 'right' : 'down'} size={12} />
           </button>
-          <Icon name={n.type === 'TEXT' ? 'hash' : n.layout ? 'layers' : 'frame'} size={13} style={{ color: 'var(--pc-text-subtlest)', flex: 'none' }} />
+          <Icon name={n.type === 'TEXT' ? 'type' : n.layout ? 'layers' : 'frame'} size={13} style={{ color: 'var(--pc-text-subtlest)', flex: 'none' }} />
           <span className="grow ellipsis" style={{ fontWeight: n.id === node.id ? 600 : 400 }}>
             {n.name}
           </span>

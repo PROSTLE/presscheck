@@ -6,11 +6,12 @@
 <link rel="icon" href="/panel/icon.svg">
 <link rel="stylesheet" href="/panel/base.css">
 <style>
-  /* Local preview host only: a plain work-item layout to see the issue panel in context. Not part of the app. */
+  /* Local preview host only: a plain work-item layout to see the issue panel in context. Not part of the app.
+     Class names start with wi- so they don't collide with the app's base.css (loaded for its fonts and tokens). */
   body { margin: 0; background: #fff; }
-  .bar { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #091e4224; font: 500 14px/1 var(--pc-font); color: #44546f; }
-  .bar b { color: #172b4d; }
-  .bar .pill { margin-left: auto; padding: 4px 8px; border-radius: 4px; background: #f3f0ff; color: #5e4db2; font-size: 12px; }
+  .wi-bar { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #091e4224; font: 500 14px/1 var(--pc-font); color: #44546f; }
+  .wi-bar b { color: #172b4d; }
+  .wi-bar .wi-pill { margin-left: auto; padding: 4px 8px; border-radius: 4px; background: #f3f0ff; color: #5e4db2; font-size: 12px; }
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; max-width: 1240px; margin: 0 auto; padding: 20px 32px 48px; }
   .crumbs { font: 14px var(--pc-font); color: #44546f; margin-bottom: 8px; }
   h1.title { font: 600 24px/28px var(--pc-font); color: #172b4d; margin: 0 0 16px; letter-spacing: -0.01em; }
@@ -18,20 +19,21 @@
   .actions span { padding: 6px 12px; border-radius: 4px; background: #091e420f; font: 500 14px var(--pc-font); color: #44546f; }
   .desc { font: 14px/20px var(--pc-font); color: #172b4d; margin: 0 0 20px; }
   iframe.panel { width: 100%; border: 0; display: block; min-height: 120px; }
-  .side { border: 1px solid #091e4224; border-radius: 8px; padding: 16px; font: 14px/20px var(--pc-font); align-self: start; }
-  .side dt { color: #626f86; font-size: 12px; margin-top: 12px; }
-  .side dd { margin: 2px 0 0; color: #172b4d; }
-  .status { display: inline-flex; padding: 2px 8px; border-radius: 3px; background: #e9f2ff; color: #0055cc; font: 600 12px/18px var(--pc-font); }
-  .status.done { background: #dcfff1; color: #216e4e; }
-  .transition { margin-left: 8px; height: 24px; padding: 0 10px; border: 1px solid #091e4224; border-radius: 3px; background: #fff; color: #172b4d; font: 500 12px/22px var(--pc-font); cursor: pointer; }
-  .transition:hover { background: #091e420f; }
-  .transition:disabled { opacity: .6; cursor: default; }
+  .wi-side { border: 1px solid #091e4224; border-radius: 8px; padding: 16px; font: 14px/20px var(--pc-font); align-self: start; }
+  .wi-side dt { color: #626f86; font-size: 12px; margin-top: 12px; }
+  .wi-side dd { margin: 2px 0 0; color: #172b4d; }
+  .wi-head { display: flex; align-items: center; gap: 8px; }
+  .wi-status { display: inline-flex; padding: 2px 8px; border-radius: 3px; background: #e9f2ff; color: #0055cc; font: 600 12px/18px var(--pc-font); }
+  .wi-status.done { background: #dcfff1; color: #216e4e; }
+  .wi-move { height: 24px; padding: 0 10px; border: 1px solid #091e4224; border-radius: 3px; background: #fff; color: #172b4d; font: 500 12px/22px var(--pc-font); cursor: pointer; }
+  .wi-move:hover { background: #091e420f; }
+  .wi-move:disabled { opacity: .6; cursor: default; }
   .flag { display: none; margin: 12px 0 0; padding: 10px 12px; border-radius: 4px; border-left: 3px solid #c9372c; background: #ffeceb; color: #5d1f1a; font: 13px/18px var(--pc-font); }
   .flag.show { display: block; }
 </style>
 </head>
 <body>
-<div class="bar"><b>Local preview</b> · Press Check demo project <span class="pill">npm run preview</span></div>
+<div class="wi-bar"><b>Local preview</b> · Press Check demo project <span class="wi-pill">npm run preview</span></div>
 <div class="page">
   <main>
     <div class="crumbs">Projects / Press Check demo / <span id="key"></span></div>
@@ -40,8 +42,8 @@
     <p class="desc" id="desc"></p>
     <iframe class="panel" id="panel" title="Press Check panel"></iframe>
   </main>
-  <aside class="side">
-    <span class="status" id="status">IN PROGRESS</span><button type="button" class="transition" id="done">Move to Done</button>
+  <aside class="wi-side">
+    <div class="wi-head"><span class="wi-status" id="status">IN PROGRESS</span><button type="button" class="wi-move" id="done">Move to Done</button></div>
     <div class="flag" id="flag" role="alert"></div>
     <dl>
       <dt>Assignee</dt><dd>Coding agent</dd>
@@ -58,7 +60,7 @@
   if (q.get('theme') === 'dark') {
     document.documentElement.setAttribute('data-color-mode', 'dark');
     const st = document.createElement('style');
-    st.textContent = 'body{background:#1d2125}.bar{border-color:#a6c5e229;color:#9fadbc}.bar b,h1.title,.desc,.side dd{color:#b6c2cf}.crumbs,.side dt{color:#8c9bab}.actions span{background:#a1bdd914;color:#9fadbc}.side{border-color:#a6c5e229}';
+    st.textContent = 'body{background:#1d2125}.wi-bar{border-color:#a6c5e229;color:#9fadbc}.wi-bar b,h1.title,.desc,.wi-side dd{color:#b6c2cf}.crumbs,.wi-side dt{color:#8c9bab}.actions span{background:#a1bdd914;color:#9fadbc}.wi-side{border-color:#a6c5e229}.wi-status{background:#09326c;color:#cce0ff}.wi-move{background:#22272b;color:#b6c2cf;border-color:#a6c5e229}.wi-pill{background:#2b273f;color:#b8acf6}';
     document.head.append(st);
   }
   const f = document.getElementById('panel');

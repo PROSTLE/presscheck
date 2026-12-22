@@ -24,7 +24,7 @@ export function Gate({ data, reload, activity }) {
     setBusy(true);
     setErr(null);
     try {
-      for (const d of blocking.filter((x) => picked.has(x.signature))) await call('accept', { issueKey: data.issueKey, signature: d.signature, reason, scope });
+      for (const d of blocking.filter((x) => picked.has(x.signature))) await call('accept', { issueKey: data.issueKey, signature: d.signature, reason, scope, checkId: c.id });
       toast(`Accepted ${plural(picked.size, 'difference')}`);
       await reload();
     } catch (e) {
@@ -89,9 +89,9 @@ export function Gate({ data, reload, activity }) {
             <Icon name="agent" size={17} /> Let your agent fix it
           </span>
           <ol className="col gap10 small" style={{ margin: 0, padding: 0, listStyle: 'none', gap: 10 }}>
-            <Step done={!!lastAgent} text="Reads the findings" />
-            <Step done={false} text="Fixes the CSS and pushes" />
-            <Step done={false} text={data.gateActive ? 'Done unlocks by itself' : 'Turns ready by itself'} />
+            <Step n={1} done={!!lastAgent} text="Reads the findings" />
+            <Step n={2} done={false} text="Fixes the CSS and pushes" />
+            <Step n={3} done={false} text={data.gateActive ? 'Done unlocks by itself' : 'Turns ready by itself'} />
           </ol>
           <pre className="prompt-peek grow" aria-label="Agent prompt">{agentPrompt(data.issueKey)}</pre>
           <CopyButton text={agentPrompt(data.issueKey)} label="Copy agent prompt" done="Prompt copied" className="btn primary" />
@@ -100,6 +100,14 @@ export function Gate({ data, reload, activity }) {
           <span className="row gap8 strong">
             <Icon name="message" size={17} /> Accept with a reason
           </span>
+          <div className="row between small subtle tnum">
+            <span>
+              {picked.size} of {blocking.length} selected
+            </span>
+            <button type="button" className="linklike small" onClick={() => setPicked(picked.size === blocking.length ? new Set() : new Set(blocking.map((d) => d.signature)))}>
+              {picked.size === blocking.length ? 'Select none' : 'Select all'}
+            </button>
+          </div>
           <div className="menu" style={{ maxHeight: 180, overflow: 'auto', margin: '0 -8px' }}>
             {blocking.map((d) => (
               <label key={d.signature} className="item" style={{ padding: '6px 8px' }}>
@@ -147,11 +155,12 @@ export function Gate({ data, reload, activity }) {
   );
 }
 
-function Step({ done, text }) {
+// A numbered step, styled like the numbered steps on the admin page; a finished step shows a check.
+function Step({ n, done, text }) {
   return (
     <li className="row gap8">
-      <span style={{ width: 18, height: 18, borderRadius: '50%', display: 'grid', placeItems: 'center', boxShadow: done ? 'none' : 'inset 0 0 0 1.5px var(--pc-border-bold)', background: done ? 'var(--pc-ok-icon)' : 'transparent', color: '#fff', flex: 'none' }}>
-        {done && <Icon name="check" size={11} stroke={3} />}
+      <span style={{ width: 20, height: 20, borderRadius: '50%', display: 'grid', placeItems: 'center', background: done ? 'var(--pc-ok-icon)' : 'var(--pc-neutral)', color: done ? '#fff' : 'var(--pc-text-subtle)', font: '600 11px/1 var(--pc-font)', fontVariantNumeric: 'tabular-nums', flex: 'none' }}>
+        {done ? <Icon name="check" size={11} stroke={3} /> : n}
       </span>
       <span className={done ? '' : 'subtle'}>{text}</span>
     </li>
