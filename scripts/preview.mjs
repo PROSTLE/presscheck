@@ -46,6 +46,9 @@ export async function startPreview({ listen = true, secret = process.env.PRESSCH
   };
   const svc = createService({ kv, jira, publish, webTriggerUrl: async () => `http://127.0.0.1:${port}/__webtrigger` });
   await loadSamples(svc, jira, 'PC');
+  // The local Jira page has the Press Check validator on its Done transition ("Move to Done" calls the real
+  // validator below), so the gate counts as active for project PC, as it would after its first run on a site.
+  await svc.markGateActive('PC');
   if (secret) await svc.store.setSecret('webtrigger-secret', secret);
   else secret = (await svc.rotateSecret()).secret;
   fs.writeFileSync(path.join(outDir, 'secret.txt'), secret);
@@ -76,6 +79,8 @@ export async function startPreview({ listen = true, secret = process.env.PRESSCH
       await applyFixedBuild(svc, context.extension.issue.key);
       return svc.panelState(context.extension.issue.key);
     },
+    // The Done transition of the local Jira page: runs the real workflow validator.
+    transitionDone: ({ payload, context }) => svc.validate({ issue: { key: key(context, payload) } }),
     adminState: async () => ({ ...(await svc.adminState()), projects: [{ key: 'PC', name: 'Press Check demo' }] }),
     rotateSecret: () => svc.rotateSecret(),
     saveConfig: ({ payload }) => svc.saveConfig(payload),
@@ -92,7 +97,7 @@ export async function startPreview({ listen = true, secret = process.env.PRESSCH
     for await (const c of req) body += c;
     return body;
   };
-  const STATUS = { accepted: 200, unauthorized: 401, 'bad-request': 400, 'not-found': 404, 'too-large': 413, error: 500 };
+  const STATUS = { accepted: 200, unauthorized: 401, 'bad-request': 400, 'not-found': 404, 'too-large': 413, busy: 503, error: 500 };
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');

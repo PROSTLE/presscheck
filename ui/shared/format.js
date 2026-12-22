@@ -119,3 +119,38 @@ export function fixParts(d) {
   const notes = [token ? value : null, props.length > 1 ? `or ${props.slice(1).join(', ')}` : null].filter(Boolean);
   return { decl: `${props[0]}: ${token || value};${notes.length ? ` /* ${notes.join(', ')} */` : ''}` };
 }
+
+/**
+ * Words for the gate. "Done locked" only once the Press Check validator has run for this project, so the
+ * lock is real; before that the panel says the build isn't ready instead of claiming a lock.
+ */
+export function gateWords(active) {
+  return active
+    ? { pill: 'Done locked', title: 'Done is locked', clear: 'Done is unlocked.', lockedEvent: 'Done locked', openEvent: 'Done unlocked' }
+    : { pill: 'Not ready for Done', title: 'Not ready for Done', clear: 'Ready for Done.', lockedEvent: 'Blocking open', openEvent: 'Nothing blocking' };
+}
+export const GATE_HINT = 'To make this lock Done, add the Press Check design gate to the Done transition of this project’s workflow.';
+
+/** How the pushed design relates to the Figma link on the work item (service: designLinkStatus). */
+export function designLinkText(dl) {
+  switch (dl?.status) {
+    case 'matches':
+      return { tone: 'ok', text: 'Matches the Figma link on this work item' };
+    case 'other-frame':
+      return { tone: 'neutral', text: 'From the linked Figma file, another frame' };
+    case 'mismatch':
+      return { tone: 'warn', text: 'Not the Figma file linked on this work item' };
+    case 'unverified':
+      return { tone: 'warn', text: 'Pushed without a Figma source, so it can’t be matched to the link' };
+    case 'unlinked':
+      return { tone: 'neutral', text: 'No Figma link on this work item' };
+    case 'no-source':
+      return { tone: 'neutral', text: 'No Figma source in the pushed design' };
+    case 'unknown':
+      return { tone: 'neutral', text: 'Couldn’t read the work item’s Figma links' };
+    case 'sample':
+      return { tone: 'neutral', text: 'Sample design' };
+    default:
+      return null;
+  }
+}

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { call, download } from '../shared/api.js';
 import { Icon, CopyButton, Spinner } from '../shared/components.jsx';
-import { short } from '../shared/format.js';
+import { short, designLinkText } from '../shared/format.js';
 import { Headline, Benchmark, CrossChecks } from '../shared/benchmark.jsx';
 import { check } from '../../src/core/index.js';
 import { resultFingerprint, sha256Hex } from '../../src/shared/digest.js';
@@ -25,6 +25,7 @@ export function Proof({ data }) {
     }
   };
   const same = run?.fp && run.fp === c.fingerprints?.result && run.dh === c.fingerprints?.design && run.ch === c.fingerprints?.capture;
+  const dl = designLinkText(c.designLink);
 
   return (
     <div className="scroll" style={{ height: '100%' }}>
@@ -56,6 +57,20 @@ export function Proof({ data }) {
             </div>
           )}
           {run?.error && <div className="small" style={{ padding: '0 20px 16px', color: 'var(--pc-bad-text)' }}>{run.error}</div>}
+          {dl && (
+            <div className="row gap12 small" style={{ padding: '12px 20px', borderTop: '1px solid var(--pc-border)' }}>
+              <Icon name="link" size={15} style={{ flex: 'none', color: dl.tone === 'ok' ? 'var(--pc-ok-icon)' : dl.tone === 'warn' ? 'var(--pc-warn-icon)' : 'var(--pc-text-subtlest)' }} />
+              <span className="grow" style={{ color: dl.tone === 'warn' ? 'var(--pc-warn-text)' : undefined }}>
+                {dl.text}
+                {c.design?.fileKey && c.designLink?.status !== 'sample' && (
+                  <span className="subtle">
+                    {' · '}
+                    <code>{c.design.fileKey}{c.design.nodeId ? ` · ${c.design.nodeId}` : ''}</code>
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
           <details style={{ borderTop: '1px solid var(--pc-border)' }}>
             <summary className="small subtle" style={{ cursor: 'pointer', padding: '12px 20px' }}>
               Fingerprints

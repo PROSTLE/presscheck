@@ -167,3 +167,14 @@ test('admin: secret shown once, evidence tab, lab tab; and no page errors anywhe
   await page.close();
   assert.deepEqual(errors, []);
 });
+
+test('local Jira page: "Move to Done" runs the real validator and shows its message', { timeout: 60000 }, async (t) => {
+  if (skip) return t.skip(skip);
+  const page = await open('/jira/?issue=PC-2');
+  await page.getByRole('button', { name: 'Move to Done' }).click();
+  const flag = page.getByRole('alert');
+  await flag.waitFor();
+  assert.match(await flag.textContent(), /^Press Check on PC-2: \d+ blocking design differences? still open/);
+  assert.equal(await page.locator('#status').textContent(), 'IN PROGRESS');
+  await page.close();
+});

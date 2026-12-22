@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { call, useImage } from '../shared/api.js';
 import { Icon, Glyph, Spinner } from '../shared/components.jsx';
-import { ago, sourceLabel, fidelityTone, plural, subjectOf, aspectOf } from '../shared/format.js';
+import { ago, sourceLabel, fidelityTone, plural, subjectOf, aspectOf, gateWords } from '../shared/format.js';
 import { FrameImage, Swipe, useSize } from '../shared/stage.jsx';
 
 export function Workspace({ data, history, activity, mode, now, onOpenReview, reload }) {
@@ -105,7 +105,7 @@ export function Workspace({ data, history, activity, mode, now, onOpenReview, re
           </div>
           <div className="col gap12">
             <span className="strong">Activity</span>
-            <Activity items={activity} now={now} />
+            <Activity items={activity} now={now} gateActive={data.gateActive} />
           </div>
         </div>
       </aside>
@@ -233,7 +233,8 @@ function Changes({ diff }) {
 
 const TOOL = { 'list-deviations': 'Agent read the findings', 'get-design-spec': 'Agent read a Figma spec', 'get-recheck-command': 'Agent asked how to push' };
 
-function Activity({ items, now }) {
+function Activity({ items, now, gateActive }) {
+  const words = gateWords(gateActive);
   if (!items.length) return <span className="small subtle">Nothing yet.</span>;
   return (
     <ol style={{ listStyle: 'none', margin: 0, padding: 0 }} className="col gap12">
@@ -248,9 +249,9 @@ function Activity({ items, now }) {
                 : a.type === 'unaccept'
                   ? ['undo', 'var(--pc-text-subtle)', 'Acceptance removed']
                   : a.type === 'gate-open'
-                    ? ['unlock', 'var(--pc-ok-text)', 'Done unlocked']
+                    ? ['unlock', 'var(--pc-ok-text)', words.openEvent]
                     : a.type === 'gate-locked'
-                      ? ['lock', 'var(--pc-warn-text)', 'Done locked']
+                      ? ['lock', 'var(--pc-warn-text)', words.lockedEvent]
                       : ['info', 'var(--pc-text-subtle)', a.type];
         const sub = a.type === 'check' ? (a.agent || (a.signed ? 'Signed push' : '')) : a.type === 'accept' ? `“${a.reason}”` : '';
         return (

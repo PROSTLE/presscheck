@@ -166,7 +166,7 @@ function Admin() {
                 const fd = new FormData(e.currentTarget);
                 const tolerances = Object.fromEntries(Object.keys(TOLERANCE_LABELS).map((k) => [k, Number(fd.get(k))]));
                 act(async () => {
-                  await call('saveConfig', { tolerances, gate: fd.get('gate') });
+                  await call('saveConfig', { tolerances, gate: fd.get('gate'), noCheck: fd.get('noCheck') });
                   toast('Rules saved');
                   await load();
                 })();
@@ -179,6 +179,18 @@ function Admin() {
                 </label>
                 <label className="row gap8">
                   <input type="radio" name="gate" value="noticeable" defaultChecked={s.config.gate === 'noticeable'} /> Blocking and noticeable differences
+                </label>
+              </div>
+              <div className="col gap4">
+                <h3>Work items with no Press Check result</h3>
+                <label className="row gap8">
+                  <input type="radio" name="noCheck" value="figma" defaultChecked={(s.config.noCheck || 'figma') === 'figma'} /> Block Done if the work item links a Figma design (recommended)
+                </label>
+                <label className="row gap8">
+                  <input type="radio" name="noCheck" value="block" defaultChecked={s.config.noCheck === 'block'} /> Always block Done
+                </label>
+                <label className="row gap8">
+                  <input type="radio" name="noCheck" value="allow" defaultChecked={s.config.noCheck === 'allow'} /> Don’t block
                 </label>
               </div>
               <div className="col gap8">

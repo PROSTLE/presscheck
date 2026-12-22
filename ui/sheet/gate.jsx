@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { view } from '@forge/bridge';
 import { call } from '../shared/api.js';
 import { Icon, CopyButton, Glyph, Values, Spinner, useToast } from '../shared/components.jsx';
-import { subjectOf, aspectOf, plural } from '../shared/format.js';
+import { subjectOf, aspectOf, plural, gateWords, GATE_HINT, designLinkText } from '../shared/format.js';
 import { agentPrompt } from '../shared/prompt.js';
 
 export function Gate({ data, reload, activity }) {
@@ -17,6 +17,8 @@ export function Gate({ data, reload, activity }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const lastAgent = activity.find((a) => a.type === 'agent');
+  const words = gateWords(data.gateActive);
+  const dl = c.designLink;
 
   const acceptAll = async () => {
     setBusy(true);
@@ -40,7 +42,7 @@ export function Gate({ data, reload, activity }) {
             <Icon name="unlock" size={22} />
           </span>
           <div className="col">
-            <span className="title-lg">Done is unlocked.</span>
+            <span className="title-lg">{words.clear}</span>
             <span className="subtle">Nothing blocking is open on build #{c.seq}.</span>
           </div>
         </div>
@@ -59,12 +61,28 @@ export function Gate({ data, reload, activity }) {
           <Icon name="lock" size={22} />
         </span>
         <div className="col">
-          <span className="title-lg">Done is locked</span>
+          <span className="title-lg">{words.title}</span>
           <span className="subtle">
-            {plural(blocking.length, 'difference')} from the Figma design on build #{c.seq}.
+            {blocking.length ? `${plural(blocking.length, 'difference')} from the Figma design on build #${c.seq}.` : `Build #${c.seq} wasn’t measured against the linked design.`}
           </span>
+          {!data.gateActive && <span className="small subtlest" style={{ marginTop: 4 }}>{GATE_HINT}</span>}
         </div>
       </div>
+      {c.gate.designBlocked && (
+        <section className="soft col gap8" style={{ padding: 20, background: 'var(--pc-warn-bg)' }}>
+          <span className="row gap8 strong" style={{ color: 'var(--pc-warn-text)' }}>
+            <Icon name="link" size={16} /> {designLinkText(dl).text}
+          </span>
+          <span className="small subtle">
+            {dl?.pushed ? <>Pushed: <code>{dl.pushed.fileKey}{dl.pushed.nodeId ? ` · ${dl.pushed.nodeId}` : ''}</code>. </> : null}
+            Linked: {(dl?.linked || []).slice(0, 3).map((l, i) => (
+              <code key={i} style={{ marginRight: 6 }}>{l.fileKey}{l.nodeId ? ` · ${l.nodeId}` : ''}</code>
+            ))}
+          </span>
+          <span className="small">Push the frame linked on this work item, or change the link if the design moved. Accepting differences doesn’t clear this.</span>
+        </section>
+      )}
+      {blocking.length > 0 && (
       <div className="row gap16 wrap" style={{ alignItems: 'stretch' }}>
         <section className="soft col gap16 grow" style={{ padding: 20, flexBasis: 280 }}>
           <span className="row gap8 strong">
@@ -119,6 +137,7 @@ export function Gate({ data, reload, activity }) {
           {err && <span className="small" style={{ color: 'var(--pc-bad-text)' }}>{err}</span>}
         </section>
       </div>
+      )}
       <div className="row" style={{ justifyContent: 'flex-end' }}>
         <button type="button" className="btn subtle" onClick={() => view.close()}>
           Close

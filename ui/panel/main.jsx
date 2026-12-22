@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { Modal, view } from '@forge/bridge';
 import { call, useLive, useNow } from '../shared/api.js';
 import { Icon, Logo, Ring, FindingRow, Sparkline, ToastHost, CopyButton, ErrorNote, Spinner } from '../shared/components.jsx';
-import { ago, plural } from '../shared/format.js';
+import { ago, plural, gateWords, GATE_HINT, designLinkText } from '../shared/format.js';
 import { agentPrompt } from '../shared/prompt.js';
 
 const open = (ctx, size = 'max', onClose) => new Modal({ resource: 'sheet', size, context: ctx, onClose }).open();
@@ -73,8 +73,8 @@ function Panel() {
               <span className={`dot ${mode === 'live' ? 'live' : ''}`} title={mode === 'live' ? 'Live: new builds appear as they arrive' : 'Refreshes automatically'} style={{ width: 6, height: 6 }} />
             </span>
             {c.gate.blocked ? (
-              <button type="button" className="pill warn" style={{ border: 0, cursor: 'pointer', height: 26, padding: '0 10px' }} onClick={() => open({ view: 'gate' }, 'large', reload)}>
-                <Icon name="lock" size={13} stroke={2.4} /> Done locked
+              <button type="button" className="pill warn" style={{ border: 0, cursor: 'pointer', height: 26, padding: '0 10px' }} title={state.gateActive ? undefined : GATE_HINT} onClick={() => open({ view: 'gate' }, 'large', reload)}>
+                <Icon name={state.gateActive ? 'lock' : 'alert'} size={13} stroke={2.4} /> {gateWords(state.gateActive).pill}
               </button>
             ) : (
               <span className="pill ok" style={{ height: 26, padding: '0 10px' }}>
@@ -95,6 +95,13 @@ function Panel() {
             </div>
             {state.history.length > 1 && <Sparkline points={state.history.map((h) => h.fidelity)} width={88} height={28} />}
           </div>
+
+          {c.gate.designBlocked && (
+            <div className="row gap8 small" style={{ padding: '10px 16px', borderTop: '1px solid var(--pc-border)', background: 'var(--pc-warn-bg)', color: 'var(--pc-warn-text)' }}>
+              <Icon name="alert" size={14} stroke={2.4} style={{ flex: 'none' }} />
+              <span className="grow">{designLinkText(c.designLink).text}. Push the linked design to clear this.</span>
+            </div>
+          )}
 
           <div style={{ borderTop: '1px solid var(--pc-border)' }}>
             {c.top.length ? (
