@@ -107,7 +107,7 @@ Some of the choices that make it trustworthy:
 - **Spacing is measured as relationships from the Figma auto layout tree**, not as absolute positions. One wrong margin is one finding, not twenty things that "moved".
 - **Root causes come first.** If the card's padding is wrong, the things it pushed around show up as side effects of that one finding.
 - **Colour uses CIEDE2000**, the CIE's formula for how different two colours look to people. The default tolerance is ΔE 2, and you can change it per team.
-- **Fixes speak your codebase's language.** If the build has a design token for the right value, the fix uses `var(--your-token)`.
+- **Fixes speak your codebase's language.** If the build has a design token for the right value, the fix uses `var(--your-token)`. Spacing fixes name the element that actually holds the space (or its parent's gap), and we re-measured them in the browser: [7 of 8 fix the finding](docs/RESULTS.md).
 - **Pushes are signed** (HMAC-SHA256 with a timestamp and a single-use nonce), so nobody can fake a passing build.
 
 ## Does it actually work? The numbers
