@@ -59,7 +59,7 @@ test('signature verification: valid, tampered, stale, replayed, malformed, uncon
   assert.equal(sign('k', '1', 'n', 'b'), sign('k', '1', 'n', 'b'));
 });
 
-test('CLI runs through an npm/npx bin symlink (it used to exit silently)', async () => {
+test('CLI runs through an npm/npx bin symlink (it used to exit silently)', async (t) => {
   const { execFileSync } = await import('node:child_process');
   const fs = await import('node:fs');
   const os = await import('node:os');
@@ -68,7 +68,13 @@ test('CLI runs through an npm/npx bin symlink (it used to exit silently)', async
   const real = fileURLToPath(new URL('../cli/presscheck.mjs', import.meta.url));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-bin-'));
   const link = path.join(dir, 'presscheck');
-  fs.symlinkSync(real, link);
+  try {
+    fs.symlinkSync(real, link);
+  } catch (e) {
+    // Windows without Developer Mode can't create symlinks; npm uses .cmd shims there, which pass the real path.
+    if (e.code === 'EPERM') return t.skip('symlinks need Developer Mode on Windows');
+    throw e;
+  }
   const out = execFileSync(process.execPath, [link], { encoding: 'utf8' });
   assert.match(out, /presscheck capture \| figma \| check \| push/);
   fs.rmSync(dir, { recursive: true, force: true });
