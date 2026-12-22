@@ -32,7 +32,8 @@ const d1 = driftAgainst('docs/PREREG.md');
 const d2 = fs.existsSync(path.join(root, 'docs/PREREG-v2.md')) ? driftAgainst('docs/PREREG-v2.md') : [{ file: 'none' }];
 const d3 = fs.existsSync(path.join(root, 'docs/PREREG-v3.md')) ? driftAgainst('docs/PREREG-v3.md') : [{ file: 'none' }];
 const d4 = fs.existsSync(path.join(root, 'docs/PREREG-v4.md')) ? driftAgainst('docs/PREREG-v4.md') : [{ file: 'none' }];
-const ENGINE = !d1.length ? 'v1' : !d2.length ? 'v2' : !d3.length ? 'v3' : !d4.length ? 'v4' : 'unregistered';
+const d41 = driftAgainst('docs/CAPTURE-v4.1.md');
+const ENGINE = !d1.length ? 'v1' : !d2.length ? 'v2' : !d3.length ? 'v3' : !d4.length ? 'v4' : !d41.length ? 'v4.1' : 'unregistered';
 const label = ENGINE === 'v1'
   ? 'PRE-REGISTERED v1 (engine hashes match docs/PREREG.md)'
   : ENGINE === 'v2'
@@ -41,7 +42,9 @@ const label = ENGINE === 'v1'
       ? 'ENGINE v3 (hashes match docs/PREREG-v3.md): POST-HOC on every screen; shows the v3 change cost no detections'
       : ENGINE === 'v4'
         ? 'ENGINE v4 (hashes match docs/PREREG-v4.md): POST-HOC on every screen; shows the v4 root-cause change cost no detections'
-      : `UNREGISTERED ENGINE (changed vs v2: ${d2.map((d) => d.file).join(', ')})`;
+      : ENGINE === 'v4.1'
+        ? 'ENGINE v4.1 (capture changes only, docs/CAPTURE-v4.1.md), POST-HOC on every screen'
+        : `UNREGISTERED ENGINE (changed vs v4.1: ${d41.map((d) => d.file).join(', ')})`;
 
 const SIZES = {
   spacing: [2, 4, 8],

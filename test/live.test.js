@@ -44,7 +44,7 @@ const S = SAMPLES['sign-in'];
 
 test('generated engine version matches the engine files on disk (run npm run build:ui after engine edits)', () => {
   assert.equal(fs.readFileSync(new URL('../src/generated/engine.js', import.meta.url), 'utf8'), engineModuleText());
-  assert.equal(ENGINE.label, 'v4', 'current engine files match the v4 change-note hashes');
+  assert.equal(ENGINE.label, 'v4.1', 'current engine files match the v4.1 capture change-note hashes');
 });
 
 test('builds are numbered, summarised in history, and each one nudges the realtime channel', async () => {

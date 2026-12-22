@@ -112,7 +112,7 @@ Some of the choices that make it trustworthy:
 
 ## Does it actually work? The numbers
 
-We tried to make this hard to fool ourselves about. Before the main test, the engine's file hashes were written into [`docs/PREREG.md`](docs/PREREG.md) and the test screens were written after that, so the engine never saw them. Then we planted mistakes into real Chromium renders and counted. (The git history was created later in one batch, so git timestamps don't prove that order; the hashes in the file are the record, and the current engine matches the hashes in [`docs/PREREG-v4.md`](docs/PREREG-v4.md).)
+We tried to make this hard to fool ourselves about. Before the main test, the engine's file hashes were written into [`docs/PREREG.md`](docs/PREREG.md) and the test screens were written after that, so the engine never saw them. Then we planted mistakes into real Chromium renders and counted. (The git history was created later in one batch, so git timestamps don't prove that order; the hashes in the file are the record, and the latest capture changes are recorded in [`docs/CAPTURE-v4.1.md`](docs/CAPTURE-v4.1.md).)
 
 | Test | Planted mistakes | Press Check caught | Pixel diff vs the design image |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Then go to **Jira settings → Apps → Press Check → Load sample project**, o
 **Check everything yourself:**
 
 ```bash
-npm run verify       # builds the UI, runs all 62 tests, scans for faked results
+npm run verify       # builds the UI, runs the test suite, scans for faked results
 npm run bench        # the full benchmark, about 6–7 minutes
 npm run crosscheck   # the maths against Python libraries (needs python with colour-science and scipy)
 ```

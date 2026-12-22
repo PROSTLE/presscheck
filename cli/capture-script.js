@@ -206,6 +206,8 @@ export function captureInPage(opts = {}) {
     }
 
     if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      // Preserve empty-field placeholders, never serialize a filled password.
+      if (el.type === 'password' && el.value) return;
       const value = el.value;
       const placeholder = el.getAttribute('placeholder') || '';
       const shown = value || placeholder;

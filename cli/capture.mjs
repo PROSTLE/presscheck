@@ -17,7 +17,11 @@ export async function capturePage(page, opts = {}) {
   let screenshot = null;
   if (opts.screenshot !== false) {
     const h = opts.height ?? capture.page.h;
-    screenshot = await page.screenshot({ type: 'jpeg', quality: opts.quality ?? 85, clip: { x: 0, y: 0, width: opts.width, height: h } });
+    screenshot = await page.screenshot({
+      type: 'jpeg', quality: opts.quality ?? 85,
+      fullPage: h > capture.viewport.h,
+      clip: { x: 0, y: 0, width: opts.width, height: h },
+    });
     capture.screenshot = { width: opts.width, height: h, scale: 1, type: 'image/jpeg' };
   }
   return { capture, screenshot };

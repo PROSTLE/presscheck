@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import { signedHeaders } from '../src/shared/signing.js';
 import { buildPushBody } from '../cli/presscheck.mjs';
 import { SAMPLES } from '../src/forge/samples.js';
+import { capturePage } from '../cli/capture.mjs';
+import jpeg from 'jpeg-js';
 
 let launch;
 let startPreview;
@@ -50,6 +52,22 @@ async function pushSigned(issue, capture, meta) {
   const res = await fetch(`${preview.origin}/__webtrigger`, { method: 'POST', headers: { 'content-type': 'application/json', ...signedHeaders(preview.secret, body) }, body });
   return res.status;
 }
+
+test('capture omits password values and includes content below the viewport', async (t) => {
+  if (skip) return t.skip(skip);
+  const page = await browser.newPage({viewport: {width: 960, height: 800}});
+  try {
+    await page.setContent('<body style="margin:0;height:1700px"><input type="password" value="DUMMY_FOR_AUDIT"><p style="margin-top:1000px">Below fold</p></body>');
+    const {capture, screenshot} = await capturePage(page, {width: 960});
+    assert.equal(JSON.stringify(capture).includes('DUMMY_FOR_AUDIT'), false);
+    assert.equal(capture.screenshot.height, 1700);
+    assert.equal(jpeg.decode(screenshot).height, 1700);
+    const cropped = await capturePage(page, {width: 960, height: 600});
+    assert.equal(jpeg.decode(cropped.screenshot).height, 600);
+  } finally {
+    await page.close();
+  }
+});
 
 test('panel: score, lock, findings; review opens with redlines and the measurement arithmetic', { timeout: 60000 }, async (t) => {
   if (skip) return t.skip(skip);

@@ -20,7 +20,7 @@ export function wilson(k, n) {
 const RUNS = [
   { id: 'v1', evidence: 'docs/evidence/benchmark-v1-preregistered.txt', subset: ['checkout', 'inbox'], title: 'Pre-registered, held-out screens', note: 'Engine frozen and hashed before the run; checkout and inbox were never seen during development.', unbiased: true },
   { id: 'v2', evidence: 'docs/evidence/benchmark-v2.txt', subset: ['profile'], title: 'Fresh held-out screen', note: 'Profile was written after the v2 engine was frozen.', unbiased: true },
-  { id: 'v4', evidence: 'docs/evidence/benchmark-v4.txt', subset: null, title: 'Current engine (v4), all six screens (post-hoc)', note: 'Every screen had been seen by then; shows the later root-cause changes lost no detections.', unbiased: false },
+  { id: 'v4', evidence: 'docs/evidence/benchmark-v4.txt', subset: null, title: 'Engine v4, all six screens (post-hoc)', note: 'Every screen had been seen by then; shows the later root-cause changes lost no detections.', unbiased: false },
 ];
 
 const FAMILY_LABEL = { spacing: 'Spacing', 'font-size': 'Font size', 'font-weight': 'Font weight', color: 'Text colour', background: 'Background', radius: 'Corner radius', height: 'Height', remove: 'Missing element', text: 'Changed text' };

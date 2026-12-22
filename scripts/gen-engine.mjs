@@ -24,6 +24,7 @@ const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
 function registeredLabel(files) {
   for (const [label, doc] of [
+    ['v4.1', 'docs/CAPTURE-v4.1.md'],
     ['v4', 'docs/PREREG-v4.md'],
     ['v3', 'docs/PREREG-v3.md'],
     ['v2', 'docs/PREREG-v2.md'],
