@@ -9,6 +9,7 @@
 //                   (needs PRESSCHECK_WEBTRIGGER_URL and PRESSCHECK_SECRET)
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { check } from '../src/core/index.js';
 import { signedHeaders } from '../src/shared/signing.js';
 
@@ -141,7 +142,16 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('presscheck.mjs')) {
+// Run main() when executed directly, through the npm/npx bin symlink, or on Windows (realpath + URL comparison).
+function isMain() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+if (isMain()) {
   main().catch((e) => {
     console.error(`presscheck: ${e.message}`);
     process.exitCode = 1;

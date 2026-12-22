@@ -58,3 +58,26 @@ test('signature verification: valid, tampered, stale, replayed, malformed, uncon
   assert.equal((await verify({ secret: '', headers: h2, body, now, seenNonce })).reason, 'not-configured');
   assert.equal(sign('k', '1', 'n', 'b'), sign('k', '1', 'n', 'b'));
 });
+
+test('CLI runs through an npm/npx bin symlink (it used to exit silently)', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const real = fileURLToPath(new URL('../cli/presscheck.mjs', import.meta.url));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-bin-'));
+  const link = path.join(dir, 'presscheck');
+  fs.symlinkSync(real, link);
+  const out = execFileSync(process.execPath, [link], { encoding: 'utf8' });
+  assert.match(out, /presscheck capture \| figma \| check \| push/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('commands handed to users and agents use a runnable CLI source, not an unpublished npm name', async () => {
+  const fs = await import('node:fs');
+  for (const f of ['src/forge/service.js', 'ui/panel/main.jsx', 'ui/admin/main.jsx', 'docs/JUDGE_SETUP.md']) {
+    const s = fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(s, /npx presscheck\b|npm i(nstall)? (-D )?presscheck\b/, f);
+  }
+});
