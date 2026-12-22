@@ -18,7 +18,7 @@ const TOLERANCE_LABELS = {
   colorDeltaE: ['Colour', 'ΔE2000'],
   radius: ['Corner radius', 'px'],
   strokeWidth: ['Border width', 'px'],
-  opacity: ['Opacity', ''],
+  // No opacity setting: the engine has no separate opacity check.
 };
 
 const SECTIONS = [
