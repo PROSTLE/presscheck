@@ -1,0 +1,8 @@
+# Keep LF everywhere: the engine fingerprint (src/generated/engine.js, docs/PREREG*.md) hashes file bytes,
+# so a CRLF checkout on Windows would no longer match the pre-registered hashes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff2 binary
+*.tgz binary
