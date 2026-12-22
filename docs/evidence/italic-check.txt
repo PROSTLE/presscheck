@@ -1,0 +1,9 @@
+# Italic check, engine v4.2 (2026-12-22T07:46:00Z), Chromium (Playwright)
+# node bench/italic-check.mjs   (makes each text element italic in the real page; a hit is a root font-style finding on that element)
+sign-in: untouched page 0 findings; italic on 10 text elements, caught as a root font-style finding 10/10
+pricing: untouched page 0 findings; italic on 27 text elements, caught as a root font-style finding 27/27
+settings: untouched page 0 findings; italic on 13 text elements, caught as a root font-style finding 13/13
+checkout: untouched page 0 findings; italic on 24 text elements, caught as a root font-style finding 24/24
+inbox: untouched page 0 findings; italic on 17 text elements, caught as a root font-style finding 17/17
+profile: untouched page 0 findings; italic on 19 text elements, caught as a root font-style finding 19/19
+TOTAL italic caught 110/110

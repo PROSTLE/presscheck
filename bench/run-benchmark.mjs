@@ -33,7 +33,8 @@ const d2 = fs.existsSync(path.join(root, 'docs/PREREG-v2.md')) ? driftAgainst('d
 const d3 = fs.existsSync(path.join(root, 'docs/PREREG-v3.md')) ? driftAgainst('docs/PREREG-v3.md') : [{ file: 'none' }];
 const d4 = fs.existsSync(path.join(root, 'docs/PREREG-v4.md')) ? driftAgainst('docs/PREREG-v4.md') : [{ file: 'none' }];
 const d41 = driftAgainst('docs/CAPTURE-v4.1.md');
-const ENGINE = !d1.length ? 'v1' : !d2.length ? 'v2' : !d3.length ? 'v3' : !d4.length ? 'v4' : !d41.length ? 'v4.1' : 'unregistered';
+const d42 = fs.existsSync(path.join(root, 'docs/CHANGE-v4.2.md')) ? driftAgainst('docs/CHANGE-v4.2.md') : [{ file: 'none' }];
+const ENGINE = !d1.length ? 'v1' : !d2.length ? 'v2' : !d3.length ? 'v3' : !d4.length ? 'v4' : !d41.length ? 'v4.1' : !d42.length ? 'v4.2' : 'unregistered';
 const label = ENGINE === 'v1'
   ? 'PRE-REGISTERED v1 (engine hashes match docs/PREREG.md)'
   : ENGINE === 'v2'
@@ -44,7 +45,9 @@ const label = ENGINE === 'v1'
         ? 'ENGINE v4 (hashes match docs/PREREG-v4.md): POST-HOC on every screen; shows the v4 root-cause change cost no detections'
       : ENGINE === 'v4.1'
         ? 'ENGINE v4.1 (capture changes only, docs/CAPTURE-v4.1.md), POST-HOC on every screen'
-        : `UNREGISTERED ENGINE (changed vs v4.1: ${d41.map((d) => d.file).join(', ')})`;
+        : ENGINE === 'v4.2'
+          ? 'ENGINE v4.2 (bug-hunt fixes, docs/CHANGE-v4.2.md), POST-HOC on every screen; planted changes that render identically are listed, not counted'
+          : `UNREGISTERED ENGINE (changed vs v4.2: ${d42.map((d) => d.file).join(', ')})`;
 
 const SIZES = {
   spacing: [2, 4, 8],
@@ -172,7 +175,13 @@ for (const name of SCREENS) {
     const variants = [];
     const num = parseFloat(info.base);
     if (t.family === 'spacing' || t.family === 'font-size' || t.family === 'radius' || t.family === 'height') {
-      for (const s of SIZES[t.family]) variants.push({ size: s, expectDelta: s, css: `${t.selector}{${t.prop}:${num + s}px !important}` });
+      // A radius larger than half the element renders exactly like half of it (CSS scales oversized radii
+      // down), so such a plant changes nothing on screen. Engines from v4.2 on compare rendered radii; these
+      // plants are recorded but not counted. Earlier engines compared the written value. (v4.2)
+      const r0 = info.rects[0];
+      const half = r0 ? Math.min(r0.w, r0.h) / 2 : Infinity;
+      const invisible = (s) => t.family === 'radius' && Math.abs(Math.min(num + s, half) - Math.min(num, half)) < 0.5;
+      for (const s of SIZES[t.family]) variants.push({ size: s, expectDelta: s, invisible: invisible(s), css: `${t.selector}{${t.prop}:${num + s}px !important}` });
     } else if (t.family === 'font-weight') {
       for (const w of weights(parseInt(info.base, 10))) variants.push({ size: w - parseInt(info.base, 10), expectDelta: w - parseInt(info.base, 10), css: `${t.selector}{font-weight:${w} !important}` });
     } else if (t.family === 'color' || t.family === 'background') {
@@ -233,6 +242,7 @@ for (const name of SCREENS) {
         falseDetail: falseFindings.map((d) => d.message),
         detectedDetail: detected.map((d) => `${d.property}: ${d.message}`),
         fidelity: r.fidelity,
+        ...(v.invisible ? { invisible: true } : {}),
         pixelA: { diff: dA.n, flagged: dA.n > T, localised: diffInside(dA, info.rects) >= 10 },
         pixelB: { diff: dB.n, flagged: dB.n > 0, localised: diffInside(dB, info.rects) >= 10 },
       };
@@ -242,6 +252,9 @@ for (const name of SCREENS) {
   }
 }
 casesOut.end();
+// Plants that render identically are kept in cases.jsonl (with invisible: true) but not counted below.
+const invisibleCases = cases.filter((c) => c.invisible);
+for (let i = cases.length - 1; i >= 0; i--) if (cases[i].invisible) cases.splice(i, 1);
 await browser.close();
 await srv.close();
 fs.writeFileSync(path.join(outDir, 'injected-colours.json'), JSON.stringify(colourChecks, null, 1));
@@ -282,15 +295,21 @@ function table(title, filter) {
   row('ALL', sel);
   P();
 }
-if (ENGINE === 'v2' || ENGINE === 'v3' || ENGINE === 'v4') table('FRESH HELD-OUT screen for engine v2 (profile) — the unbiased v2 result', (c) => FRESH.includes(c.screen));
+const LATER = /^v(2|3|4)(\.\d+)?$/.test(ENGINE); // engines frozen after v1, for which "profile" was the fresh screen
+if (LATER) table('FRESH HELD-OUT screen for engine v2 (profile) — the unbiased v2 result', (c) => FRESH.includes(c.screen));
 table(ENGINE === 'v2' ? 'v1 held-out screens (checkout, inbox) — seen after v1, so POST-HOC for v2' : 'HELD-OUT screens (checkout, inbox)', (c) => c.heldOut && !FRESH.includes(c.screen));
 table('Development screens (sign-in, pricing, settings) — optimistic, used during development', (c) => !c.heldOut);
-const gateScreens = ENGINE === 'v2' || ENGINE === 'v3' || ENGINE === 'v4' ? FRESH : HELD.filter((n) => !FRESH.includes(n));
+const gateScreens = LATER ? FRESH : HELD.filter((n) => !FRESH.includes(n));
 const gate = cases.filter((c) => gateScreens.includes(c.screen) && ['spacing', 'color', 'font-size', 'font-weight'].includes(c.family));
 const gateRecall = gate.length ? gate.filter((c) => c.detected).length / gate.length : NaN;
 const heldClean = gateScreens.filter((n) => clean[n]).map((n) => clean[n].result.deviations.filter((d) => !d.consequenceOf).length);
 P(`Kill gate (${gateScreens.join(', ')}): recall on spacing+colour+type = ${(100 * gateRecall).toFixed(1)}% ${ci(gate.filter((c) => c.detected).length, gate.length)} (need ≥ 80%); clean-screen findings = ${heldClean.join(', ')} (need ≤ 2 each) → ${gateRecall >= 0.8 && heldClean.every((x) => x <= 2) ? 'PASS' : 'FAIL'}`);
 P();
+if (invisibleCases.length) {
+  P(`Planted changes that render identically (radius beyond half the element, scaled down by CSS) — ${invisibleCases.length}, not counted above:`);
+  for (const c of invisibleCases) P(`  ${c.heldOut ? 'HELD' : 'dev '} ${c.target} size ${c.size}: ${c.injected} -> ${c.detected ? 'reported' : 'not reported'}`);
+  P();
+}
 P('Missed cases:');
 for (const c of cases.filter((x) => !x.detected)) P(`  ${c.heldOut ? 'HELD' : 'dev '} ${c.target} size ${c.size}: ${c.injected}`);
 P();

@@ -20,7 +20,7 @@ export function wilson(k, n) {
 const RUNS = [
   { id: 'v1', evidence: 'docs/evidence/benchmark-v1-preregistered.txt', subset: ['checkout', 'inbox'], title: 'Pre-registered, held-out screens', note: 'Engine frozen and hashed before the run; checkout and inbox were never seen during development.', unbiased: true },
   { id: 'v2', evidence: 'docs/evidence/benchmark-v2.txt', subset: ['profile'], title: 'Fresh held-out screen', note: 'Profile was written after the v2 engine was frozen.', unbiased: true },
-  { id: 'v4', evidence: 'docs/evidence/benchmark-v4.txt', subset: null, title: 'Engine v4, all six screens (post-hoc)', note: 'Every screen had been seen by then; shows the later root-cause changes lost no detections.', unbiased: false },
+  { id: 'v4.2', evidence: 'docs/evidence/benchmark-v4.2.txt', subset: null, title: 'Engine v4.2 (current), all six screens (post-hoc)', note: 'Every screen had been seen by then. Six planted radius changes render exactly like the design (CSS scales an oversized radius down); they are listed in the evidence file and not counted.', unbiased: false },
 ];
 
 const FAMILY_LABEL = { spacing: 'Spacing', 'font-size': 'Font size', 'font-weight': 'Font weight', color: 'Text colour', background: 'Background', radius: 'Corner radius', height: 'Height', remove: 'Missing element', text: 'Changed text' };
@@ -50,6 +50,7 @@ export function benchmarkSummary() {
       .trim()
       .split('\n')
       .map((l) => JSON.parse(l))
+      .filter((c) => !c.invisible) // planted changes that render identically (recorded from v4.2 on), not counted
       .filter((c) => !run.subset || run.subset.includes(c.screen));
     const families = [...new Set(cases.map((c) => c.family))].map((f) => ({ family: f, label: FAMILY_LABEL[f] || f, ...stats(cases.filter((c) => c.family === f)) }));
     return {
@@ -80,9 +81,10 @@ export function crossChecks() {
 
 /** The tamper lab's several-mistakes-at-once result, from its evidence file. */
 export function labResult() {
-  const t = fs.readFileSync(path.join(root, 'docs/evidence/lab-mystery.txt'), 'utf8');
+  const file = 'docs/evidence/lab-mystery-v4.2.txt';
+  const t = fs.readFileSync(path.join(root, file), 'utf8');
   const m = t.match(/ALL: caught (\d+) of (\d+)/);
-  return { caught: Number(m[1]), total: Number(m[2]), evidence: 'docs/evidence/lab-mystery.txt' };
+  return { caught: Number(m[1]), total: Number(m[2]), evidence: file };
 }
 
 export function benchmarkModuleText() {

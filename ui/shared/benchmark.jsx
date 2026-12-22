@@ -10,14 +10,14 @@ export function Headline() {
     <div className="row wrap" style={{ gap: 40 }}>
       <Big value={`${v1.all.detected}%`} label="caught on unseen screens" tone="var(--pc-brand-text)" />
       <Big value={`${v1.all.pixelDesign}%`} label="pixel diff, same test" tone="var(--pc-text-subtlest)" />
-      <Big value={`${LAB.caught}/${LAB.total}`} label="caught three at a time" />
+      <Big value={`${LAB.caught}/${LAB.total}`} label="caught three at a time" note={`Seeded tamper-lab rounds on the development screens (post-hoc). Evidence: ${LAB.evidence}`} />
     </div>
   );
 }
 
-function Big({ value, label, tone }) {
+function Big({ value, label, tone, note }) {
   return (
-    <div className="col" style={{ gap: 2 }}>
+    <div className="col" style={{ gap: 2 }} title={note}>
       <span className="display" style={{ color: tone }}>
         {value}
       </span>
@@ -26,7 +26,7 @@ function Big({ value, label, tone }) {
   );
 }
 
-const RUN_NAME = { v1: 'Unseen screens', v2: 'Fresh screen', v4: 'All screens' };
+const RUN_NAME = { v1: 'Unseen screens', v2: 'Fresh screen', 'v4.2': 'All screens' };
 
 export function Benchmark() {
   const [id, setId] = useState('v1');
