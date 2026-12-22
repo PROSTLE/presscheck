@@ -1,0 +1,8 @@
+Engine v4.2, 100 seeded rounds per screen (the first 20 are the same as in lab-mystery-v4.2.txt), strict scoring. Post-hoc, on the three development screens: node bench/lab-mystery.mjs 100
+Tamper lab, 3 mistakes planted at once per round (seeded), judged like the benchmark (new root finding of the right kind on the target).
+Date: 2026-12-22T13:07:51.290Z  Browser: Chromium (Playwright)  Preview: http://127.0.0.1:4320
+sign-in   100 rounds, 300 mistakes: caught 300 (untouched page: clean)
+pricing   100 rounds, 300 mistakes: caught 300 (untouched page: clean)
+settings  100 rounds, 300 mistakes: caught 300 (untouched page: clean)
+ALL: caught 900 of 900 (100.0%)
+Misses: none

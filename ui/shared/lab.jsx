@@ -8,7 +8,7 @@ import { plural, subjectOf, aspectOf } from './format.js';
 import { toNative, list } from './measure.js';
 import { useSize } from './stage.jsx';
 import { check } from '../../src/core/index.js';
-import { variantFor, applyTextChange, chooseTargets, judge } from './sabotage.js';
+import { variantFor, applyTextChange, chooseTargets, judgeAll } from './sabotage.js';
 
 const camel = (p) => p.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 /** mulberry32: a small seeded generator for repeatable lab rounds. */
@@ -136,7 +136,7 @@ export function Lab({ initial = 'sign-in', compact }) {
       if (!m) return;
       setRes(m.r);
       if (nextMystery) {
-        const verdicts = nextMystery.variants.map((v) => judge(v, { baselineSigs: base.sigs, result: m.r, targetSet: nextMystery.sets[v.id] }));
+        const verdicts = judgeAll(nextMystery.variants, { baselineSigs: base.sigs, result: m.r, sets: nextMystery.sets });
         setMystery({ ...nextMystery, verdicts });
       }
     },

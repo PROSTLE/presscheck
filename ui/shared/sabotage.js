@@ -73,10 +73,30 @@ export function chooseTargets(targets, n, rnd = Math.random) {
   return out;
 }
 
-/** Judge one sabotage the way the benchmark does: a new root finding of the right kind on the target. */
-export function judge(v, { baselineSigs, result, targetSet }) {
+// A spacing mistake can show up as a size or position finding too, but its own kind is the better match.
+const OWN = {
+  spacing: (d, v) => d.kind === 'spacing' && (!/^(column|row)-gap$/.test(v.prop || '') || d.property === (v.prop === 'column-gap' ? 'gap-h' : 'gap-v')),
+  background: (d) => d.property === 'background',
+};
+
+/**
+ * Judge the planted mistakes the way the benchmark does (a new root finding of the right kind on the target),
+ * and count each finding for one mistake only: with several planted at once, one finding must not score twice.
+ * Picks the pairing that catches the most mistakes, then the one with the most findings of the mistake's own kind.
+ */
+export function judgeAll(variants, { baselineSigs, result, sets }) {
   const main = result.deviations.filter((d) => !d.consequenceOf && !baselineSigs.has(d.signature));
-  const hits = main.filter((d) => [...involvedIds(d)].some((id) => targetSet.has(id)));
-  const caught = hits.filter((d) => ACCEPT[v.family](d));
-  return { caught: caught.length > 0, by: caught[0] || null };
+  const options = variants.map((v) => main.filter((d) => ACCEPT[v.family](d) && [...involvedIds(d)].some((id) => sets[v.id].has(id))));
+  const own = (v, d) => (OWN[v.family] ? OWN[v.family](d, v) : true);
+  let best = { score: -1, by: [] };
+  const walk = (i, used, by, score) => {
+    if (i === variants.length) {
+      if (score > best.score) best = { score, by: [...by] };
+      return;
+    }
+    for (const d of options[i]) if (!used.has(d)) walk(i + 1, new Set(used).add(d), [...by, d], score + 100 + (own(variants[i], d) ? 1 : 0));
+    walk(i + 1, used, [...by, null], score);
+  };
+  walk(0, new Set(), [], 0);
+  return best.by.map((d) => ({ caught: !!d, by: d }));
 }

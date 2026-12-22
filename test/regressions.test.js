@@ -1,6 +1,7 @@
 // Regression tests for the problems an independent bug hunt reproduced on 22 Dec 2026 (engine v4.2,
 // docs/CHANGE-v4.2.md). The browser cases render a benchmark screen in real Chromium with a planted change,
 // capture it the way the CLI does and check it against the screen's design.
+import { judgeAll } from '../ui/shared/sabotage.js';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -412,4 +413,19 @@ test('borders with four unequal sides are compared by their widest side on both 
   const patch = (doc) => walk(doc, (n) => { if (n.name === 'Card') n.individualStrokeWeights = { top: 1, right: 1, bottom: 3, left: 1 }; });
   assert.equal((await run('sign-in', { css, patch })).deviations.length, 0);
   assert.ok((await run('sign-in', { patch })).deviations.some((d) => /border/i.test(d.message)), 'a missing thick side is reported');
+});
+
+test('tamper lab: one finding is counted for one planted mistake only, and for the mistake it is about', () => {
+  const dev = (id, kind, property, ids) => ({ id, kind, property, signature: id, designId: ids[0], relation: { involved: ids } });
+  const gapV = { id: 'g', family: 'spacing', prop: 'column-gap' };
+  const heightV = { id: 'h', family: 'height', prop: 'height' };
+  const sets = { g: new Set(['plans', 'button']), h: new Set(['button']) };
+  const height = dev('height', 'size', 'height', ['button']);
+  const gap = dev('gap', 'spacing', 'gap-h', ['plans']);
+  // The button's height finding comes first and is also "of the right kind" for the gap; the gap finding is the right one.
+  const both = judgeAll([gapV, heightV], { baselineSigs: new Set(), result: { deviations: [height, gap] }, sets });
+  assert.deepEqual(both.map((v) => v.by?.id), ['gap', 'height']);
+  // With only the height finding, one mistake was missed. It used to be counted for both.
+  const one = judgeAll([gapV, heightV], { baselineSigs: new Set(), result: { deviations: [height] }, sets });
+  assert.equal(one.filter((v) => v.caught).length, 1);
 });
