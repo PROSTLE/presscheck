@@ -640,6 +640,7 @@ export function createService(deps) {
       const open = rec.result.deviations.filter((d) => d.status === 'open').map(summarise);
       const text = [
         `Press Check on ${issueKey}: fidelity ${rec.result.fidelity}%, ${rec.counts.blocking} blocking, ${rec.counts.noticeable} noticeable, ${rec.counts.cosmetic} cosmetic open (${rec.counts.accepted} accepted).`,
+        ...(rec.gate.designBlocked ? [`Done is also blocked because ${rec.gate.design === 'mismatch' ? 'the pushed design is not the Figma file linked on this work item' : 'the pushed design has no Figma source to check against the link on this work item'}. Push the linked Figma frame (fetch it with the figma command from get-recheck-command).`] : []),
         ...open.map((d) => `- [${d.severity}] ${d.message}. Fix: ${d.fixTarget ? `set ${d.fixTarget.prop}: ${d.fixTarget.value} on ${d.fixTarget.child}${d.fixTarget.parent ? `, or ${d.property === 'gap-v' ? 'row-gap' : 'column-gap'}: ${d.fixTarget.value} on ${d.fixTarget.parent} if it is flex/grid` : ''} (whichever sets this space today)` : `${d.fix}${d.selector ? ` (selector: ${d.selector})` : ''}`} [id ${d.id}]`),
       ].join('\n');
       return { issueKey, found: true, fidelity: rec.result.fidelity, gate: rec.gate, deviations: open.map(({ boxes, ...d }) => d), text };
@@ -678,9 +679,11 @@ export function createService(deps) {
         `npx github:PROSTLE/presscheck capture ${url} --width ${width} --out capture.json --shot build.jpg`,
         `npx github:PROSTLE/presscheck push --issue ${issueKey} --design design.json --build capture.json --shot build.jpg`,
       ];
-      // design.json is the Figma frame of the last check; fetch it again if the agent doesn't have it.
-      const fileKey = rec?.design?.fileKey && rec.design.fileKey !== 'SAMPLE' ? rec.design.fileKey : null;
-      const designCommand = fileKey && rec.design.nodeId ? `FIGMA_TOKEN=<your token> npx github:PROSTLE/presscheck figma ${fileKey} ${rec.design.nodeId} --out design.json --png design.png` : null;
+      // design.json: the Figma frame linked on the work item when the last push used the wrong one, otherwise
+      // the frame of the last check. Fetch it again if the agent doesn't have it.
+      const link = rec?.gate?.designBlocked ? rec.designLink?.linked?.[0] : null;
+      const src = link ? { fileKey: link.fileKey, nodeId: link.nodeId } : rec?.design?.fileKey && rec.design.fileKey !== 'SAMPLE' ? { fileKey: rec.design.fileKey, nodeId: rec.design.nodeId } : null;
+      const designCommand = src?.fileKey ? `FIGMA_TOKEN=<your token> npx github:PROSTLE/presscheck figma ${src.fileKey} ${src.nodeId || '<frame node id>'} --out design.json --png design.png` : null;
       return { issueKey, commands: cmd, designCommand, text: `After fixing, re-capture the page and push it so Press Check re-measures ${issueKey}:\n${cmd.join('\n')}${designCommand ? `\nNo design.json? Fetch the same Figma frame first:\n${designCommand}` : ''}` };
     },
 

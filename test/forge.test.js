@@ -327,6 +327,8 @@ test('a pushed design from another Figma file blocks Done; the linked one does n
   assert.equal(v.result, false);
   assert.match(v.errorMessage, /not the Figma file linked on this work item/);
   assert.equal((await svc.history('PC-1'))[0].blocked, true);
+  assert.match((await svc.listDeviations({ issueKey: 'PC-1' })).text, /Done is also blocked because the pushed design is not the Figma file linked/);
+  assert.match((await svc.recheckCommand({ issueKey: 'PC-1' })).designCommand, /figma FILEKEY12345 <frame node id> --out design\.json/);
   const right = await svc.runCheck('PC-2', { design: { ...design, source: { fileKey: 'FILEKEY12345', nodeId: '1:1' } }, capture: clean });
   assert.equal(right.gate.design, 'matches');
   assert.equal(right.gate.blocked, false);
