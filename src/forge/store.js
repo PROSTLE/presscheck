@@ -1,7 +1,15 @@
 // Storage on Forge KVS, with values split into chunks so large results and images fit the per-value limit.
 // `kv` is an object with get/set/delete/getSecret/setSecret (Forge's `kvs`, or an in-memory fake in tests).
 
-export const CHUNK_CHARS = 50_000; // <= 200 KB even if every character took 4 bytes; KVS allows 240 KiB per value
+export const CHUNK_CHARS = 50_000;
+
+/** Another update of the same work item held the lock for too long. */
+export class LockBusyError extends Error {
+  constructor(name) {
+    super(`Press Check is busy with another update of ${name}. Try again in a few seconds.`);
+    this.name = 'LockBusyError';
+  }
+} // <= 200 KB even if every character took 4 bytes; KVS allows 240 KiB per value
 
 export function createStore(kv) {
   async function putBig(key, value) {
@@ -37,6 +45,38 @@ export function createStore(kv) {
     del: (k) => kv.delete(k),
     getSecret: (k) => kv.getSecret(k),
     setSecret: (k, v) => kv.setSecret(k, v),
+    /**
+     * Run fn while holding a named lock, so read-modify-write updates of one work item's index don't
+     * overwrite each other when two pushes arrive together. The lock is a KVS key created with
+     * FAIL_IF_EXISTS and a TTL, so a crashed holder can't block it for long; a holder that outlives
+     * twice the TTL is treated as stale and removed. Throws a LockBusyError after waitMs.
+     */
+    async withLock(name, fn, { now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), waitMs = 20_000, ttlSeconds = 60 } = {}) {
+      const key = `lock:${name}`;
+      const rnd = () => globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
+      const token = `${now().toString(36)}-${rnd().toString(36)}`;
+      const start = now();
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await kv.set(key, { token, at: now() }, { ttl: { value: ttlSeconds, unit: 'SECONDS' }, keyPolicy: 'FAIL_IF_EXISTS' });
+          break;
+        } catch {
+          const held = await kv.get(key).catch(() => null);
+          if (held && typeof held.at === 'number' && now() - held.at > ttlSeconds * 2000) {
+            await kv.delete(key).catch(() => {});
+            continue;
+          }
+          if (now() - start > waitMs) throw new LockBusyError(name);
+          await sleep(Math.min(400, 40 * 2 ** Math.min(attempt, 4)) + (rnd() % 40));
+        }
+      }
+      try {
+        return await fn();
+      } finally {
+        const held = await kv.get(key).catch(() => null);
+        if (held?.token === token) await kv.delete(key).catch(() => {});
+      }
+    },
     /** Atomically claim a nonce; false when it was already used. */
     async claimNonce(nonce) {
       try {
@@ -52,21 +92,34 @@ export function createStore(kv) {
 /** In-memory KVS with the same surface, used by tests and the local demo server. */
 export function memoryKv() {
   const m = new Map();
+  const expiry = new Map();
   const secrets = new Map();
   const copy = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+  const alive = (k) => {
+    const t = expiry.get(k);
+    if (t !== undefined && Date.now() >= t) {
+      m.delete(k);
+      expiry.delete(k);
+    }
+    return m.has(k);
+  };
+  const UNIT_MS = { SECONDS: 1000, MINUTES: 60_000, HOURS: 3_600_000, DAYS: 86_400_000 };
   return {
     _map: m,
     async get(k) {
-      return copy(m.get(k));
+      return alive(k) ? copy(m.get(k)) : undefined;
     },
     async set(k, v, opts) {
-      if (opts?.keyPolicy === 'FAIL_IF_EXISTS' && m.has(k)) throw new Error('KEY_ALREADY_EXISTS');
+      if (opts?.keyPolicy === 'FAIL_IF_EXISTS' && alive(k)) throw new Error('KEY_ALREADY_EXISTS');
       const s = JSON.stringify(v);
       if (Buffer.byteLength(s) > 240 * 1024) throw new Error(`Value for ${k} exceeds 240 KiB`);
       m.set(k, copy(v));
+      if (opts?.ttl) expiry.set(k, Date.now() + opts.ttl.value * (UNIT_MS[opts.ttl.unit] || 1000));
+      else expiry.delete(k);
     },
     async delete(k) {
       m.delete(k);
+      expiry.delete(k);
     },
     async getSecret(k) {
       return secrets.get(k);
