@@ -1,0 +1,74 @@
+Press Check benchmark — 2026-12-22T12:18:23.999Z
+Designs: the same six screens laid out by Figma itself (bench/figma-real/README.md says how they were made and what they are not).
+Run label: ENGINE v4.2 (bug-hunt fixes, docs/CHANGE-v4.2.md), POST-HOC on every screen; planted changes that render identically are listed, not counted
+Command: node bench/run-benchmark.mjs --designs figma-real   Results: bench/results/2026-12-22T12-11-05-313Z/
+Browser: Chromium (Playwright), viewport 960 px, DPR 1, bundled Inter. Pixel-diff threshold T (rule A) = 6169 px.
+
+Clean builds (no injection):
+  sign-in   dev       fidelity 100%  findings 0  matched 16/16  relations 36  pixelA diff 1802
+  pricing   dev       fidelity 100%  findings 0  matched 47/47  relations 114  pixelA diff 4935
+  settings  dev       fidelity 100%  findings 0  matched 26/26  relations 64  pixelA diff 3630
+  checkout  HELD-OUT  fidelity 100%  findings 0  matched 34/34  relations 80  pixelA diff 1045
+  inbox     HELD-OUT  fidelity 100%  findings 0  matched 28/28  relations 67  pixelA diff 10979 (FLAGGED)
+  profile   FRESH     fidelity 100%  findings 0  matched 28/28  relations 71  pixelA diff 2477
+
+FRESH HELD-OUT screen for engine v2 (profile) — the unbiased v2 result — 68 cases
+  family        n   detected            value correct   false/case   pixel A flagged  pixel A localised  pixel B flagged
+  spacing       18    94.4% [74–99%]      83.3%           0.00         50.0%           100.0%          100.0%
+  font-size      9   100.0% [70–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  font-weight    6   100.0% [61–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  color          9   100.0% [70–100%]    100.0%           0.00          0.0%           100.0%           33.3%
+  background     9   100.0% [70–100%]    100.0%           0.00         33.3%            77.8%           55.6%
+  radius         6   100.0% [61–100%]    100.0%           0.00          0.0%           100.0%           66.7%
+  height         6   100.0% [61–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  remove         3   100.0% [44–100%]    100.0%           0.00         66.7%           100.0%          100.0%
+  text           2   100.0% [34–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  ALL           68    98.5% [92–100%]     95.6%           0.00         25.0%            97.1%           82.4%
+
+HELD-OUT screens (checkout, inbox) — 123 cases
+  family        n   detected            value correct   false/case   pixel A flagged  pixel A localised  pixel B flagged
+  spacing       36   100.0% [90–100%]    100.0%           0.00         66.7%           100.0%          100.0%
+  font-size     18   100.0% [82–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  font-weight    8   100.0% [68–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  color         18   100.0% [82–100%]    100.0%           0.00         50.0%            88.9%           38.9%
+  background    15   100.0% [80–100%]    100.0%           0.00         53.3%            73.3%           60.0%
+  radius         9   100.0% [70–100%]    100.0%           0.00         33.3%           100.0%           88.9%
+  height         9   100.0% [70–100%]    100.0%           0.00         77.8%           100.0%          100.0%
+  remove         6   100.0% [61–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  text           4   100.0% [51–100%]    100.0%           0.00         50.0%           100.0%          100.0%
+  ALL          123   100.0% [97–100%]    100.0%           0.00         56.1%            95.1%           85.4%
+
+Development screens (sign-in, pricing, settings) — optimistic, used during development — 184 cases
+  family        n   detected            value correct   false/case   pixel A flagged  pixel A localised  pixel B flagged
+  spacing       57   100.0% [94–100%]    100.0%           0.02         66.7%           100.0%          100.0%
+  font-size     27   100.0% [88–100%]    100.0%           0.00          7.4%           100.0%          100.0%
+  font-weight   15   100.0% [80–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  color         27   100.0% [88–100%]    100.0%           0.00          0.0%            92.6%           40.7%
+  background    18   100.0% [82–100%]    100.0%           0.00         55.6%            88.9%           61.1%
+  radius        18   100.0% [82–100%]    100.0%           0.00          0.0%           100.0%           83.3%
+  height         9   100.0% [70–100%]    100.0%           0.00         33.3%           100.0%          100.0%
+  remove         7   100.0% [65–100%]    100.0%           0.00         71.4%           100.0%          100.0%
+  text           6   100.0% [61–100%]    100.0%           0.00          0.0%           100.0%          100.0%
+  ALL          184   100.0% [98–100%]    100.0%           0.01         31.5%            97.8%           85.9%
+
+Kill gate (profile): recall on spacing+colour+type = 97.6% [88–100%] (need ≥ 80%); clean-screen findings = 0 (need ≤ 2 each) → PASS
+
+Planted changes that render identically (radius beyond half the element, scaled down by CSS) — 6, not counted above:
+  HELD inbox/radius/.dot size 2: .dot{border-radius:6px !important} -> not reported
+  HELD inbox/radius/.dot size 4: .dot{border-radius:8px !important} -> not reported
+  HELD inbox/radius/.dot size 8: .dot{border-radius:12px !important} -> not reported
+  HELD profile/radius/.chip.c-a11y size 2: .chip.c-a11y{border-radius:14px !important} -> not reported
+  HELD profile/radius/.chip.c-a11y size 4: .chip.c-a11y{border-radius:16px !important} -> not reported
+  HELD profile/radius/.chip.c-a11y size 8: .chip.c-a11y{border-radius:20px !important} -> not reported
+
+Missed cases:
+  HELD profile/spacing/.stats/padding-left size 2: .stats{padding-left:26px !important}
+
+Cases with false findings:
+  dev  pricing/spacing/[data-testid=plan-growth]/row-gap size 4: main.page > section.plans > article.plan:nth-of-type(2) > ul > li:nth-of-type(3) > span.bullet is in the build but not in the design
+
+Detected but wrong value:
+  HELD profile/spacing/.stats/padding-left size 4: gap-h: Horizontal space between Reviews stat and Shipped stat: 71px, design 72px | gap-h: Horizontal space between Shipped stat and Accepted stat: 71px, design 72px
+  HELD profile/spacing/.stats/padding-left size 8: gap-h: Horizontal space between Reviews stat and Shipped stat: 69px, design 72px | gap-h: Horizontal space between Shipped stat and Accepted stat: 69px, design 72px
+
+Wrote bench/results/2026-12-22T12-11-05-313Z

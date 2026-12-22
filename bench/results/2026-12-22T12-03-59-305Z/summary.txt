@@ -1,6 +1,6 @@
-Press Check benchmark — 2026-12-22T08:39:20.016Z
+Press Check benchmark — 2026-12-22T12:11:04.723Z
 Run label: ENGINE v4.2 (bug-hunt fixes, docs/CHANGE-v4.2.md), POST-HOC on every screen; planted changes that render identically are listed, not counted
-Command: node bench/run-benchmark.mjs   Results: bench/results/2026-12-22T08-32-40-057Z/
+Command: node bench/run-benchmark.mjs   Results: bench/results/2026-12-22T12-03-59-305Z/
 Browser: Chromium (Playwright), viewport 960 px, DPR 1, bundled Inter. Pixel-diff threshold T (rule A) = 6169 px.
 
 Clean builds (no injection):

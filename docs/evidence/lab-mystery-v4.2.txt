@@ -1,6 +1,6 @@
 Engine v4.2 (docs/CHANGE-v4.2.md). Post-hoc: the one miss of the v4 run (docs/evidence/lab-mystery.txt, sign-in round 15) was traced to the container rule in markConsequences and fixed; the same seeded rounds were then re-run.
 Tamper lab, 3 mistakes planted at once per round (seeded), judged like the benchmark (new root finding of the right kind on the target).
-Date: 2026-12-22T08:39:56.158Z  Browser: Chromium (Playwright)  Preview: http://127.0.0.1:4320
+Date: 2026-12-22T12:19:06.000Z  Browser: Chromium (Playwright)  Preview: http://127.0.0.1:4320
 sign-in   20 rounds, 60 mistakes: caught 60 (untouched page: clean)
 pricing   20 rounds, 60 mistakes: caught 60 (untouched page: clean)
 settings  20 rounds, 60 mistakes: caught 60 (untouched page: clean)
