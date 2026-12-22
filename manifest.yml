@@ -171,7 +171,6 @@ permissions:
   scopes:
     - read:jira-work
     - write:jira-work
-    - read:jira-user
     - storage:app
   content:
     # The tamper lab renders the sample page (with its <style> blocks) in a same-origin srcdoc frame.
