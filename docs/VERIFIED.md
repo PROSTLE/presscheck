@@ -42,23 +42,25 @@
 | Filled password fields are not stored; tall pages are captured in full | `test/ui.test.js` |
 | The CLI runs from GitHub with `npx github:PROSTLE/presscheck` and through npm's bin link | `test/cli.test.js`; run from GitHub on 22 Dec |
 | The tests pass on Windows as well as Linux (LF line endings are forced so the engine fingerprint matches) | `npm run verify` on Windows 11, Node 24.22.3 |
+| **On real Jira Cloud (22 Dec 2026, two sites, app versions 2.1.0 to 2.3.0):** `forge lint` finds no issues; the app deploys and installs; the Forge CLI calls each deployed version "eligible for the Runs on Atlassian program" | Forge CLI 16.2.0 output |
+| Real Jira refuses the move to Done and shows which kinds of difference are open, both from the status menu and when an AI agent tries it through Atlassian's own MCP connector | `docs/screenshots/jira-refuses-done.jpg` |
+| Real Jira: sample project, panel, Review, accepting with a reason, Apply fixed build, 93% to 100%, then Done is allowed | Clicked through in Chrome on AW-9 to AW-14 |
+| Real Jira: a signed push from a laptop is accepted by the web trigger, and the open Live view shows the new build without a reload, about a second after the push command ends (Forge Realtime) | `docs/screenshots/jira-live.jpg` (four pushes, two of them timed) |
+| Real Jira: the Lab runs inside Forge's content security policy; Plant 3 mistakes caught 3 of 3 in both rounds tried | Clicked through on AW-10 and AW-13 |
+| The Rovo agent answers with the app's own numbers, fixes and selectors; accepting a difference in Rovo needs a reason and a confirmation click, and is then stored (`api.asUser()` works inside a Rovo action) | `docs/evidence/rovo-on-jira.txt`, `docs/screenshots/jira-rovo.jpg`, `jira-rovo-accept.jpg` |
 
 ## Not verified yet
 | Item | Why / how to close it |
 |---|---|
-| `forge lint` / `forge deploy` / install on a real site | Needs your Atlassian login (`forge login`). The first deploy is the real test of the module wiring (Modal resource, validator, webtrigger `urlFormat`, `rovo:mcp`). |
-| Forge Realtime on a real site | `publishGlobal` from the web trigger and `subscribeGlobal` in Custom UI are written per the docs (GA), but only tested with the local SSE stand-in. If it fails, the UI falls back to 15 s polling by itself. |
-| Tamper lab inside Forge's CSP | The lab uses a same-origin `srcdoc` frame with the sample's `<style>` blocks (manifest adds `content.styles: unsafe-inline`) and loads `capture-runner.js` from the app's own origin. Confirm on first deploy. |
 | Agent "via" label (Rovo vs MCP) | Guessed from the payload shape (`context.jira` present = Rovo). Stored, not shown in the UI. |
-| Dark theme on a real site | Uses Atlassian tokens via `view.theme.enable()`; checked locally with built-in dark fallbacks only. |
-| `"type": "module"` in package.json with the Forge bundler | The local bundle check passes; the real deploy is still the final test. |
+| Dark theme on a real site | Uses Atlassian tokens via `view.theme.enable()`; checked locally only. The real-site test was in the light theme. |
 | Another designer's Figma file, and a live REST response | The layouts in `bench/figma-real/` were measured by Figma but built from our samples and read through the Plugin API. Export 2–3 real frames (`presscheck figma`, needs FIGMA_TOKEN) and run `presscheck check` against real builds. |
-| Rovo agent answer quality | Run the conversation starters by hand on a site and record transcripts. |
-| A coding agent fixing over MCP (the video climax) | Needs the deployed app with MCP enabled, plus Claude Code or Cursor connected. |
+| Rovo agent answer quality beyond a few questions | Two work items and three questions tried on a real site. Rovo writes the sentences, so the wording can change between runs. |
+| An outside coding agent reading the findings over MCP on a real site | The tools are deployed, but a site admin has to turn them on and the agent has to sign in. Not tried yet. |
 | Browsers other than Chromium | Line-box maths follows Chrome; Firefox/WebKit untested. |
 | Marketplace listing (bonus prize) | Needs a partner account; not started. |
 | Name "Press Check" free on the Marketplace | Not checked. |
 | Capture of mixed inline styles in one text block | Known limitation: compared as one text. |
 | Figma links added by other apps | Press Check reads the description, environment and remote links. Whether a given Figma integration stores its link there (rather than only in its own panel) is not verified. |
-| Locks on real Forge storage | Written to the documented `keyPolicy: 'FAIL_IF_EXISTS'`; tested only on the in-memory store. |
-| `api.asUser()` inside Rovo actions and MCP tool calls | The docs don't say either way; confirm on the deployed app (accept-deviation checks edit permission with it). |
+| Locks on real Forge storage under load | Written to the documented `keyPolicy: 'FAIL_IF_EXISTS'`; pushes work on a real site, but two pushes at the same moment were only tested on the in-memory store. |
+| `api.asUser()` in MCP tool calls | Works in Rovo actions (see above); not tried over MCP. |

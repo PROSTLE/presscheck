@@ -1,0 +1,75 @@
+Rovo chat with the Press Check agent, copied from a real Jira Cloud site (Forge demo site, app version 2.3.0)
+on 22 December 2026, about 21:34 IST. Work item AW-14 is the "Notification settings" sample, first build.
+Only the chat's own buttons (Copy, Good response, Confirm selected ...) were removed. Rovo writes the sentences;
+the numbers, fixes and selectors come from the app's list-deviations action.
+
+Sent by user
+
+What is off on this work item’s UI?
+
+AW-14: [Press Check sample] Notification settings
+Sent by Rovo
+
+There are 6 blocking differences on the UI for AW-14 (93% fidelity):
+
+Blocking Differences
+
+Button Spacing: The horizontal space between the Cancel and Save buttons is 16px, but the design specifies 8px.
+
+Fix: Set margin-left: var(--ds-space-100) on the Save button or column-gap: var(--ds-space-100) on the parent container.
+
+Selector: body > div.wrap > div.actions:nth-of-type(2) > button.btn:nth-of-type(2)
+
+Toggle Color: The "Toggle off" background color is #c1c7d0, but it should be #dcdfe4.
+
+Fix: background-color: var(--ds-border)
+
+Selector: body > div.wrap > section.panel > div.row:nth-of-type(5) > div.toggle:nth-of-type(2)
+
+Row Spacing (Email notifications): The vertical space between the title and description is 6px instead of 2px.
+
+Fix: Set margin-top: var(--ds-space-025) on the description or row-gap: var(--ds-space-025) on the parent.
+
+Selector: body > div.wrap > section.panel > div.row:nth-of-type(1) > div:nth-of-type(1) > div.row-desc:nth-of-type(2)
+
+Row Spacing (Mentions): The vertical space between the title and description is 6px instead of 2px.
+
+Fix: Set margin-top: var(--ds-space-025) on the description or row-gap: var(--ds-space-025) on the parent.
+
+Selector: body > div.wrap > section.panel > div.row:nth-of-type(3) > div:nth-of-type(1) > div.row-desc:nth-of-type(2)
+
+Row Spacing (Weekly report): The vertical space between the title and description is 6px instead of 2px.
+
+Fix: Set margin-top: var(--ds-space-025) on the description or row-gap: var(--ds-space-025) on the parent.
+
+Selector: body > div.wrap > section.panel > div.row:nth-of-type(5) > div:nth-of-type(1) > div.row-desc:nth-of-type(2)
+
+Page Title Font Size: The "Notification settings" font size is 22px, but the design specifies 24px.
+
+Fix: font-size: 24px
+
+Selector: body > div.wrap > h1
+
+Sent by user
+
+Accept the font size difference on the page title. Reason: the 22px title was agreed with design on 21 December.
+
+Sent by Rovo
+Please review
+
+Accept a deviation
+
+Work item key: AW-14
+
+Reason: The 22px title was agreed with design on 21 December.
+
+Deviation id: dev-6
+
+[Rovo showed "Confirm selected" and "Cancel" and changed nothing until "Confirm selected" was clicked.
+For this test the click came from a scripted browser signed in as the site admin.]
+
+Sent by Rovo
+
+I've accepted the font size deviation (dev-6) for this work item. It will no longer block the UI check.
+
+Afterwards the panel on AW-14 went from 6 open findings to 5, and Review listed "Page title, font size" under Accepted.

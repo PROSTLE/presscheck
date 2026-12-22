@@ -13,7 +13,7 @@ and keeps the work item out of <i>Done</i> until it actually matches.</p>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/01-issue-panel.png" width="860" alt="The Press Check panel on a Jira work item: 77% match, Done locked, four findings shown as Figma value to build value">
+  <img src="docs/screenshots/jira-panel.jpg" width="860" alt="Jira Cloud: the Press Check panel on a work item shows 77% match, Done locked, and four findings as Figma value to build value">
 </p>
 
 ---
@@ -27,6 +27,8 @@ None of this breaks a test, so it ships. Someone notices a week later, and a des
 People used to catch this by squinting at two windows side by side. That doesn't scale when an agent can open twenty pull requests before lunch. So we built the reviewer into the place where the work is tracked.
 
 > A *press check* is the moment a designer stands next to the printing press and compares the first sheets against the approved proof, before the whole run is printed. That is the job this app does for UI.
+
+<sub>The Jira and Rovo pictures on this page were taken on a real Jira Cloud site on 22 December 2026.</sub>
 
 ## What it does, in one picture
 
@@ -53,30 +55,41 @@ Every build that gets pushed is measured the same way. The result shows up live 
 A score, a clear lock, and the top findings written the way a designer reads them: **what · where · Figma → build**. Colour findings show the two colours instead of hex codes.
 
 ### 2. Review: see exactly what's off
-<img src="docs/screenshots/02-review-redlines.png" width="860" alt="Review screen: list of findings on the left, Figma design and build side by side with redlines in the middle, Figma 24px versus build 16px and the CSS fix on the right">
+<img src="docs/screenshots/jira-review.jpg" width="860" alt="Review screen: list of findings on the left, Figma design and build side by side with redlines in the middle, Figma 24px versus build 16px and the CSS fix on the right">
 
 Side by side, overlay swipe, or a boxes view of everything that was measured. Redlines are drawn on both the Figma design and the build. The inspector shows the two values and a CSS fix you can paste straight in. A redline is only drawn when its length matches the measured value, so the picture can never disagree with the number.
 
 Keyboard: `J` / `K` move, `A` accept, `C` copy the fix, `1`–`3` switch views, `F` zoom.
 
 ### 3. Live: watch the agent fix it
-<img src="docs/screenshots/05-live-workspace.png" width="860" alt="Live view: a stream of builds from 77% to 100%, a before and after swipe, what was fixed, measured style changes, and an activity log">
+<img src="docs/screenshots/jira-live.jpg" width="860" alt="Live view on Jira Cloud: a signed push arrives as build 2, 77% to 100%, with a before and after swipe, the 12 fixed findings and the measured style changes">
 
 Each push slides in as it happens (Forge Realtime), so you can watch a build go from 77% to 100%. Next to it you get a before/after swipe between any two builds, which findings were fixed, the style changes **measured** between the two captures, and a log of every push, agent tool call, acceptance and gate change.
 
 ### 4. The gate
-<img src="docs/screenshots/04-workflow-gate.png" width="620" alt="Workflow gate dialog: Done is locked, with two options: let your agent fix it, or accept with a reason">
+<img src="docs/screenshots/jira-refuses-done.jpg" width="860" alt="Jira says: We couldn't move your work item. Press Check on AW-12: 12 blocking design differences still open: font weight, text colour, width and more.">
+
+This is Jira's own message. The rule runs in the workflow, so it answers everyone the same way: a person on the board, a script, or an AI agent using the Jira API.
 
 A Jira workflow validator stops the move to Done while blocking differences are open. That leaves two honest ways forward: let the agent fix it, or have a person accept the difference with a reason. The reason is kept with who wrote it and when.
 
 The gate also checks that the build was measured against the right design. The pushed Figma file has to be the one linked on the work item (in its description or a remote link); another file blocks Done, and accepting differences doesn't clear that. A work item that links a Figma design but has no Press Check result can't go to Done either (admins can change that rule). The panel only says "Done locked" once the validator has actually run in that project; before that it says "Not ready for Done", because without the workflow rule nothing is locked.
 
-### 5. Try to break it
+### 5. Ask Rovo
+<img src="docs/screenshots/jira-rovo.jpg" width="860" alt="Rovo chat in Jira with the Press Check agent: 12 blocking differences, each with the measured value, the design value, the CSS fix and the selector">
+
+The Press Check agent answers from the stored measurements, so the numbers in the chat are the numbers in the panel. Ask it to accept a difference and it needs your reason, and then Rovo shows a **Please review** card and waits for a person to confirm:
+
+<img src="docs/screenshots/jira-rovo-accept.jpg" width="860" alt="Rovo asks a person to review before it accepts a difference, showing the work item, the reason and the difference id">
+
+Outside agents (MCP) can read the findings but can't accept anything.
+
+### 6. Try to break it
 <img src="docs/screenshots/08-tamper-lab.png" width="860" alt="Lab: the sample pricing page rendered live, with three planted mistakes revealed and all three caught">
 
 The Lab renders a sample page live in your own browser. Click anything and change it, or press **Plant 3 mistakes** to have it hide three random ones. Then look at what Press Check found and hit **Reveal**. It's the same capture script and the same engine the server uses. Nothing is simulated.
 
-### 6. Layers and Proof
+### 7. Layers and Proof
 <p>
   <img src="docs/screenshots/06-design-tree.png" width="425" alt="Layers view: the Figma layer tree with status dots and auto layout padding and gaps drawn on the frame">
   <img src="docs/screenshots/07-proof.png" width="425" alt="Proof view: 96.8% caught on unseen screens, 57.1% for pixel diff, 180 of 180 caught three at a time, and an identical result when re-run in the browser">
